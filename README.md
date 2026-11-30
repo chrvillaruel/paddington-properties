@@ -2,14 +2,18 @@
 
 A front-end prototype of the CRM in the project spec, laid out like Zoho CRM. It uses Paddington's real company details and project names (Cameron, Gordon Square, Regent Place, Fletcher). Everything else, including people, units, prices and activity, is sample data. Changes are saved in the viewer's browser only, and **Settings → Reset demo data** restores the original set.
 
-## What's in it, by spec phase
+## What's in it
 
-| Spec phase | Where to see it |
+| Area | Pages |
 | --- | --- |
-| 1. Core CRM | **Leads & contacts**: Zoho-style list with filter panel (stage, project, source, owner, tags, hot), saved views, bulk text / email / tag / assign / add to drip, CSV import with duplicate matching, merge duplicates from Spark / GHL / AvesDo, export. **Lead record**: Overview and Timeline tabs, related list, AI summary, stage and owner, consent (CASL), notes, tasks, deals. **Pipeline**: kanban with their stages (New, A, B, C, D, Reserved, Purchased, Realtor, Industry, DND, Spam). **Campaigns**: image-based email builder with live preview and audience counts that skip anyone without consent |
-| 2. Texting, calling and AI | **Inbox**: two-way texting with AI-suggested replies, call log, missed-call text-back with voicemail transcript. Calling from any record with outcome and recording. Text campaigns sent to each person individually. **AI drips**: AI drafts the sequence, staff edit and must approve before it runs |
-| 3. Inventory and contracts | **Units & pricing**: units per project, status (Not released, Available, Held, Reserved, Sold), price changes with history, bulk price change and release, colour schemes and upgrades, CSV export. **Contracts**: deal sheet that auto-fills the contract, DocuSign steps including the counter / mark-up after the buyer signs, deposit tracking, bulk amendments |
-| 4. Engagement, reporting, go-live | **Live activity**: real-time feed of opens, clicks, site visits, replies and missed calls, engagement score, hot lead alerts and notifications, filtered bot clicks. **Home** and **Reports**: Zoho-style analytics. **Settings**: company details, integration status, tracking script, users and roles |
+| Daily work | **Home** (KPIs, hot leads, sources, stages, tasks, sales by project, today's appointments, deposits due, new leads), **Live activity**, **Inbox** (two-way texting and calls), **Tasks & calendar** (task views plus a week calendar of showings, consults and signings) |
+| Sales | **Leads & contacts** (filter panel, saved views, bulk actions, import, duplicate merge), **Lead record** (Overview and Timeline, related list, email engagement per message, website visit journeys, appointments, drips, AI summary, edit, previous / next), **Pipeline** kanban, **Projects** (per-project funnel, sources, inventory, site plan, leads, campaigns), **Realtors** (brokerage, buyers referred, deals, commission), **Contracts** (deal sheet, DocuSign steps, counter / mark-up, bulk amendments), **Deposits** (everything due, overdue and received, reminders) |
+| Marketing | **Campaigns** (email builder with live preview, text campaigns), **AI drips** (AI drafts, staff approve), **Templates** (email, text and contract templates) |
+| Inventory | **Units & pricing** (list or site plan view, price history, bulk price changes, release for sale, export) |
+| Analytics | **Reports** (3-month performance, sources, projects, pipeline, sales, Meta campaigns, team activity) |
+| Setup | **Automations** (lead routing per project, speed-to-lead, hot lead alerts, stop drips, missed-call text-back, deposit reminders, scoring weights), **Data migration** (Spark, GoHighLevel, AvesDo test imports, field mapping, cutover checklist), **Settings** (company, users and permissions, phone and email, integrations, consent, audit log) |
+
+Automations are live in the prototype: changing routing, the hot lead threshold or scoring weights changes how new leads are assigned and scored.
 
 AI, DocuSign, Twilio, Meta and live activity are simulated in the browser. Nothing is sent to anyone.
 
