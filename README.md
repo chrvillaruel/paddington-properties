@@ -1,24 +1,29 @@
 # Paddington Properties CRM: clickable prototype
 
-A front-end prototype of the CRM described in the project spec. All people, units and numbers are sample data. Changes are saved in the viewer's browser only (localStorage), and **Settings → Reset demo data** restores the original set.
+A front-end prototype of the CRM in the project spec, laid out like Zoho CRM. It uses Paddington's real company details and project names (Cameron, Gordon Square, Regent Place, Fletcher). Everything else, including people, units, prices and activity, is sample data. Changes are saved in the viewer's browser only, and **Settings → Reset demo data** restores the original set.
 
-## What's in it
+## What's in it, by spec phase
 
-| Page | What you can try |
+| Spec phase | Where to see it |
 | --- | --- |
-| Dashboard | New leads, hot leads, tasks due, units sold, contracts awaiting signature |
-| Contacts | Unified contact list, filters (project, stage, tag), sort by engagement, bulk text / email / tag / assign / add to drip, CSV import with duplicate matching, merge duplicates from Spark / GHL / AvesDo, CSV export |
-| Contact profile | Full timeline, engagement score, stage and owner, consent (CASL), call (with outcome and recording), text, email, notes, log outside calls/texts, tasks, deals |
-| Pipeline | Drag-and-drop board with their stages (New, A, B, C, D, Reserved, Purchased, Realtor, Industry, DND, Spam) |
-| Live activity | Real-time feed of opens, clicks, site visits, replies, missed calls; hot lead alerts; filtered bot clicks shown greyed out |
-| Campaigns | Email blasts with image-based builder and live preview, text blasts sent individually, audience counts with consent skips, stats |
-| AI drips | AI-generated sequences, editable steps, stop rules, approval required before activation |
-| Inventory | Units per project, status, price with history, bulk price changes, colour schemes and upgrades, export to CSV |
-| Contracts | Deal sheet that auto-fills the contract, DocuSign flow (sent, viewed, signed by buyer, counter / mark-up, fully signed), deposits, bulk amendments |
-| Reports | Leads by source and project, pipeline, sales by project, Meta campaign volume, team follow-ups |
-| Settings | Integration status (Meta, Twilio, DocuSign, SES, tracking, AI), tracking script, users and roles, consent |
+| 1. Core CRM | **Leads & contacts**: Zoho-style list with filter panel (stage, project, source, owner, tags, hot), saved views, bulk text / email / tag / assign / add to drip, CSV import with duplicate matching, merge duplicates from Spark / GHL / AvesDo, export. **Lead record**: Overview and Timeline tabs, related list, AI summary, stage and owner, consent (CASL), notes, tasks, deals. **Pipeline**: kanban with their stages (New, A, B, C, D, Reserved, Purchased, Realtor, Industry, DND, Spam). **Campaigns**: image-based email builder with live preview and audience counts that skip anyone without consent |
+| 2. Texting, calling and AI | **Inbox**: two-way texting with AI-suggested replies, call log, missed-call text-back with voicemail transcript. Calling from any record with outcome and recording. Text campaigns sent to each person individually. **AI drips**: AI drafts the sequence, staff edit and must approve before it runs |
+| 3. Inventory and contracts | **Units & pricing**: units per project, status (Not released, Available, Held, Reserved, Sold), price changes with history, bulk price change and release, colour schemes and upgrades, CSV export. **Contracts**: deal sheet that auto-fills the contract, DocuSign steps including the counter / mark-up after the buyer signs, deposit tracking, bulk amendments |
+| 4. Engagement, reporting, go-live | **Live activity**: real-time feed of opens, clicks, site visits, replies and missed calls, engagement score, hot lead alerts and notifications, filtered bot clicks. **Home** and **Reports**: Zoho-style analytics. **Settings**: company details, integration status, tracking script, users and roles |
 
-AI, DocuSign, Twilio and live activity are simulated in the browser. Nothing is sent to anyone.
+AI, DocuSign, Twilio, Meta and live activity are simulated in the browser. Nothing is sent to anyone.
+
+## Brand colours
+
+The colours are placeholders until we have Paddington's logo. All of them are CSS variables at the top of `public/index.html`:
+
+```css
+--brand:   #1f2f3d;  /* sidebar */
+--primary: #2b5f8a;  /* buttons, links, selected states */
+--accent:  #b8893a;  /* logo tile, active nav marker, email buttons */
+```
+
+Change those three values and the whole app recolours.
 
 ## Run locally
 
