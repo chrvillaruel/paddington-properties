@@ -1,0 +1,957 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14324f">
+<title>Paddington CRM · Prototype</title>
+<style>
+:root{
+  --bg:#f5f6f8;--panel:#fff;--ink:#18212f;--muted:#667085;--line:#e4e7ec;--soft:#f0f2f5;
+  --brand:#14324f;--brand-2:#1f4e79;--accent:#b98a2e;--hot:#d9480f;--good:#2b8a3e;--warn:#b7791f;--bad:#c92a2a;
+  --r:10px;--sh:0 1px 2px rgba(16,24,40,.06),0 1px 3px rgba(16,24,40,.08);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--brand-2);text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+.side{background:var(--brand);color:#dbe4ee;padding:18px 12px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 18px}
+.logo{width:34px;height:34px;border-radius:8px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700}
+.brand b{display:block;color:#fff;font-size:15px}
+.brand small{color:#9fb3c8;font-size:11.5px}
+.nav a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;color:#c9d6e3;margin-bottom:2px}
+.nav a:hover{background:rgba(255,255,255,.07);color:#fff}
+.nav a.on{background:rgba(255,255,255,.13);color:#fff;font-weight:600}
+.nav .ic{width:18px;text-align:center;opacity:.9}
+.nav .count{margin-left:auto;background:var(--hot);color:#fff;border-radius:99px;font-size:11px;padding:0 7px;font-weight:600}
+.proto{margin:18px 8px 0;padding:10px;border:1px dashed rgba(255,255,255,.25);border-radius:8px;font-size:12px;color:#9fb3c8}
+main{padding:22px 28px 60px;min-width:0}
+.page-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.page-head h1{font-size:22px;margin:0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--soft)}
+.btn.pri{background:var(--brand-2);border-color:var(--brand-2);color:#fff}
+.btn.pri:hover{background:var(--brand)}
+.btn.ai{background:#f4effe;border-color:#d9ccf7;color:#5b3fb0}
+.btn.sm{padding:4px 9px;font-size:12.5px}
+.btn.danger{color:var(--bad)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:16px}
+.card h3{margin:0 0 12px;font-size:15px;display:flex;align-items:center;gap:8px}
+.card h3 .right{margin-left:auto;font-weight:400}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:14px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:var(--sh)}
+.kpi .v{font-size:24px;font-weight:700}
+.kpi .l{color:var(--muted);font-size:12.5px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-bottom:14px}
+.grid-side{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px}
+.grid-drip{display:grid;grid-template-columns:280px minmax(0,1fr);gap:14px}
+.muted{color:var(--muted)}
+.small{font-size:12.5px}
+.pill{display:inline-block;border-radius:99px;padding:1px 8px;font-size:12px;background:var(--soft);color:var(--ink);white-space:nowrap}
+.pill.hot{background:#fff0e8;color:var(--hot);font-weight:600}
+.pill.good{background:#ebf8ee;color:var(--good)}
+.pill.warn{background:#fff7e6;color:var(--warn)}
+.pill.bad{background:#fdecec;color:var(--bad)}
+.pill.blue{background:#e8f1fb;color:var(--brand-2)}
+.pill.purple{background:#f4effe;color:#5b3fb0}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.toolbar input[type=search],.toolbar select{border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:#fff}
+.toolbar input[type=search]{min-width:220px}
+.tbl-wrap{overflow:auto;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:middle;white-space:nowrap}
+th{font-size:12px;color:var(--muted);font-weight:600;background:#fafbfc;position:sticky;top:0}
+tr.click{cursor:pointer}
+tr.click:hover td{background:#fafcff}
+td.num,th.num{text-align:right}
+.score{display:flex;align-items:center;gap:8px;min-width:110px}
+.score .bar{flex:1;height:6px;border-radius:9px;background:var(--soft);overflow:hidden}
+.score .bar i{display:block;height:100%;background:var(--brand-2)}
+.score.hot .bar i{background:var(--hot)}
+.score b{width:24px;text-align:right;font-size:12.5px}
+.avatar{width:30px;height:30px;border-radius:50%;background:#e2e8f0;color:#334155;display:inline-grid;place-items:center;font-size:12px;font-weight:600;flex:none}
+.who{display:flex;align-items:center;gap:10px}
+.row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .grow{flex:1;min-width:0}
+.ellipsis{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.empty{color:var(--muted);padding:16px 0;text-align:center}
+.feed .ev{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.feed .ev:last-child{border-bottom:0}
+.dot{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;flex:none;background:var(--soft)}
+.dot.email{background:#e8f1fb}.dot.web{background:#ebf8ee}.dot.sms{background:#f4effe}.dot.call{background:#fff7e6}.dot.sys{background:var(--soft)}.dot.filtered{background:#f2f2f2;opacity:.6}
+.ev.filtered{opacity:.6}
+.bars .b{display:grid;grid-template-columns:150px 1fr 48px;gap:10px;align-items:center;margin:7px 0}
+.bars .track{height:10px;background:var(--soft);border-radius:9px;overflow:hidden}
+.bars .track i{display:block;height:100%;background:var(--brand-2);border-radius:9px}
+.bars .n{text-align:right;font-variant-numeric:tabular-nums}
+.kanban{display:flex;gap:12px;overflow-x:auto;padding-bottom:10px;align-items:flex-start}
+.col{background:#eef1f5;border-radius:var(--r);min-width:230px;width:230px;flex:none;padding:10px;min-height:140px}
+.col.over{outline:2px dashed var(--brand-2)}
+.col h4{margin:0 0 8px;font-size:13px;display:flex;justify-content:space-between}
+.kcard{background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px;margin-bottom:8px;cursor:grab;box-shadow:var(--sh)}
+.kcard:active{cursor:grabbing}
+.kcard b{display:block}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:12px;flex-wrap:wrap}
+.tabs button{border:0;background:none;padding:8px 12px;cursor:pointer;border-bottom:2px solid transparent;color:var(--muted)}
+.tabs button.on{border-color:var(--brand-2);color:var(--ink);font-weight:600}
+/* drawer */
+#overlay{position:fixed;inset:0;background:rgba(15,23,42,.35);display:none;z-index:20}
+#overlay.show{display:block}
+.drawer{position:fixed;top:0;right:0;height:100vh;width:min(560px,100vw);background:#fff;z-index:30;transform:translateX(100%);transition:transform .2s ease;box-shadow:-8px 0 30px rgba(0,0,0,.12);display:flex;flex-direction:column}
+.drawer.show{transform:none}
+.dh{padding:18px 20px;border-bottom:1px solid var(--line)}
+.db{padding:16px 20px;overflow:auto;flex:1}
+.dh .top{display:flex;align-items:flex-start;gap:12px}
+.dh h2{margin:0;font-size:19px}
+.close{margin-left:auto;border:0;background:none;font-size:22px;cursor:pointer;color:var(--muted);line-height:1}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;margin:12px 0}
+.meta label{display:block;font-size:11.5px;color:var(--muted)}
+.meta select{width:100%;border:1px solid var(--line);border-radius:7px;padding:5px 7px;background:#fff}
+.engage{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 4px}
+.engage div{background:var(--soft);border-radius:8px;padding:8px;text-align:center}
+.engage b{display:block;font-size:17px}
+.engage span{font-size:11.5px;color:var(--muted)}
+/* modal */
+#modal{position:fixed;inset:0;z-index:40;display:none;place-items:center;background:rgba(15,23,42,.45);padding:16px}
+#modal.show{display:grid}
+.mbox{background:#fff;border-radius:12px;width:min(640px,100%);max-height:92vh;overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.mbox.wide{width:min(980px,100%)}
+.mh{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center}
+.mh h3{margin:0;font-size:17px}
+.mb{padding:16px 20px}
+.mf{padding:12px 20px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.f{margin-bottom:12px}
+.f label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:4px}
+.f input,.f select,.f textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff}
+.f textarea{min-height:90px;resize:vertical}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.check{display:flex;align-items:center;gap:8px;margin:6px 0}
+.note{background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:12.5px;color:var(--muted)}
+.note.warn{background:#fffaf0;border-color:#f6e0b5;color:#7a5512}
+.doc{border:1px solid var(--line);border-radius:8px;padding:18px 22px;background:#fffef9;font-family:Georgia,"Times New Roman",serif;font-size:13.5px;line-height:1.6;max-height:420px;overflow:auto}
+.doc h4{text-align:center;margin:0 0 10px;font-size:15px;letter-spacing:.04em}
+.doc mark{background:#fff3c4;padding:0 2px}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
+.steps span{font-size:12px;padding:4px 9px;border-radius:99px;background:var(--soft);color:var(--muted)}
+.steps span.done{background:#ebf8ee;color:var(--good)}
+.steps span.cur{background:var(--brand-2);color:#fff}
+.email-prev{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.email-prev .hero{height:150px;background:linear-gradient(135deg,#1f4e79,#6b8fb3);display:grid;place-items:center;color:#fff;font-size:13px;background-size:cover;background-position:center}
+.email-prev .in{padding:14px 16px}
+.email-prev h2{margin:0 0 6px;font-size:18px}
+.email-prev .cta{display:inline-block;background:var(--accent);color:#fff;padding:8px 14px;border-radius:6px;margin-top:8px}
+.drip-step{border:1px solid var(--line);border-radius:8px;padding:12px;margin-bottom:10px;background:#fff}
+.drip-step .h{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.drip-step input,.drip-step select,.drip-step textarea{border:1px solid var(--line);border-radius:7px;padding:6px 8px;background:#fff}
+.drip-step textarea{width:100%;min-height:64px}
+.list-item{padding:10px 12px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;cursor:pointer;background:#fff}
+.list-item.on{border-color:var(--brand-2);box-shadow:0 0 0 2px #dbe8f6}
+.int{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+pre.code{background:#0f172a;color:#e2e8f0;border-radius:8px;padding:12px;overflow:auto;font-size:12px}
+#toasts{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;flex-direction:column;gap:8px;max-width:360px}
+.toast{background:#18212f;color:#fff;border-radius:10px;padding:11px 14px;box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:13px;animation:in .2s ease}
+.toast.hot{background:var(--hot)}
+.toast a{color:#fff;text-decoration:underline;cursor:pointer}
+@keyframes in{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+.live{display:inline-flex;align-items:center;gap:6px}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 0 3px #d3f0da;animation:pulse 1.5s infinite}
+.live.off i{background:#98a2b3;box-shadow:none;animation:none}
+@keyframes pulse{50%{opacity:.4}}
+.bulkbar{display:flex;gap:8px;align-items:center;background:#e8f1fb;border:1px solid #c7dcf2;border-radius:8px;padding:8px 12px;margin-bottom:10px;flex-wrap:wrap}
+.hide{display:none!important}
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}.grid-side,.grid-drip{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:860px){
+  .app{grid-template-columns:1fr}
+  .side{position:sticky;top:0;height:auto;z-index:10;padding:8px 10px;display:flex;align-items:center;gap:8px}
+  .brand{padding:0}.brand small,.proto{display:none}
+  .nav{display:flex;overflow-x:auto;gap:2px}
+  .nav a{white-space:nowrap;margin:0;padding:7px 9px}
+  .nav .lbl{font-size:12.5px}
+  main{padding:16px 14px 60px}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .grid2{grid-template-columns:minmax(0,1fr)}
+  .row .score{min-width:70px}
+  .f2,.f3,.meta{grid-template-columns:1fr}
+  .bars .b{grid-template-columns:110px 1fr 40px}
+  .toolbar input[type=search]{min-width:0;flex:1}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand"><div class="logo">P</div><div><b>Paddington CRM</b><small>Prototype · sample data</small></div></div>
+    <nav class="nav" id="nav"></nav>
+    <div class="proto">Clickable prototype. All people, units and numbers are made up. Changes are saved in this browser only.</div>
+  </aside>
+  <main id="main"></main>
+</div>
+<div id="overlay"></div>
+<div id="drawer" class="drawer"></div>
+<div id="modal"></div>
+<div id="toasts"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- helpers ---------- */
+const DAY = 864e5;
+const now = () => Date.now();
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = n => new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD',maximumFractionDigits:0}).format(n || 0);
+const fmtDate = t => new Date(t).toLocaleDateString('en-CA',{month:'short',day:'numeric',year:'numeric'});
+const isoDate = t => new Date(t).toISOString().slice(0,10);
+const ago = t => { const s = (now()-t)/1000; if (s < 0) return 'in ' + Math.ceil(-s/86400) + 'd'; if (s < 60) return 'just now'; if (s < 3600) return Math.floor(s/60)+'m ago'; if (s < 86400) return Math.floor(s/3600)+'h ago'; const d = Math.floor(s/86400); return d < 30 ? d+'d ago' : fmtDate(t); };
+const uid = p => p + Math.random().toString(36).slice(2,9);
+const endOfToday = () => { const d = new Date(); d.setHours(23,59,59,999); return d.getTime(); };
+const initials = c => ((c.first||'?')[0] + (c.last||'')[0]).toUpperCase();
+const fullName = c => c ? (c.first + ' ' + c.last) : 'Unknown';
+let sd = 7;
+const R = () => { sd = (sd * 16807) % 2147483647; return (sd - 1) / 2147483646; };
+const pick = a => a[Math.floor(R()*a.length)];
+const between = (a,b) => a + R()*(b-a);
+
+/* ---------- constants ---------- */
+const PROJECTS = [
+  {id:'mr', name:'Maple Ridge Towns', site:'mapleridgetowns.ca'},
+  {id:'hv', name:'Harbourview Residences', site:'harbourviewliving.ca'},
+  {id:'cl', name:'Cedar Lane Estates', site:'cedarlaneestates.ca'},
+  {id:'pp', name:'Paddington Properties (holding)', site:'paddingtonproperties.ca'}
+];
+const proj = id => PROJECTS.find(p => p.id === id) || {name:'Unassigned', site:''};
+const USERS = [
+  {id:'u1', name:'Alex Morgan', role:'Admin'},
+  {id:'u2', name:'Jordan Kim', role:'Sales'},
+  {id:'u3', name:'Sam Patel', role:'Sales'},
+  {id:'u4', name:'Riley Chen', role:'Manager'}
+];
+const user = id => USERS.find(u => u.id === id) || {name:'Unassigned'};
+const ME = 'u1';
+const STAGES = ['New','A','B','C','D','Reserved','Purchased','Realtor','Industry','DND','Spam'];
+const NOSEND = ['DND','Spam'];
+const SOURCES = ['Meta ad','Website form','Referral','Walk-in','Realtor','Import: Spark','Import: GHL','Import: AvesDo'];
+const TAGS = ['2 Bed','3 Bed','Investor','First-time buyer','Downsizer','Budget 600-800k','Budget 800k+','Open house'];
+const UPGRADES = [
+  {id:'qz', name:'Quartz counters', price:6500},
+  {id:'hw', name:'Hardwood throughout', price:9800},
+  {id:'ac', name:'Air conditioning', price:7200},
+  {id:'ev', name:'EV charger', price:2400},
+  {id:'sh', name:'Smart home package', price:3100}
+];
+const SCHEMES = ['Coastal Light','Urban Grey','Warm Oak'];
+const LINKS = ['Brochure','Floor plans','Pricing','Book a tour','Site plan'];
+const PAGES = ['/floor-plans','/pricing','/gallery','/location','/register','/amenities'];
+const SUBJECTS = ['Final release: 6 homes left','Your floor plan package','Open house this Saturday','Price list update','Deposit structure explained'];
+const WEIGHTS = {email_open:1, email_click:6, site_visit:4, sms_in:5, call_in:5, form:8};
+const CONTRACT_FLOW = ['Drafted','Sent','Viewed','Signed by buyer','Countered','Fully signed'];
+
+/* ---------- event text ---------- */
+function makeEvent(cid, t, type, extra){
+  const c = S ? S.contacts.find(x => x.id === cid) : null;
+  const p = c ? proj(c.projects[0]) : PROJECTS[0];
+  const subj = (extra && extra.subject) || pick(SUBJECTS);
+  let text = '', meta = Object.assign({}, extra || {});
+  switch(type){
+    case 'email_sent': text = 'Email sent: "' + subj + '"'; meta.subject = subj; break;
+    case 'email_open': text = 'Opened "' + subj + '"'; meta.subject = subj; break;
+    case 'email_click': { const l = meta.link || pick(LINKS); meta.link = l; text = 'Clicked ' + l + ' in "' + subj + '"'; break; }
+    case 'site_visit': { const pg = meta.page || pick(PAGES); meta.page = pg; text = 'Visited ' + p.site + pg; break; }
+    case 'sms_out': text = 'Text sent: "' + (meta.body || 'Hi! Just checking in. Any questions about the floor plans?') + '"'; break;
+    case 'sms_in': text = 'Replied by text: "' + (meta.body || pick(['Yes, can I book a tour?','What is the deposit structure?','Is the corner unit still available?','Can you send pricing?'])) + '"'; break;
+    case 'call_out': text = 'Outbound call · ' + (meta.duration || (Math.floor(between(1,9)) + 'm ' + Math.floor(between(10,59)) + 's')) + ' · ' + (meta.outcome || pick(['Interested','Left voicemail','Booked appointment','Call back later'])); break;
+    case 'call_in': text = 'Missed call · auto text sent · voicemail: "' + (meta.body || 'Hi, calling about the townhomes, please call me back.') + '"'; break;
+    case 'note': text = 'Note: ' + (meta.body || pick(['Prefers south-facing units.','Wants to bring parents to the next showing.','Pre-approved with their bank.','Comparing with a competing project downtown.'])); break;
+    case 'form': text = 'Submitted registration form on ' + p.site; break;
+    case 'filtered': text = meta.body || 'Click filtered: security scanner opened every link within 2 seconds'; break;
+    default: text = meta.body || type;
+  }
+  return {id: uid('e'), cid, t, type, text, meta};
+}
+
+/* ---------- seed data ---------- */
+function seed(){
+  sd = 7;
+  const firsts = ['Olivia','Liam','Emma','Noah','Ava','Ethan','Sophia','Lucas','Mia','Benjamin','Charlotte','Mason','Amelia','Logan','Harper','Jacob','Ella','Owen','Chloe','Daniel','Grace','Henry','Zoe','Ryan','Nora','Arjun','Priya','Wei','Mei','Hamid','Sara','Diego'];
+  const lasts = ['Thompson','Nguyen','Singh','Martin','Wilson','Tremblay','Roy','Gagnon','Lee','Brown','Campbell','Anderson','Clark','Wong','Patel','Fraser','Murray','Bouchard','Kaur','Chen','Reid','Morin','Grant','Leblanc'];
+  const st = {contacts:[], events:[], tasks:[], units:[], contracts:[], campaigns:[], drips:[], integrations:[], amendments:[]};
+  S = st;
+  for (let i = 0; i < 64; i++){
+    const f = pick(firsts), l = pick(lasts), id = 'c' + i;
+    const projects = [pick(PROJECTS.slice(0,3)).id];
+    if (R() < .2){ const p2 = pick(PROJECTS.slice(0,3)).id; if (!projects.includes(p2)) projects.push(p2); }
+    const r = R();
+    const stage = r<.16?'New':r<.34?'A':r<.52?'B':r<.64?'C':r<.72?'D':r<.8?'Realtor':r<.85?'Industry':r<.9?'DND':r<.92?'Spam':'B';
+    const source = stage === 'Realtor' ? 'Realtor' : pick(SOURCES);
+    const created = now() - between(1,120)*DAY;
+    const tags = Array.from(new Set([pick(TAGS), R() < .5 ? pick(TAGS) : null].filter(Boolean)));
+    st.contacts.push({id, first:f, last:l, email:(f+'.'+l+i+'@example.com').toLowerCase(), phone:'+1 (604) 555-'+String(1000 + (i*137)%9000).padStart(4,'0'), projects, stage, owner:pick(USERS.slice(1)).id, source, campaign: source==='Meta ad' ? pick(['Spring launch','Townhome promo','Retargeting']) : '', tags, consent:{type: R()<.82 ? 'Express' : 'Implied', source, date:created}, unsub:false, createdAt:created});
+  }
+  for (const c of st.contacts){
+    st.events.push(Object.assign(makeEvent(c.id, c.createdAt, 'created'), {text:'Lead created from ' + c.source + (c.campaign ? ' · ' + c.campaign : '')}));
+    const n = Math.floor(between(2,11));
+    for (let k = 0; k < n; k++){
+      const t = c.createdAt + R()*(now() - c.createdAt - 3*DAY);
+      st.events.push(makeEvent(c.id, Math.max(c.createdAt+60000, t), pick(['email_sent','email_open','email_click','site_visit','sms_out','sms_in','call_out','note','email_open'])));
+    }
+  }
+  // recent bursts so some leads are hot
+  const hotIds = ['c2','c5','c11','c17','c23','c30','c41','c52'];
+  hotIds.forEach((cid,i) => {
+    const c = st.contacts.find(x => x.id === cid); if (NOSEND.includes(c.stage)) c.stage = 'A';
+    const base = now() - between(.05, 1.2)*DAY;
+    const subj = pick(SUBJECTS);
+    st.events.push(makeEvent(cid, base, 'email_open', {subject:subj}));
+    st.events.push(makeEvent(cid, base+20*60000, 'email_open', {subject:subj}));
+    st.events.push(makeEvent(cid, base+21*60000, 'email_click', {subject:subj, link:'Pricing'}));
+    st.events.push(makeEvent(cid, base+23*60000, 'site_visit', {page:'/pricing'}));
+    if (i % 2) st.events.push(makeEvent(cid, base+40*60000, 'email_click', {subject:subj, link:'Floor plans'}));
+    if (i % 3 === 0) st.events.push(makeEvent(cid, base+90*60000, 'sms_in'));
+  });
+  // filtered (bot / Apple preload) examples
+  ['c3','c8','c14'].forEach(cid => {
+    st.events.push(makeEvent(cid, now()-between(1,6)*DAY, 'filtered'));
+    st.events.push(makeEvent(cid, now()-between(1,6)*DAY, 'filtered', {body:'Open not counted: Apple Mail preloaded the email'}));
+  });
+  // duplicates from old systems
+  const d1 = Object.assign({}, st.contacts[3], {id:'c90', email:'old.' + st.contacts[3].email, source:'Import: GHL', projects:[st.contacts[3].projects[0]], stage:'New', tags:[]});
+  const d2 = Object.assign({}, st.contacts[10], {id:'c91', phone:st.contacts[10].phone, email:st.contacts[10].email.replace('@example.com','@mail.example.com'), source:'Import: AvesDo', stage:'B', tags:['Investor']});
+  [d1,d2].forEach(d => { st.contacts.push(d); st.events.push(Object.assign(makeEvent(d.id, d.createdAt - 200*DAY, 'created'), {text:'Imported from ' + d.source.replace('Import: ','')})); st.events.push(makeEvent(d.id, d.createdAt - 150*DAY, 'note', {body:'Visited the presentation centre last year.'})); });
+
+  // units, contracts
+  let kn = 1001;
+  PROJECTS.slice(0,3).forEach(p => {
+    for (let i = 0; i < 14; i++){
+      const type = p.id==='mr' ? (R()<.75 ? '3 Bed Town' : '2 Bed') : p.id==='hv' ? (R()<.5 ? '1 Bed' : '2 Bed') : (R()<.5 ? '2 Bed' : '3 Bed Town');
+      const sqft = Math.round(type==='1 Bed' ? between(560,700) : type==='2 Bed' ? between(820,1050) : between(1350,1700));
+      const ppsf = type==='3 Bed Town' ? between(660,740) : between(860,980);
+      const price = Math.round(sqft*ppsf/1000)*1000;
+      const label = p.id==='mr' ? 'TH-' + (i+1) : p.id==='hv' ? (2 + Math.floor(i/4)) + '0' + (i%4+1) : 'L' + (i+1);
+      const r = R();
+      const status = r<.38 ? 'Available' : r<.47 ? 'Held' : r<.62 ? 'Reserved' : 'Sold';
+      const u = {id:'u-'+p.id+i, project:p.id, label, type, sqft, price, status, scheme:'', upgrades:[], buyer:'', history:[{t:now()-75*DAY, price:Math.round(price*0.955/1000)*1000, by:'Riley Chen'},{t:now()-21*DAY, price, by:'Riley Chen'}]};
+      if (status === 'Reserved' || status === 'Sold'){
+        const cand = st.contacts.find(c => c.projects.includes(p.id) && ['A','B','C','D','New'].includes(c.stage) && !st.units.some(x => x.buyer === c.id));
+        if (cand){
+          u.buyer = cand.id; cand.stage = status === 'Sold' ? 'Purchased' : 'Reserved';
+          u.scheme = pick(SCHEMES); u.upgrades = UPGRADES.filter(() => R() < .35).map(x => x.id);
+          const created = now() - between(status==='Sold' ? 40 : 3, status==='Sold' ? 200 : 30)*DAY;
+          const kstatus = status === 'Sold' ? 'Fully signed' : pick(['Drafted','Sent','Viewed','Signed by buyer']);
+          const total = price + u.upgrades.reduce((s,id) => s + UPGRADES.find(x => x.id===id).price, 0);
+          const dueBase = kstatus === 'Fully signed' ? created : now();
+          const deps = [5,5,5].map((pct,j) => ({label:['1st','2nd','3rd'][j] + ' deposit', amount:Math.round(total*pct/100), due:dueBase + [7,90,180][j]*DAY, received: dueBase + [7,90,180][j]*DAY < now() ? dueBase + [5,88,176][j]*DAY : 0}));
+          st.contracts.push({id:'K-' + (kn++), unit:u.id, cid:cand.id, status:kstatus, created, updated:created + between(0,3)*DAY, closing:now() + between(200,500)*DAY, realtor:'', commission:0, counter:'', deposits:deps, amendments:[]});
+          st.events.push(Object.assign(makeEvent(cand.id, created, 'contract'), {text:'Contract ' + ('K-' + (kn-1)) + ' created for ' + p.name + ' ' + label}));
+        } else { u.status = 'Available'; }
+      }
+      st.units.push(u);
+    }
+  });
+  // tasks
+  const tt = ['Call back about pricing','Send floor plans','Follow up after open house','Confirm deposit received','Book second showing','Send parking and storage info'];
+  for (let i = 0; i < 20; i++){
+    const c = pick(st.contacts.filter(x => !NOSEND.includes(x.stage)));
+    st.tasks.push({id:uid('t'), cid:c.id, title:pick(tt), due: now() + Math.round(between(-2,5))*DAY, done:false, owner: i < 8 ? ME : c.owner});
+  }
+  st.campaigns = [
+    {id:'m1', channel:'email', name:'Harbourview: final release', segment:'Harbourview · Stages A to C', sentAt:now()-12*DAY, sent:412, delivered:405, opens:221, clicks:64, replies:0, unsub:3},
+    {id:'m2', channel:'email', name:'Maple Ridge open house invite', segment:'Maple Ridge · All active', sentAt:now()-5*DAY, sent:538, delivered:529, opens:268, clicks:91, replies:0, unsub:5},
+    {id:'m3', channel:'sms', name:'Cedar Lane price list update', segment:'Cedar Lane · Stages A to B', sentAt:now()-3*DAY, sent:188, delivered:184, opens:0, clicks:31, replies:22, unsub:2},
+    {id:'m4', channel:'sms', name:'Open house reminder', segment:'Tag: Open house', sentAt:now()-1*DAY, sent:96, delivered:95, opens:0, clicks:12, replies:9, unsub:0}
+  ];
+  st.drips = [
+    {id:'d1', name:'New Meta lead · 14 days', trigger:'New lead from a Meta ad', status:'Active', approved:true, enrolled:38, stop:{reply:true, dnd:true, booked:true}, steps:[
+      {day:0, channel:'sms', subject:'', body:'Hi {first_name}, thanks for your interest in {project}! Would you like the floor plans and current pricing?'},
+      {day:0, channel:'email', subject:'Your {project} brochure', body:'Hi {first_name},\n\nHere is the brochure and the latest price list for {project}. The presentation centre is open Saturday and Sunday, 12 to 5.\n\n[Brochure] [Floor plans] [Book a tour]'},
+      {day:2, channel:'sms', subject:'', body:'Hi {first_name}, any questions on the floor plans? Happy to hold a time for a private tour this week.'},
+      {day:5, channel:'email', subject:'Which home fits you best?', body:'Hi {first_name},\n\nMost buyers at {project} choose between our 2 and 3 bedroom plans. Here is a quick comparison...'},
+      {day:10, channel:'email', subject:'Deposit structure, explained simply', body:'Hi {first_name},\n\nA lot of buyers ask how deposits work. Here is the schedule: 5% on signing, 5% in 90 days, 5% in 180 days...'}
+    ]},
+    {id:'d2', name:'After open house', trigger:'Tag added: Open house', status:'Draft', approved:false, enrolled:0, stop:{reply:true, dnd:true, booked:true}, steps:[
+      {day:0, channel:'sms', subject:'', body:'Thanks for coming by today, {first_name}! Want me to send the pricing for the homes you looked at?'},
+      {day:1, channel:'email', subject:'Great to meet you at {project}', body:'Hi {first_name},\n\nThanks for visiting. Here is everything we talked about...'}
+    ]}
+  ];
+  st.integrations = [
+    {id:'meta', name:'Meta Lead Ads', status:'Pending app review', tone:'warn', desc:'New leads from Meta forms land in the CRM in under a minute, tagged with campaign and ad.'},
+    {id:'twilio', name:'Twilio (texts and calls)', status:'Sender registration submitted', tone:'warn', desc:'Text blasts, two-way texting, browser calling, missed-call text-back, voicemail transcription.'},
+    {id:'docusign', name:'DocuSign', status:'Sandbox connected', tone:'warn', desc:'Send contracts and amendments, signing order buyer then vendor, live status updates.'},
+    {id:'ses', name:'Email sending (Amazon SES)', status:'Connected', tone:'good', desc:'Blasts and drips, delivery, bounce and unsubscribe handling.'},
+    {id:'tracking', name:'Website tracking', status:'Installed on 2 of 3 sites', tone:'warn', desc:'Tracks page visits by known leads on each project website.'},
+    {id:'ai', name:'AI assistant', status:'Connected', tone:'good', desc:'Drafts drip sequences, email copy and text replies for staff to review.'}
+  ];
+  return st;
+}
+
+/* ---------- state ---------- */
+const KEY = 'pp-crm-prototype-v1';
+let S = null;
+try { S = JSON.parse(localStorage.getItem(KEY)); } catch(e){ S = null; }
+if (!S || !S.contacts) S = seed();
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} };
+save();
+const U = {route:'dashboard', sel:new Set(), q:'', fProject:'', fStage:'', fTag:'', sort:'score', live:true, drawer:null, dtab:'timeline', invProject:'mr', invStatus:'', invSel:new Set(), drip:'d1', campTab:'email', pipeProject:'', feedType:'', range:30, kFilter:''};
+
+const C = id => S.contacts.find(c => c.id === id);
+const eventsOf = cid => S.events.filter(e => e.cid === cid).sort((a,b) => b.t - a.t);
+const lastActivity = cid => { let m = 0; for (const e of S.events) if (e.cid === cid && e.t > m) m = e.t; return m; };
+function scoreMap(){
+  const m = {}, cut = now() - 14*DAY;
+  for (const e of S.events){ if (e.t < cut) continue; const w = WEIGHTS[e.type]; if (!w) continue; m[e.cid] = (m[e.cid]||0) + w * (1 - (now()-e.t)/(14*DAY)*0.5); }
+  for (const k in m) m[k] = Math.min(100, Math.round(m[k]*2.6));
+  return m;
+}
+const HOT = 40;
+function addEvent(cid, type, extra, t){ const e = makeEvent(cid, t || now(), type, extra); S.events.push(e); return e; }
+function canSend(c, channel){ if (!c || NOSEND.includes(c.stage) || c.unsub) return false; if (channel === 'sms' && !c.phone) return false; if (channel === 'email' && !c.email) return false; return true; }
+function unitTotal(u){ return u.price + (u.upgrades||[]).reduce((s,id) => s + (UPGRADES.find(x => x.id===id)||{price:0}).price, 0); }
+function fill(tpl, c){ const p = c ? proj(c.projects[0]) : PROJECTS[0]; return String(tpl).replace(/\{first_name\}/g, c ? c.first : 'there').replace(/\{project\}/g, p.name); }
+
+/* ---------- UI primitives ---------- */
+function toast(html, cls){ const t = document.createElement('div'); t.className = 'toast ' + (cls||''); t.innerHTML = html; $('#toasts').appendChild(t); setTimeout(() => t.remove(), 5200); }
+function openModal(title, body, foot, wide){
+  $('#modal').innerHTML = '<div class="mbox ' + (wide ? 'wide' : '') + '"><div class="mh"><h3>' + esc(title) + '</h3><button class="close" data-a="close-modal" aria-label="Close">×</button></div><div class="mb">' + body + '</div>' + (foot ? '<div class="mf">' + foot + '</div>' : '') + '</div>';
+  $('#modal').classList.add('show');
+}
+function closeModal(){ $('#modal').classList.remove('show'); $('#modal').innerHTML = ''; }
+const modalOpen = () => $('#modal').classList.contains('show');
+function head(title, actions){ return '<div class="page-head"><h1>' + esc(title) + '</h1><div class="actions">' + (actions||'') + '</div></div>'; }
+function stagePill(s){ const cls = s==='A' ? 'hot' : ['Reserved','Purchased'].includes(s) ? 'good' : NOSEND.includes(s) ? 'bad' : ['Realtor','Industry'].includes(s) ? 'purple' : s==='New' ? 'blue' : ''; return '<span class="pill ' + cls + '">' + esc(s) + '</span>'; }
+function scoreCell(v){ v = v || 0; return '<div class="score ' + (v>=HOT ? 'hot' : '') + '"><div class="bar"><i style="width:' + v + '%"></i></div><b>' + v + '</b></div>'; }
+function bars(rows){ const max = Math.max(1, ...rows.map(r => r[1])); return '<div class="bars">' + rows.map(r => '<div class="b"><span class="ellipsis">' + esc(r[0]) + '</span><div class="track"><i style="width:' + (r[1]/max*100) + '%"></i></div><span class="n">' + (r[2] || r[1]) + '</span></div>').join('') + '</div>'; }
+function evIcon(type){ const m = {email_sent:['email','✉'], email_open:['email','◎'], email_click:['email','↗'], site_visit:['web','⌂'], form:['web','✎'], sms_out:['sms','➤'], sms_in:['sms','💬'], call_out:['call','☎'], call_in:['call','☏'], note:['sys','✎'], created:['sys','＋'], stage:['sys','⇄'], contract:['sys','▤'], assign:['sys','👤'], filtered:['filtered','⦸'], task:['sys','✓'], merge:['sys','⇉']}; const x = m[type] || ['sys','•']; return '<div class="dot ' + x[0] + '">' + x[1] + '</div>'; }
+function evRow(e, showName){ const c = C(e.cid); return '<div class="ev ' + (e.type==='filtered' ? 'filtered' : '') + '">' + evIcon(e.type) + '<div class="grow" style="min-width:0">' + (showName && c ? '<a data-a="open-contact" data-id="' + c.id + '"><b>' + esc(fullName(c)) + '</b></a> <span class="muted small">· ' + esc(proj(c.projects[0]).name) + '</span><br>' : '') + '<span>' + esc(e.text) + '</span><div class="muted small">' + ago(e.t) + '</div></div></div>'; }
+const ENGAGE = ['email_open','email_click','site_visit','sms_in','call_in','form'];
+
+/* ---------- nav ---------- */
+const NAV = [
+  ['dashboard','Dashboard','◧'],['contacts','Contacts','☰'],['pipeline','Pipeline','▥'],['activity','Live activity','◉'],
+  ['campaigns','Campaigns','✉'],['drips','AI drips','✦'],['inventory','Inventory','▦'],['contracts','Contracts','▤'],
+  ['reports','Reports','▲'],['settings','Settings','⚙']
+];
+function renderNav(){
+  const sm = scoreMap();
+  const hot = S.contacts.filter(c => (sm[c.id]||0) >= HOT && !NOSEND.includes(c.stage)).length;
+  $('#nav').innerHTML = NAV.map(n => '<a href="#/' + n[0] + '" class="' + (U.route===n[0] ? 'on' : '') + '"><span class="ic">' + n[2] + '</span><span class="lbl">' + n[1] + '</span>' + (n[0]==='activity' && hot ? '<span class="count">' + hot + '</span>' : '') + '</a>').join('');
+}
+
+/* ---------- views ---------- */
+function vDashboard(){
+  const sm = scoreMap(), cs = S.contacts;
+  const newL = cs.filter(c => c.createdAt > now()-7*DAY).length;
+  const hot = cs.filter(c => (sm[c.id]||0) >= HOT && !NOSEND.includes(c.stage)).sort((a,b) => sm[b.id]-sm[a.id]);
+  const due = S.tasks.filter(t => !t.done && t.due <= endOfToday()).sort((a,b) => a.due-b.due);
+  const sold = S.units.filter(u => u.status === 'Sold').length;
+  const waiting = S.contracts.filter(k => ['Sent','Viewed','Signed by buyer','Countered'].includes(k.status)).length;
+  const recent = S.events.filter(e => ENGAGE.includes(e.type)).sort((a,b) => b.t-a.t).slice(0,7);
+  const bySrc = {}; cs.filter(c => c.createdAt > now()-30*DAY).forEach(c => bySrc[c.source] = (bySrc[c.source]||0)+1);
+  return head('Dashboard', '<span class="live ' + (U.live ? '' : 'off') + '"><i></i>' + (U.live ? 'Live' : 'Paused') + '</span><button class="btn pri" data-a="new-contact">＋ Add lead</button>') +
+  '<div class="kpis">' +
+    kpi('New leads (7 days)', newL) + kpi('Hot leads now', hot.length, 'hot') + kpi('Tasks due today', due.length) +
+    kpi('Units sold', sold + ' / ' + S.units.length) + kpi('Contracts awaiting signature', waiting) +
+  '</div>' +
+  '<div class="grid2"><section class="card"><h3>Hot leads <span class="pill hot">' + hot.length + '</span><a class="right small" href="#/activity">Live activity →</a></h3>' +
+    (hot.slice(0,6).map(c => '<div class="row"><span class="avatar">' + initials(c) + '</span><div class="grow"><a data-a="open-contact" data-id="' + c.id + '"><b>' + esc(fullName(c)) + '</b></a><div class="muted small ellipsis">' + esc(lastEngage(c.id)) + '</div></div>' + scoreCell(sm[c.id]) + '<button class="btn sm" data-a="call" data-id="' + c.id + '">☎ Call</button></div>').join('') || '<div class="empty">No hot leads right now</div>') +
+  '</section><section class="card"><h3>My tasks due <a class="right small" href="#/contacts">All contacts →</a></h3>' + taskList(due.filter(t => t.owner===ME).slice(0,7)) + '</section></div>' +
+  '<div class="grid2"><section class="card feed"><h3>Latest buyer activity</h3>' + recent.map(e => evRow(e, true)).join('') + '</section>' +
+  '<section class="card"><h3>Leads by source <span class="muted small right">last 30 days</span></h3>' + bars(Object.entries(bySrc).sort((a,b) => b[1]-a[1])) + '</section></div>';
+}
+function kpi(l, v, cls){ return '<div class="kpi"><div class="v" style="' + (cls==='hot' ? 'color:var(--hot)' : '') + '">' + v + '</div><div class="l">' + l + '</div></div>'; }
+function lastEngage(cid){ const e = S.events.filter(x => x.cid===cid && ENGAGE.includes(x.type)).sort((a,b) => b.t-a.t)[0]; return e ? e.text + ' · ' + ago(e.t) : 'No recent activity'; }
+function taskList(ts){
+  if (!ts.length) return '<div class="empty">Nothing due. Nice.</div>';
+  return ts.map(t => { const c = C(t.cid); const over = t.due < new Date().setHours(0,0,0,0); return '<div class="row"><input type="checkbox" data-a="task-done" data-id="' + t.id + '" ' + (t.done ? 'checked' : '') + '><div class="grow"><b>' + esc(t.title) + '</b><div class="small muted">' + (c ? '<a data-a="open-contact" data-id="' + c.id + '">' + esc(fullName(c)) + '</a> · ' : '') + esc(user(t.owner).name) + '</div></div><span class="pill ' + (over ? 'bad' : 'warn') + '">' + (over ? 'Overdue' : 'Today') + '</span></div>'; }).join('');
+}
+
+function filteredContacts(){
+  const sm = scoreMap(), q = U.q.trim().toLowerCase();
+  let list = S.contacts.filter(c =>
+    (!q || (fullName(c) + ' ' + c.email + ' ' + c.phone + ' ' + c.tags.join(' ')).toLowerCase().includes(q)) &&
+    (!U.fProject || c.projects.includes(U.fProject)) && (!U.fStage || c.stage === U.fStage) && (!U.fTag || c.tags.includes(U.fTag)));
+  const la = {}; list.forEach(c => la[c.id] = lastActivity(c.id));
+  if (U.sort === 'score') list.sort((a,b) => (sm[b.id]||0) - (sm[a.id]||0) || la[b.id]-la[a.id]);
+  if (U.sort === 'recent') list.sort((a,b) => la[b.id]-la[a.id]);
+  if (U.sort === 'newest') list.sort((a,b) => b.createdAt - a.createdAt);
+  if (U.sort === 'name') list.sort((a,b) => fullName(a).localeCompare(fullName(b)));
+  return {list, sm, la};
+}
+function findDuplicates(){
+  const groups = [], seen = new Set();
+  const norm = p => String(p||'').replace(/\D/g,'');
+  S.contacts.forEach(a => { if (seen.has(a.id)) return; const g = S.contacts.filter(b => b.id !== a.id && !seen.has(b.id) && ((norm(a.phone) && norm(a.phone) === norm(b.phone)) || (a.email && a.email.toLowerCase() === String(b.email).toLowerCase()))); if (g.length){ groups.push([a, ...g]); seen.add(a.id); g.forEach(x => seen.add(x.id)); } });
+  return groups;
+}
+function vContacts(){
+  const {list, sm, la} = filteredContacts();
+  const dups = findDuplicates();
+  const opt = (arr, val, all) => '<option value="">' + all + '</option>' + arr.map(x => '<option value="' + esc(x[0]) + '" ' + (val===x[0] ? 'selected' : '') + '>' + esc(x[1]) + '</option>').join('');
+  return head('Contacts', '<button class="btn" data-a="import">⇪ Import CSV</button><button class="btn" data-a="export-contacts">⇩ Export</button><button class="btn pri" data-a="new-contact">＋ Add lead</button>') +
+  (dups.length ? '<div class="note warn" style="margin-bottom:12px">⚠ ' + dups.length + ' possible duplicate ' + (dups.length===1 ? 'person' : 'people') + ' found across Spark, GHL and AvesDo imports. <a data-a="dups">Review and merge →</a></div>' : '') +
+  '<div class="toolbar"><input type="search" id="q" placeholder="Search name, email, phone, tag" value="' + esc(U.q) + '">' +
+    '<select id="fProject">' + opt(PROJECTS.map(p => [p.id, p.name]), U.fProject, 'All projects') + '</select>' +
+    '<select id="fStage">' + opt(STAGES.map(s => [s, 'Stage ' + s]), U.fStage, 'All stages') + '</select>' +
+    '<select id="fTag">' + opt(TAGS.map(t => [t, t]), U.fTag, 'All tags') + '</select>' +
+    '<select id="sort">' + [['score','Sort: engagement'],['recent','Sort: last activity'],['newest','Sort: newest'],['name','Sort: name']].map(o => '<option value="' + o[0] + '" ' + (U.sort===o[0] ? 'selected' : '') + '>' + o[1] + '</option>').join('') + '</select>' +
+    '<span class="muted small">' + list.length + ' contacts</span></div>' +
+  (U.sel.size ? '<div class="bulkbar"><b>' + U.sel.size + ' selected</b><button class="btn sm" data-a="bulk-sms">💬 Text each</button><button class="btn sm" data-a="bulk-email">✉ Email</button><button class="btn sm" data-a="bulk-tag">🏷 Add tag</button><button class="btn sm" data-a="bulk-assign">👤 Assign</button><button class="btn sm" data-a="bulk-drip">✦ Add to drip</button><button class="btn sm" data-a="clear-sel">Clear</button></div>' : '') +
+  '<div class="tbl-wrap"><table><thead><tr><th><input type="checkbox" data-a="sel-all" ' + (list.length && list.every(c => U.sel.has(c.id)) ? 'checked' : '') + '></th><th>Name</th><th>Project</th><th>Stage</th><th>Owner</th><th>Source</th><th>Engagement</th><th>Last activity</th></tr></thead><tbody>' +
+  list.map(c => '<tr class="click" data-a="open-contact" data-id="' + c.id + '"><td data-stop="1"><input type="checkbox" data-a="sel" data-id="' + c.id + '" ' + (U.sel.has(c.id) ? 'checked' : '') + '></td><td><div class="who"><span class="avatar">' + initials(c) + '</span><div><b>' + esc(fullName(c)) + '</b><div class="muted small">' + esc(c.email) + '</div></div></div></td><td>' + c.projects.map(p => '<span class="pill">' + esc(proj(p).name.split(' ')[0] + (p==='pp' ? '' : '')) + '</span>').join(' ') + '</td><td>' + stagePill(c.stage) + '</td><td>' + esc(user(c.owner).name) + '</td><td class="small">' + esc(c.source) + '</td><td>' + scoreCell(sm[c.id]) + '</td><td class="small muted">' + (la[c.id] ? ago(la[c.id]) : '') + '</td></tr>').join('') +
+  '</tbody></table></div>';
+}
+
+function vPipeline(){
+  const sm = scoreMap();
+  const list = S.contacts.filter(c => !U.pipeProject || c.projects.includes(U.pipeProject));
+  return head('Pipeline', '<select id="pipeProject" class="btn"><option value="">All projects</option>' + PROJECTS.map(p => '<option value="' + p.id + '" ' + (U.pipeProject===p.id ? 'selected' : '') + '>' + esc(p.name) + '</option>').join('') + '</select>') +
+  '<p class="muted small" style="margin-top:-8px">Drag a card to change its stage. DND and Spam are excluded from every blast and drip.</p>' +
+  '<div class="kanban">' + STAGES.map(s => { const cs = list.filter(c => c.stage === s).sort((a,b) => (sm[b.id]||0)-(sm[a.id]||0)); return '<div class="col" data-stage="' + s + '"><h4><span>' + esc(s) + '</span><span class="muted">' + cs.length + '</span></h4>' + cs.slice(0,40).map(c => '<div class="kcard" draggable="true" data-drag="' + c.id + '" data-a="open-contact" data-id="' + c.id + '"><b>' + esc(fullName(c)) + '</b><div class="small muted ellipsis">' + esc(proj(c.projects[0]).name) + ' · ' + esc(user(c.owner).name.split(' ')[0]) + '</div><div style="margin-top:6px">' + scoreCell(sm[c.id]) + '</div></div>').join('') + '</div>'; }).join('') + '</div>';
+}
+
+function vActivity(){
+  const sm = scoreMap();
+  const types = {'':'All activity', email:'Email opens and clicks', web:'Website visits', sms:'Texts and calls'};
+  const match = e => !U.feedType || (U.feedType==='email' && ['email_open','email_click'].includes(e.type)) || (U.feedType==='web' && ['site_visit','form'].includes(e.type)) || (U.feedType==='sms' && ['sms_in','call_in'].includes(e.type));
+  const feed = S.events.filter(e => (ENGAGE.includes(e.type) || e.type==='filtered') && match(e)).sort((a,b) => b.t-a.t).slice(0,60);
+  const top = S.contacts.filter(c => !NOSEND.includes(c.stage)).sort((a,b) => (sm[b.id]||0)-(sm[a.id]||0)).slice(0,10);
+  return head('Live activity', '<span class="live ' + (U.live ? '' : 'off') + '"><i></i>' + (U.live ? 'Updating live' : 'Paused') + '</span><button class="btn" data-a="toggle-live">' + (U.live ? 'Pause' : 'Resume') + '</button>') +
+  '<div class="tabs">' + Object.entries(types).map(t => '<button data-a="feed-type" data-v="' + t[0] + '" class="' + (U.feedType===t[0] ? 'on' : '') + '">' + t[1] + '</button>').join('') + '</div>' +
+  '<div class="grid-side"><section class="card feed">' + (feed.map(e => evRow(e, true)).join('') || '<div class="empty">No activity yet</div>') + '</section>' +
+  '<section class="card"><h3>Most engaged now</h3><p class="muted small" style="margin-top:-6px">Score from the last 14 days. Clicks and visits count most; filtered bot clicks and Apple Mail preloads don\'t count.</p>' +
+    top.map(c => '<div class="row"><span class="avatar">' + initials(c) + '</span><div class="grow"><a data-a="open-contact" data-id="' + c.id + '"><b>' + esc(fullName(c)) + '</b></a><div class="small muted">' + esc(user(c.owner).name) + '</div></div>' + scoreCell(sm[c.id]) + '</div>').join('') + '</section></div>';
+}
+
+function vCampaigns(){
+  const list = S.campaigns.filter(m => m.channel === U.campTab).sort((a,b) => b.sentAt-a.sentAt);
+  const pct = (a,b) => b ? Math.round(a/b*100) + '%' : '·';
+  return head('Campaigns', '<button class="btn pri" data-a="new-blast" data-ch="email">✉ New email blast</button><button class="btn pri" data-a="new-blast" data-ch="sms">💬 New text blast</button>') +
+  '<div class="tabs"><button data-a="camp-tab" data-v="email" class="' + (U.campTab==='email' ? 'on' : '') + '">Email blasts</button><button data-a="camp-tab" data-v="sms" class="' + (U.campTab==='sms' ? 'on' : '') + '">Text blasts</button></div>' +
+  '<div class="tbl-wrap"><table><thead><tr><th>Campaign</th><th>Audience</th><th>Sent</th><th class="num">Delivered</th>' + (U.campTab==='email' ? '<th class="num">Opened*</th>' : '<th class="num">Replies</th>') + '<th class="num">Clicked</th><th class="num">Unsubscribed</th></tr></thead><tbody>' +
+  list.map(m => '<tr><td><b>' + esc(m.name) + '</b></td><td class="small">' + esc(m.segment) + '</td><td class="small muted">' + fmtDate(m.sentAt) + '</td><td class="num">' + m.delivered + '</td>' + (U.campTab==='email' ? '<td class="num">' + m.opens + ' <span class="muted small">' + pct(m.opens, m.delivered) + '</span></td>' : '<td class="num">' + m.replies + '</td>') + '<td class="num">' + m.clicks + ' <span class="muted small">' + pct(m.clicks, m.delivered) + '</span></td><td class="num">' + m.unsub + '</td></tr>').join('') +
+  '</tbody></table></div>' + (U.campTab==='email' ? '<p class="muted small">* Opens are approximate. Apple Mail preloads emails, so engagement scores rely mostly on clicks and site visits.</p>' : '<p class="muted small">Every text goes to each person individually, never as a group thread. Replies land on the contact\'s timeline.</p>');
+}
+
+function vDrips(){
+  const d = S.drips.find(x => x.id === U.drip) || S.drips[0];
+  return head('AI drips', '<button class="btn ai" data-a="drip-ai">✦ Generate a new drip with AI</button>') +
+  '<div class="grid-drip"><div>' + S.drips.map(x => '<div class="list-item ' + (x.id===d.id ? 'on' : '') + '" data-a="pick-drip" data-id="' + x.id + '"><b>' + esc(x.name) + '</b><div class="small muted">' + esc(x.trigger) + '</div><div style="margin-top:6px"><span class="pill ' + (x.status==='Active' ? 'good' : 'warn') + '">' + x.status + '</span> <span class="small muted">' + x.enrolled + ' enrolled · ' + x.steps.length + ' steps</span></div></div>').join('') + '</div>' +
+  (d ? '<section class="card"><h3>' + esc(d.name) + ' <span class="pill ' + (d.status==='Active' ? 'good' : 'warn') + '">' + d.status + '</span></h3>' +
+    '<div class="f2"><div class="f"><label>Starts when</label><input id="drip-trigger" value="' + esc(d.trigger) + '"></div><div class="f"><label>Stops when</label><div class="check"><input type="checkbox" data-a="drip-stop" data-k="reply" ' + (d.stop.reply ? 'checked' : '') + '> Lead replies</div><div class="check"><input type="checkbox" data-a="drip-stop" data-k="booked" ' + (d.stop.booked ? 'checked' : '') + '> Appointment booked</div><div class="check"><input type="checkbox" data-a="drip-stop" data-k="dnd" ' + (d.stop.dnd ? 'checked' : '') + '> Stage becomes DND, Reserved or Purchased</div></div></div>' +
+    d.steps.map((s,i) => '<div class="drip-step"><div class="h"><b>Step ' + (i+1) + '</b><span class="muted small">Day</span><input type="number" min="0" style="width:64px" data-step="' + i + '" data-k="day" value="' + s.day + '"><select data-step="' + i + '" data-k="channel"><option value="email" ' + (s.channel==='email' ? 'selected' : '') + '>Email</option><option value="sms" ' + (s.channel==='sms' ? 'selected' : '') + '>Text</option></select>' + (s.channel==='email' ? '<input style="flex:1;min-width:180px" placeholder="Subject" data-step="' + i + '" data-k="subject" value="' + esc(s.subject) + '">' : '<span style="flex:1"></span>') + '<button class="btn sm ai" data-a="step-ai" data-i="' + i + '">✦ Rewrite</button><button class="btn sm danger" data-a="step-del" data-i="' + i + '">Remove</button></div><textarea data-step="' + i + '" data-k="body">' + esc(s.body) + '</textarea></div>').join('') +
+    '<button class="btn" data-a="step-add">＋ Add step</button>' +
+    '<div class="note" style="margin-top:14px">AI writes the draft; your sales team edits and approves it before anything is sent. Merge fields: {first_name}, {project}. Contacts without consent, or marked DND or Spam, are skipped automatically.</div>' +
+    '<div class="check" style="margin-top:12px"><input type="checkbox" data-a="drip-approve" ' + (d.approved ? 'checked' : '') + '> I reviewed every step and approve this drip</div>' +
+    '<div class="actions" style="margin-top:10px"><button class="btn pri" data-a="drip-toggle" ' + (!d.approved && d.status!=='Active' ? 'disabled' : '') + '>' + (d.status==='Active' ? 'Pause drip' : 'Activate drip') + '</button><button class="btn" data-a="drip-save">Save changes</button></div></section>' : '') + '</div>';
+}
+
+function vInventory(){
+  const p = proj(U.invProject);
+  let units = S.units.filter(u => u.project === U.invProject && (!U.invStatus || u.status === U.invStatus));
+  const all = S.units.filter(u => u.project === U.invProject);
+  const cnt = s => all.filter(u => u.status === s).length;
+  return head('Inventory', '<button class="btn" data-a="export-units">⇩ Export to Excel (CSV)</button>') +
+  '<div class="tabs">' + PROJECTS.slice(0,3).map(x => '<button data-a="inv-proj" data-v="' + x.id + '" class="' + (U.invProject===x.id ? 'on' : '') + '">' + esc(x.name) + '</button>').join('') + '</div>' +
+  '<div class="kpis" style="grid-template-columns:repeat(4,1fr)">' + kpi('Available', cnt('Available')) + kpi('Held', cnt('Held')) + kpi('Reserved', cnt('Reserved')) + kpi('Sold', cnt('Sold')) + '</div>' +
+  '<div class="toolbar"><select id="invStatus"><option value="">All statuses</option>' + ['Available','Held','Reserved','Sold'].map(s => '<option ' + (U.invStatus===s ? 'selected' : '') + '>' + s + '</option>').join('') + '</select>' +
+  (U.invSel.size ? '<b>' + U.invSel.size + ' selected</b><button class="btn sm" data-a="bulk-price">Change price</button><button class="btn sm" data-a="inv-clear">Clear</button>' : '<span class="muted small">Select units to change prices in bulk. Every change is kept in the price history.</span>') + '</div>' +
+  '<div class="tbl-wrap"><table><thead><tr><th></th><th>Unit</th><th>Type</th><th class="num">Sq ft</th><th class="num">List price</th><th class="num">$/sq ft</th><th>Status</th><th>Colour scheme</th><th>Upgrades</th><th class="num">Total</th><th>Buyer</th><th></th></tr></thead><tbody>' +
+  units.map(u => { const b = C(u.buyer); return '<tr><td><input type="checkbox" data-a="inv-sel" data-id="' + u.id + '" ' + (U.invSel.has(u.id) ? 'checked' : '') + '></td><td><b>' + esc(u.label) + '</b></td><td>' + esc(u.type) + '</td><td class="num">' + u.sqft.toLocaleString() + '</td><td class="num">' + money(u.price) + (u.history.length > 1 ? ' <span class="muted small" title="Price history">(' + (u.history.length-1) + ' changes)</span>' : '') + '</td><td class="num">' + money(u.price/u.sqft) + '</td><td><span class="pill ' + ({Available:'good', Held:'warn', Reserved:'blue', Sold:''}[u.status]) + '">' + u.status + '</span></td><td>' + esc(u.scheme || '·') + '</td><td class="small">' + (u.upgrades.length ? u.upgrades.map(id => esc(UPGRADES.find(x => x.id===id).name)).join(', ') : '·') + '</td><td class="num">' + money(unitTotal(u)) + '</td><td>' + (b ? '<a data-a="open-contact" data-id="' + b.id + '">' + esc(fullName(b)) + '</a>' : '<span class="muted">·</span>') + '</td><td><button class="btn sm" data-a="edit-unit" data-id="' + u.id + '">Edit</button></td></tr>'; }).join('') +
+  '</tbody></table></div>';
+}
+
+function depProgress(k){ const total = k.deposits.reduce((s,d) => s+d.amount, 0), got = k.deposits.filter(d => d.received).reduce((s,d) => s+d.amount, 0); return {total, got}; }
+function vContracts(){
+  const ks = S.contracts.filter(k => !U.kFilter || k.status === U.kFilter).sort((a,b) => b.updated-a.updated);
+  const cls = s => ({Drafted:'', Sent:'blue', Viewed:'blue', 'Signed by buyer':'warn', Countered:'purple', 'Fully signed':'good'}[s]);
+  return head('Contracts', '<button class="btn" data-a="bulk-amend">⇉ Bulk amendment</button><button class="btn pri" data-a="new-contract">＋ New contract</button>') +
+  '<div class="tabs"><button data-a="k-filter" data-v="" class="' + (!U.kFilter ? 'on' : '') + '">All</button>' + CONTRACT_FLOW.map(s => '<button data-a="k-filter" data-v="' + s + '" class="' + (U.kFilter===s ? 'on' : '') + '">' + s + ' <span class="muted small">' + S.contracts.filter(k => k.status===s).length + '</span></button>').join('') + '</div>' +
+  '<div class="tbl-wrap"><table><thead><tr><th>Contract</th><th>Buyer</th><th>Project / unit</th><th class="num">Price incl. upgrades</th><th>Status</th><th>Deposits received</th><th>Next deposit due</th><th>Updated</th></tr></thead><tbody>' +
+  ks.map(k => { const u = S.units.find(x => x.id===k.unit), c = C(k.cid), dp = depProgress(k), next = k.deposits.find(d => !d.received); const overdue = next && next.due < now(); return '<tr class="click" data-a="open-contract" data-id="' + k.id + '"><td><b>' + k.id + '</b>' + (k.amendments.length ? ' <span class="pill">' + k.amendments.length + ' amendment' + (k.amendments.length>1 ? 's' : '') + '</span>' : '') + '</td><td>' + esc(fullName(c)) + '</td><td>' + esc(proj(u.project).name) + ' · ' + esc(u.label) + '</td><td class="num">' + money(unitTotal(u)) + '</td><td><span class="pill ' + cls(k.status) + '">' + k.status + '</span></td><td>' + money(dp.got) + ' <span class="muted small">of ' + money(dp.total) + '</span></td><td>' + (next ? '<span class="' + (overdue ? 'pill bad' : 'small') + '">' + fmtDate(next.due) + (overdue ? ' · overdue' : '') + '</span>' : '<span class="pill good">All received</span>') + '</td><td class="small muted">' + ago(k.updated) + '</td></tr>'; }).join('') +
+  '</tbody></table></div>';
+}
+
+function vReports(){
+  const since = now() - U.range*DAY;
+  const leads = S.contacts.filter(c => c.createdAt >= since);
+  const tally = (arr, fn) => { const m = {}; arr.forEach(x => { const k = fn(x); m[k] = (m[k]||0)+1; }); return Object.entries(m).sort((a,b) => b[1]-a[1]); };
+  const sales = PROJECTS.slice(0,3).map(p => { const us = S.units.filter(u => u.project===p.id && u.status==='Sold'); return [p.name, us.reduce((s,u) => s+unitTotal(u), 0), us.length + ' sold · ' + money(us.reduce((s,u) => s+unitTotal(u), 0))]; });
+  const team = USERS.slice(1).map(u => { const ids = new Set(S.contacts.filter(c => c.owner===u.id).map(c => c.id)); const n = S.events.filter(e => ids.has(e.cid) && ['call_out','sms_out','email_sent','note'].includes(e.type) && e.t >= since).length; return [u.name, n]; });
+  return head('Reports', '<select id="range" class="btn">' + [7,30,90,365].map(d => '<option value="' + d + '" ' + (U.range===d ? 'selected' : '') + '>Last ' + d + ' days</option>').join('') + '</select><button class="btn" data-a="export-contacts">⇩ Export leads</button>') +
+  '<div class="kpis" style="grid-template-columns:repeat(4,1fr)">' + kpi('New leads', leads.length) + kpi('Reserved + purchased', S.contacts.filter(c => ['Reserved','Purchased'].includes(c.stage)).length) + kpi('Sales volume (sold)', money(S.units.filter(u => u.status==='Sold').reduce((s,u) => s+unitTotal(u),0))) + kpi('Deposits received', money(S.contracts.reduce((s,k) => s+depProgress(k).got, 0))) + '</div>' +
+  '<div class="grid2"><section class="card"><h3>Leads by source</h3>' + bars(tally(leads, c => c.source)) + '</section><section class="card"><h3>Leads by project</h3>' + bars(tally(leads, c => proj(c.projects[0]).name)) + '</section></div>' +
+  '<div class="grid2"><section class="card"><h3>Pipeline by stage <span class="muted small right">all contacts</span></h3>' + bars(STAGES.map(s => [s, S.contacts.filter(c => c.stage===s).length])) + '</section><section class="card"><h3>Sales by project</h3>' + bars(sales) + '</section></div>' +
+  '<div class="grid2"><section class="card"><h3>Meta campaign lead volume</h3>' + bars(tally(leads.filter(c => c.campaign), c => c.campaign)) + '</section><section class="card"><h3>Team follow-ups (calls, texts, emails, notes)</h3>' + bars(team) + '</section></div>';
+}
+
+function vSettings(){
+  return head('Settings', '<button class="btn danger" data-a="reset">Reset demo data</button>') +
+  '<h3 style="margin:4px 0 10px">Integrations</h3><div class="int">' + S.integrations.map(i => '<div class="card"><h3>' + esc(i.name) + '</h3><span class="pill ' + i.tone + '">' + esc(i.status) + '</span><p class="small muted">' + esc(i.desc) + '</p><button class="btn sm" data-a="int-toggle" data-id="' + i.id + '">' + (i.tone==='good' ? 'Manage' : 'Mark connected (demo)') + '</button></div>').join('') + '</div>' +
+  '<div class="note" style="margin:12px 0 20px">Meta app review, Twilio sender registration and DocuSign go-live review are submitted in week 1, because each approval can take weeks.</div>' +
+  '<div class="grid2"><section class="card"><h3>Website tracking script</h3><p class="small muted">Paste once on each project website. Visits are tied to a known lead when they arrive from a tracked email or text link, or fill in a form.</p><pre class="code">&lt;script async src="https://crm.paddingtonproperties.ca/t.js"\n  data-site="harbourview"&gt;&lt;/script&gt;</pre></section>' +
+  '<section class="card"><h3>Users and roles</h3>' + USERS.map(u => '<div class="row"><span class="avatar">' + u.name.split(' ').map(x => x[0]).join('') + '</span><div class="grow"><b>' + esc(u.name) + '</b><div class="small muted">' + (u.role==='Sales' ? 'Sees own leads' : 'Sees all leads') + '</div></div><span class="pill">' + u.role + '</span></div>').join('') + '</section></div>' +
+  '<section class="card"><h3>Consent (CASL)</h3><p class="small muted" style="margin:0">Every contact stores consent type, source and date. Blasts and drips skip anyone without valid consent or who unsubscribed. Every email has an unsubscribe link; texting STOP opts a number out automatically.</p></section>';
+}
+
+/* ---------- drawer ---------- */
+function renderDrawer(){
+  const c = C(U.drawer); if (!c){ closeDrawer(); return; }
+  const sm = scoreMap(), evs = eventsOf(c.id), cut = now()-30*DAY;
+  const cntT = types => evs.filter(e => types.includes(e.type) && e.t >= cut).length;
+  const tasks = S.tasks.filter(t => t.cid === c.id).sort((a,b) => a.done-b.done || a.due-b.due);
+  const deals = S.contracts.filter(k => k.cid === c.id);
+  const consentOk = canSend(c, 'email');
+  $('#drawer').innerHTML = '<div class="dh"><div class="top"><span class="avatar" style="width:44px;height:44px;font-size:15px">' + initials(c) + '</span><div><h2>' + esc(fullName(c)) + '</h2><div class="small muted">' + esc(c.email) + ' · ' + esc(c.phone) + '</div><div style="margin-top:6px">' + c.projects.map(p => '<span class="pill blue">' + esc(proj(p).name) + '</span>').join(' ') + ' ' + c.tags.map(t => '<span class="pill">' + esc(t) + '</span>').join(' ') + ' <a class="small" data-a="add-tag" data-id="' + c.id + '">＋ tag</a></div></div><button class="close" data-a="close-drawer" aria-label="Close">×</button></div>' +
+    '<div class="actions" style="margin-top:12px"><button class="btn pri" data-a="call" data-id="' + c.id + '">☎ Call</button><button class="btn" data-a="text" data-id="' + c.id + '">💬 Text</button><button class="btn" data-a="email" data-id="' + c.id + '">✉ Email</button><button class="btn" data-a="note" data-id="' + c.id + '">✎ Note</button><button class="btn" data-a="log" data-id="' + c.id + '">Log call/text</button><button class="btn" data-a="task" data-id="' + c.id + '">✓ Task</button></div></div>' +
+  '<div class="db"><div class="meta"><div><label>Stage</label><select data-a="set-stage" data-id="' + c.id + '">' + STAGES.map(s => '<option ' + (s===c.stage ? 'selected' : '') + '>' + s + '</option>').join('') + '</select></div><div><label>Owner</label><select data-a="set-owner" data-id="' + c.id + '">' + USERS.map(u => '<option value="' + u.id + '" ' + (u.id===c.owner ? 'selected' : '') + '>' + esc(u.name) + '</option>').join('') + '</select></div>' +
+    '<div><label>Original source</label>' + esc(c.source) + (c.campaign ? ' · ' + esc(c.campaign) : '') + '</div><div><label>Consent</label>' + (c.unsub ? '<span class="pill bad">Unsubscribed</span>' : esc(c.consent.type) + ' · ' + fmtDate(c.consent.date)) + (consentOk ? '' : ' <span class="pill bad">Not sendable</span>') + '</div></div>' +
+    '<div class="small muted">Engagement, last 30 days</div><div class="engage"><div><b>' + (sm[c.id]||0) + '</b><span>Score</span></div><div><b>' + cntT(['email_open']) + '</b><span>Opens*</span></div><div><b>' + cntT(['email_click']) + '</b><span>Link clicks</span></div><div><b>' + cntT(['site_visit','form']) + '</b><span>Site visits</span></div></div>' +
+    '<div class="tabs" style="margin-top:12px">' + [['timeline','Timeline (' + evs.length + ')'],['tasks','Tasks (' + tasks.filter(t => !t.done).length + ')'],['deals','Deals (' + deals.length + ')']].map(t => '<button data-a="dtab" data-v="' + t[0] + '" class="' + (U.dtab===t[0] ? 'on' : '') + '">' + t[1] + '</button>').join('') + '</div>' +
+    (U.dtab==='timeline' ? '<div class="feed">' + evs.map(e => evRow(e, false)).join('') + '</div>' :
+     U.dtab==='tasks' ? (tasks.length ? tasks.map(t => '<div class="row"><input type="checkbox" data-a="task-done" data-id="' + t.id + '" ' + (t.done ? 'checked' : '') + '><div class="grow" style="' + (t.done ? 'text-decoration:line-through;color:var(--muted)' : '') + '"><b>' + esc(t.title) + '</b><div class="small muted">' + fmtDate(t.due) + ' · ' + esc(user(t.owner).name) + '</div></div></div>').join('') : '<div class="empty">No tasks</div>') :
+     (deals.length ? deals.map(k => { const u = S.units.find(x => x.id===k.unit); return '<div class="row"><div class="grow"><a data-a="open-contract" data-id="' + k.id + '"><b>' + k.id + '</b></a> · ' + esc(proj(u.project).name) + ' ' + esc(u.label) + '<div class="small muted">' + money(unitTotal(u)) + '</div></div><span class="pill">' + k.status + '</span></div>'; }).join('') : '<div class="empty">No deals yet. <a data-a="new-contract" data-cid="' + c.id + '">Create a contract</a></div>')) +
+  '</div>';
+}
+function openDrawer(id){ U.drawer = id; U.dtab = 'timeline'; renderDrawer(); $('#drawer').classList.add('show'); $('#overlay').classList.add('show'); }
+function closeDrawer(){ U.drawer = null; $('#drawer').classList.remove('show'); $('#overlay').classList.remove('show'); }
+
+/* ---------- render ---------- */
+const VIEWS = {dashboard:vDashboard, contacts:vContacts, pipeline:vPipeline, activity:vActivity, campaigns:vCampaigns, drips:vDrips, inventory:vInventory, contracts:vContracts, reports:vReports, settings:vSettings};
+function render(){
+  const r = (location.hash.replace(/^#\/?/, '') || 'dashboard').split('/')[0];
+  U.route = VIEWS[r] ? r : 'dashboard';
+  const active = document.activeElement, aid = active && active.id, pos = active && active.selectionStart;
+  $('#main').innerHTML = VIEWS[U.route]();
+  renderNav();
+  if (aid && $('#' + aid)){ const el = $('#' + aid); el.focus(); try { if (pos != null) el.setSelectionRange(pos, pos); } catch(e){} }
+  if (U.drawer) renderDrawer();
+}
+function refresh(){ save(); render(); }
+window.addEventListener('hashchange', () => { U.sel.clear(); render(); window.scrollTo(0,0); });
+
+/* ---------- modals: contact actions ---------- */
+function mCall(id){
+  const c = C(id);
+  openModal('Calling ' + fullName(c), '<div style="text-align:center;padding:10px 0"><div class="avatar" style="width:64px;height:64px;font-size:22px">' + initials(c) + '</div><h2 style="margin:10px 0 2px">' + esc(c.phone) + '</h2><div class="muted" id="call-timer">Connecting through Twilio…</div></div><div class="f2"><div class="f"><label>Outcome</label><select id="call-outcome"><option>Interested</option><option>Booked appointment</option><option>Left voicemail</option><option>Call back later</option><option>Not interested</option></select></div><div class="f"><label>Follow-up task (optional)</label><input id="call-task" placeholder="e.g. Send pricing Friday"></div></div><div class="f"><label>Call notes</label><textarea id="call-notes" placeholder="What did you talk about?"></textarea></div><div class="check"><input type="checkbox" id="call-rec" checked> Record call (caller hears a consent notice)</div>',
+    '<button class="btn" data-a="close-modal">Cancel</button><button class="btn pri" data-a="call-save" data-id="' + id + '">Hang up and log call</button>');
+  let s = 0; const tm = setInterval(() => { const el = $('#call-timer'); if (!el){ clearInterval(tm); return; } s++; el.textContent = 'On call · ' + Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); }, 1000);
+}
+function mText(id){
+  const c = C(id), thread = eventsOf(id).filter(e => ['sms_out','sms_in','call_in'].includes(e.type)).slice(0,6).reverse();
+  openModal('Text ' + fullName(c), (thread.length ? '<div class="feed" style="margin-bottom:10px">' + thread.map(e => evRow(e,false)).join('') + '</div>' : '') + (canSend(c,'sms') ? '' : '<div class="note warn">This contact is DND, Spam or unsubscribed. Texts are blocked.</div>') + '<div class="f"><label>Message</label><textarea id="sms-body" maxlength="480">Hi ' + esc(c.first) + ', </textarea></div><button class="btn ai sm" data-a="ai-sms" data-id="' + id + '">✦ Suggest a reply with AI</button>',
+    '<button class="btn" data-a="close-modal">Cancel</button><button class="btn pri" data-a="sms-send" data-id="' + id + '" ' + (canSend(c,'sms') ? '' : 'disabled') + '>Send text</button>');
+}
+function mEmail(id){
+  const c = C(id);
+  openModal('Email ' + fullName(c), (canSend(c,'email') ? '' : '<div class="note warn">This contact can\'t receive email (DND, Spam, unsubscribed or no consent).</div>') + '<div class="f"><label>Subject</label><input id="em-subj" value="Following up on ' + esc(proj(c.projects[0]).name) + '"></div><div class="f"><label>Message</label><textarea id="em-body" style="min-height:140px">Hi ' + esc(c.first) + ',\n\n</textarea></div><button class="btn ai sm" data-a="ai-email" data-id="' + id + '">✦ Draft with AI</button>',
+    '<button class="btn" data-a="close-modal">Cancel</button><button class="btn pri" data-a="email-send" data-id="' + id + '" ' + (canSend(c,'email') ? '' : 'disabled') + '>Send email</button>');
+}
+function mNote(id){ openModal('Add note', '<div class="f"><label>Note (visible to the whole team)</label><textarea id="note-body"></textarea></div>', '<button class="btn" data-a="close-modal">Cancel</button><button class="btn pri" data-a="note-save" data-id="' + id + '">Save note</button>'); }
+function mLog(id){ openModal('Log a call or text made outside the CRM', '<div class="f2"><div class="f"><label>Type</label><select id="log-type"><option value="call_out">Phone call</option><option value="sms_out">Text from my phone</option><option value="sms_in">Text they sent me</option></select></div><div class="f"><label>When</label><input type="datetime-local" id="log-when" value="' + new Date(now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16) + '"></div></div><div class="f"><label>Details</label><textarea id="log-body" placeholder="Summary of the conversation"></textarea></div>', '<button class="btn" data-a="close-modal">Cancel</button><button class="btn pri" data-a="log-save" data-id="' + id + '">Add to timeline</button>'); }
+function mTask(id){ openModal('New task', '<div class="f"><label>Task</label><input id="task-title" placeholder="e.g. Send floor plans"></div><div class="f2"><div class="f"><label>Due</label><input type="date" id="task-due" value="' + isoDate(now()+DAY) + '"></div><div class="f"><label>Assigned to</label><select id="task-owner">' + USERS.map(u => '<option value="' + u.id + '" ' + (u.id===C(id).owner ? 'selected' : '') + '>' + esc(u.name) + '</option>').join('') + '</select></div></div>', '<button class="btn" data-a="close-modal">Cancel</button><button class="btn pri" data-a="task-save" data-id="' + id + '">Add task</button>'); }
+function mNewContact(){
+  openModal('Add lead', '<div class="f2"><div class="f"><label>First name</label><input id="nc-first"></div><div class="f"><label>Last name</label><input id="nc-last"></div></div><div class="f2"><div class="f"><label>Email</label><input id="nc-email" type="email"></div><div class="f"><label>Phone</label><input id="nc-phone"></div></div><div class="f3"><div class="f"><label>Project</label><select id="nc-proj">' + PROJECTS.map(p => '<option value="' + p.id + '">' + esc(p.name) + '</option>').join('') + '</select></div><div class="f"><label>Source</label><select id="nc-src">' + SOURCES.map(s => '<option>' + s + '</option>').join('') + '</select></div><div class="f"><label>Assign to</label><select id="nc-owner"><option value="auto">Auto (round robin)</option>' + USERS.map(u => '<option value="' + u.id + '">' + esc(u.name) + '</option>').join('') + '</select></div></div><div class="f"><label>Consent (CASL)</label><select id="nc-consent"><option>Express</option><option>Implied</option><option value="none">No consent yet</option></select></div><div class="note">If the email or phone already exists, the lead is merged into the existing contact instead of creating a duplicate.</div>',
+    '<button class="btn" data-a="close-modal">Cancel</button><button class="btn pri" data-a="nc-save">Add lead</button>');
+}
+let rr = 0;
+function upsertContact(d){
+  const norm = p => String(p||'').replace(/\D/g,'');
+  const ex = S.contacts.find(c => (d.email && c.email.toLowerCase() === d.email.toLowerCase()) || (norm(d.phone).length >= 7 && norm(c.phone) === norm(d.phone)));
+  if (ex){ if (d.project && !ex.projects.includes(d.project)) ex.projects.push(d.project); addEvent(ex.id, 'merge', {body:'New lead matched this contact (' + d.source + '), merged instead of duplicated'}); return {c:ex, merged:true}; }
+  const owner = d.owner && d.owner !== 'auto' ? d.owner : USERS.slice(1)[(rr++) % 3].id;
+  const c = {id:uid('c'), first:d.first||'Unknown', last:d.last||'', email:d.email||'', phone:d.phone||'', projects:[d.project||'pp'], stage:'New', owner, source:d.source||'Manual', campaign:d.campaign||'', tags:[], consent:{type:d.consent==='none' ? 'None' : (d.consent||'Express'), source:d.source||'Manual', date:now()}, unsub:d.consent==='none', createdAt:now()};
+  S.contacts.push(c); addEvent(c.id, 'created', {body:'Lead created from ' + c.source + (c.campaign ? ' · ' + c.campaign : '')});
+  return {c, merged:false};
+}
+function mImport(){
+  openModal('Import contacts', '<p class="small muted" style="margin-top:0">Upload a CSV exported from Spark, GoHighLevel or AvesDo, or paste rows below. Columns: first, last, email, phone, project, source. Duplicates are matched on email and phone and merged.</p><div class="f"><input type="file" id="imp-file" accept=".csv,text/csv"></div><div class="f"><label>Or paste CSV</label><textarea id="imp-text" style="min-height:130px;font-family:monospace;font-size:12px">first,last,email,phone,project,source\nHannah,Lee,hannah.lee@example.com,+1 (604) 555-7781,hv,Import: Spark\nMarco,Rossi,marco.rossi@example.com,+1 (604) 555-2290,mr,Import: GHL\n' + esc(S.contacts[0].first + ',' + S.contacts[0].last + ',' + S.contacts[0].email + ',' + S.contacts[0].phone) + ',cl,Import: AvesDo</textarea></div>',
+    '<button class="btn" data-a="close-modal">Cancel</button><button class="btn pri" data-a="imp-run">Import</button>');
+  $('#imp-file').addEventListener('change', ev => { const f = ev.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { $('#imp-text').value = r.result; }; r.readAsText(f); });
+}
+function parseCSV(text){
+  const rows = []; let row = [], cur = '', q = false;
+  for (let i = 0; i < text.length; i++){ const ch = text[i];
+    if (q){ if (ch === '"' && text[i+1] === '"'){ cur += '"'; i++; } else if (ch === '"') q = false; else cur += ch; }
+    else if (ch === '"') q = true; else if (ch === ','){ row.push(cur); cur = ''; } else if (ch === '\n' || ch === '\r'){ if (ch === '\r' && text[i+1] === '\n') i++; row.push(cur); rows.push(row); row = []; cur = ''; } else cur += ch; }
+  if (cur || row.length){ row.push(cur); rows.push(row); }
+  return rows.filter(r => r.some(x => x.trim()));
+}
+function mDups(){
+  const gs = findDuplicates();
+  openModal('Possible duplicates', gs.length ? gs.map((g,i) => '<div class="card" style="margin-bottom:10px"><h3>' + esc(fullName(g[0])) + ' <span class="muted small right">' + g.length + ' records</span></h3>' + g.map(c => '<div class="row"><div class="grow"><b>' + esc(fullName(c)) + '</b> <span class="small muted">· ' + esc(c.source) + '</span><div class="small muted">' + esc(c.email) + ' · ' + esc(c.phone) + ' · ' + eventsOf(c.id).length + ' timeline items</div></div>' + stagePill(c.stage) + '</div>').join('') + '<button class="btn sm pri" data-a="merge" data-i="' + i + '" style="margin-top:8px">Merge into one record</button></div>').join('') : '<div class="empty">No duplicates found</div>', '<button class="btn" data-a="close-modal">Done</button>');
+}
+
+/* ---------- modals: blasts ---------- */
+function audience(f, ch){
+  const list = S.contacts.filter(c => (!f.project || c.projects.includes(f.project)) && (!f.stage || c.stage === f.stage) && (!f.tag || c.tags.includes(f.tag)));
+  const ok = list.filter(c => canSend(c, ch) && c.consent.type !== 'None');
+  return {all:list, ok};
+}
+let blastSel = null;
+function mBlast(ch, ids){
+  blastSel = ids || null;
+  const segment = ids ? '<div class="note">' + ids.length + ' selected contacts</div>' :
+    '<div class="f3"><div class="f"><label>Project</label><select id="bl-proj" data-a="bl-upd"><option value="">All projects</option>' + PROJECTS.map(p => '<option value="' + p.id + '">' + esc(p.name) + '</option>').join('') + '</select></div><div class="f"><label>Stage</label><select id="bl-stage" data-a="bl-upd"><option value="">All stages</option>' + STAGES.filter(s => !NOSEND.includes(s)).map(s => '<option>' + s + '</option>').join('') + '</select></div><div class="f"><label>Tag</label><select id="bl-tag" data-a="bl-upd"><option value="">Any tag</option>' + TAGS.map(t => '<option>' + t + '</option>').join('') + '</select></div></div>';
+  const emailFields = '<div class="f2"><div><div class="f"><label>Subject</label><input id="bl-subj" data-a="bl-prev" value="Final release: only a few homes left"></div><div class="f"><label>Hero image URL (optional)</label><input id="bl-img" data-a="bl-prev" placeholder="https://…/rendering.jpg"></div><div class="f"><label>Headline</label><input id="bl-h" data-a="bl-prev" value="Your new home is almost ready"></div><div class="f"><label>Body</label><textarea id="bl-body" data-a="bl-prev">Hi {first_name}, we are releasing the last homes at {project} this weekend. See the floor plans and current pricing below.</textarea></div><div class="f2"><div class="f"><label>Button text</label><input id="bl-cta" data-a="bl-prev" value="View pricing"></div><div class="f"><label>Button link (tracked)</label><select id="bl-link">' + LINKS.map(l => '<option>' + l + '</option>').join('') + '</select></div></div><button class="btn ai sm" data-a="ai-blast">✦ Draft copy with AI</button> <button class="btn sm" data-a="bl-save-tpl">Save as template</button></div><div><label class="small muted">Preview</label><div id="bl-preview"></div></div></div>';
+  const smsFields = '<div class="f"><label>Message</label><textarea id="bl-sms" maxlength="480">Hi {first_name}, the updated price list for {project} is out. Want me to send it over? Reply STOP to opt out.</textarea></div><button class="btn ai sm" data-a="ai-blast-sms">✦ Draft with AI</button><div class="note" style="margin-top:10px">Each person receives their own text from your number. Replies go to the contact\'s timeline and to their salesperson.</div>';
+  openModal(ch==='email' ? 'New email blast' : 'New text blast', '<input type="hidden" id="bl-ch" value="' + ch + '"><div class="f"><label>Campaign name</label><input id="bl-name" value="' + (ch==='email' ? 'Weekend release' : 'Price list update') + '"></div>' + segment + '<div class="note" id="bl-count" style="margin-bottom:12px"></div>' + (ch==='email' ? emailFields : smsFields),
+    '<button class="btn" data-a="close-modal">Cancel</button><button class="btn" data-a="bl-schedule">Schedule</button><button class="btn pri" data-a="bl-send">Send now</button>', ch==='email');
+  blUpdate(); if (ch==='email') blPreview();
+}
+function blFilter(){ return {project:($('#bl-proj')||{}).value||'', stage:($('#bl-stage')||{}).value||'', tag:($('#bl-tag')||{}).value||''}; }
+function blRecipients(){ const ch = $('#bl-ch').value; if (blastSel){ const all = blastSel.map(C); return {all, ok:all.filter(c => canSend(c,ch) && c.consent.type!=='None')}; } return audience(blFilter(), ch); }
+function blUpdate(){ const a = blRecipients(); $('#bl-count').innerHTML = '<b>' + a.ok.length + '</b> will receive it' + (a.all.length - a.ok.length ? ' · ' + (a.all.length - a.ok.length) + ' skipped (DND, Spam, unsubscribed or no consent)' : ''); }
+function blPreview(){
+  const el = $('#bl-preview'); if (!el) return; const img = $('#bl-img').value.trim();
+  const sample = blRecipients().ok[0];
+  el.innerHTML = '<div class="email-prev"><div class="hero" style="' + (img ? 'background-image:url(' + esc(img).replace(/[()]/g,'') + ')' : '') + '">' + (img ? '' : 'Project rendering') + '</div><div class="in"><div class="small muted">Subject: ' + esc(fill($('#bl-subj').value, sample)) + '</div><h2>' + esc(fill($('#bl-h').value, sample)) + '</h2><div>' + esc(fill($('#bl-body').value, sample)) + '</div><span class="cta">' + esc($('#bl-cta').value) + '</span><p class="small muted" style="margin-top:14px">Paddington Properties · Unsubscribe</p></div></div>';
+}
+
+/* ---------- modals: inventory ---------- */
+function mUnit(id){
+  const u = S.units.find(x => x.id === id), pc = S.contacts.filter(c => c.projects.includes(u.project) && !NOSEND.includes(c.stage));
+  openModal(proj(u.project).name + ' · ' + u.label, '<div class="f3"><div class="f"><label>List price (CAD)</label><input type="number" id="un-price" value="' + u.price + '" step="1000"></div><div class="f"><label>Status</label><select id="un-status">' + ['Available','Held','Reserved','Sold'].map(s => '<option ' + (s===u.status ? 'selected' : '') + '>' + s + '</option>').join('') + '</select></div><div class="f"><label>Colour scheme</label><select id="un-scheme"><option value="">Not chosen</option>' + SCHEMES.map(s => '<option ' + (s===u.scheme ? 'selected' : '') + '>' + s + '</option>').join('') + '</select></div></div>' +
+    '<div class="f"><label>Upgrades</label>' + UPGRADES.map(x => '<div class="check"><input type="checkbox" class="un-up" value="' + x.id + '" ' + (u.upgrades.includes(x.id) ? 'checked' : '') + '> ' + esc(x.name) + ' <span class="muted small">+' + money(x.price) + '</span></div>').join('') + '</div>' +
+    '<div class="f"><label>Buyer</label><select id="un-buyer"><option value="">None</option>' + pc.map(c => '<option value="' + c.id + '" ' + (c.id===u.buyer ? 'selected' : '') + '>' + esc(fullName(c)) + '</option>').join('') + '</select></div>' +
+    '<div class="f"><label>Price history</label><div class="tbl-wrap"><table><thead><tr><th>Date</th><th class="num">Price</th><th>Changed by</th></tr></thead><tbody>' + u.history.slice().reverse().map(h => '<tr><td>' + fmtDate(h.t) + '</td><td class="num">' + money(h.price) + '</td><td>' + esc(h.by) + '</td></tr>').join('') + '</tbody></table></div></div>',
+    '<button class="btn" data-a="close-modal">Cancel</button><button class="btn pri" data-a="unit-save" data-id="' + id + '">Save</button>');
+}
+function csvDownload(name, rows){
+  const csv = rows.map(r => r.map(v => { v = String(v == null ? '' : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g,'""') + '"' : v; }).join(',')).join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'})); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  toast('Downloaded ' + esc(name));
+}
+
+/* ---------- modals: contracts ---------- */
+function contractText(k, u, c){
+  const p = proj(u.project), ups = u.upgrades.map(id => UPGRADES.find(x => x.id===id));
+  const realtor = C(k.realtor);
+  return '<div class="doc"><h4>AGREEMENT OF PURCHASE AND SALE</h4><p>This agreement is made on <mark>' + fmtDate(k.created) + '</mark> between <mark>' + esc(fullName(c)) + '</mark> (the "Purchaser") and Paddington Properties Ltd. (the "Vendor").</p><p>The Purchaser agrees to buy <mark>' + esc(p.name) + ', Unit ' + esc(u.label) + '</mark>, a <mark>' + esc(u.type) + '</mark> home of approximately <mark>' + u.sqft.toLocaleString() + ' sq ft</mark>, for a base price of <mark>' + money(u.price) + '</mark>.</p><p>Colour scheme: <mark>' + esc(u.scheme || 'to be selected') + '</mark>. Upgrades: <mark>' + (ups.length ? ups.map(x => esc(x.name) + ' (' + money(x.price) + ')').join(', ') : 'none') + '</mark>. Total purchase price: <mark>' + money(unitTotal(u)) + '</mark>.</p><p>Deposits: ' + k.deposits.map(d => '<mark>' + esc(d.label) + ' of ' + money(d.amount) + ' due ' + fmtDate(d.due) + '</mark>').join('; ') + '.</p><p>Estimated completion: <mark>' + fmtDate(k.closing) + '</mark>.' + (realtor ? ' Co-operating realtor: <mark>' + esc(fullName(realtor)) + '</mark>, commission <mark>' + k.commission + '%</mark>.' : '') + '</p>' + (k.counter ? '<p><b>Vendor counter / mark-up:</b> <mark>' + esc(k.counter) + '</mark></p>' : '') + '<p class="small">Highlighted fields are filled automatically from the buyer, unit and deal sheet. Template: Standard APS v3.</p></div>';
+}
+function mContract(id){
+  const k = S.contracts.find(x => x.id === id), u = S.units.find(x => x.id === k.unit), c = C(k.cid);
+  const idx = CONTRACT_FLOW.indexOf(k.status);
+  const flow = CONTRACT_FLOW.map((s,i) => '<span class="' + (i < idx ? 'done' : i === idx ? 'cur' : '') + '">' + s + '</span>').join('');
+  let act = '';
+  if (k.status==='Drafted') act = '<button class="btn pri" data-a="k-step" data-id="' + id + '" data-to="Sent">Send to buyer via DocuSign</button>';
+  if (k.status==='Sent') act = '<button class="btn" data-a="k-step" data-id="' + id + '" data-to="Viewed">Simulate: buyer opens it</button>';
+  if (k.status==='Viewed' || k.status==='Countered') act = '<button class="btn" data-a="k-step" data-id="' + id + '" data-to="Signed by buyer">Simulate: buyer signs</button>';
+  if (k.status==='Signed by buyer') act = '<button class="btn" data-a="k-counter" data-id="' + id + '">Counter / mark up</button><button class="btn pri" data-a="k-step" data-id="' + id + '" data-to="Fully signed">Send to vendor to sign</button>';
+  openModal('Contract ' + k.id, '<div class="steps">' + flow + '</div>' +
+    '<div class="f2" style="margin-bottom:12px"><div><div class="small muted">Buyer</div><a data-a="open-contact" data-id="' + c.id + '"><b>' + esc(fullName(c)) + '</b></a></div><div><div class="small muted">Home</div><b>' + esc(proj(u.project).name) + ' · ' + esc(u.label) + '</b> · ' + money(unitTotal(u)) + '</div></div>' +
+    contractText(k,u,c) +
+    '<h3 style="font-size:15px;margin:16px 0 8px">Deposits</h3><div class="tbl-wrap"><table><thead><tr><th>Deposit</th><th class="num">Amount</th><th>Due</th><th>Status</th><th></th></tr></thead><tbody>' + k.deposits.map((d,i) => '<tr><td>' + esc(d.label) + '</td><td class="num">' + money(d.amount) + '</td><td>' + fmtDate(d.due) + '</td><td>' + (d.received ? '<span class="pill good">Received ' + fmtDate(d.received) + '</span>' : d.due < now() ? '<span class="pill bad">Overdue</span>' : '<span class="pill">Pending</span>') + '</td><td>' + (d.received ? '' : '<button class="btn sm" data-a="dep-recv" data-id="' + id + '" data-i="' + i + '">Mark received</button>') + '</td></tr>').join('') + '</tbody></table></div>' +
+    (k.amendments.length ? '<h3 style="font-size:15px;margin:16px 0 8px">Amendments</h3>' + k.amendments.map(a => '<div class="row"><div class="grow"><b>' + esc(a.title) + '</b><div class="small muted">' + fmtDate(a.t) + '</div></div><span class="pill blue">' + esc(a.status) + '</span></div>').join('') : ''),
+    '<button class="btn" data-a="close-modal">Close</button>' + act, true);
+}
+function mNewContract(cid){
+  const units = S.units.filter(u => ['Available','Held'].includes(u.status));
+  const buyers = S.contacts.filter(c => !NOSEND.includes(c.stage) && !['Realtor','Industry'].includes(c.stage));
+  const realtors = S.contacts.filter(c => c.stage === 'Realtor');
+  openModal('New contract · deal sheet', '<p class="small muted" style="margin-top:0">Fill in the deal sheet once. The contract is generated from your template with no retyping.</p><div class="f2"><div class="f"><label>Buyer</label><select id="nk-buyer">' + buyers.map(c => '<option value="' + c.id + '" ' + (c.id===cid ? 'selected' : '') + '>' + esc(fullName(c)) + ' · ' + esc(proj(c.projects[0]).name) + '</option>').join('') + '</select></div><div class="f"><label>Unit</label><select id="nk-unit" data-a="nk-upd">' + units.map(u => '<option value="' + u.id + '">' + esc(proj(u.project).name) + ' · ' + esc(u.label) + ' · ' + money(u.price) + '</option>').join('') + '</select></div></div>' +
+    '<div class="f3"><div class="f"><label>Colour scheme</label><select id="nk-scheme">' + SCHEMES.map(s => '<option>' + s + '</option>').join('') + '</select></div><div class="f"><label>Estimated completion</label><input type="date" id="nk-close" value="' + isoDate(now()+420*DAY) + '"></div><div class="f"><label>Deposit structure</label><select id="nk-dep"><option value="5,5,5">5% / 5% / 5%</option><option value="10,5">10% / 5%</option><option value="5,10">5% / 10%</option></select></div></div>' +
+    '<div class="f"><label>Upgrades</label>' + UPGRADES.map(x => '<label class="check" style="display:inline-flex;margin-right:14px"><input type="checkbox" class="nk-up" value="' + x.id + '"> ' + esc(x.name) + ' <span class="muted small">+' + money(x.price) + '</span></label>').join('') + '</div>' +
+    '<div class="f2"><div class="f"><label>Co-operating realtor (optional)</label><select id="nk-realtor"><option value="">None</option>' + realtors.map(c => '<option value="' + c.id + '">' + esc(fullName(c)) + '</option>').join('') + '</select></div><div class="f"><label>Realtor commission %</label><input type="number" id="nk-comm" value="2.5" step="0.25"></div></div>',
+    '<button class="btn" data-a="close-modal">Cancel</button><button class="btn pri" data-a="nk-create">Generate contract</button>', true);
+}
+function mBulkAmend(){
+  openModal('Bulk amendment', '<p class="small muted" style="margin-top:0">Send one amendment to every past purchaser in a project. Each buyer gets their own DocuSign envelope, tracked separately.</p><div class="f2"><div class="f"><label>Project</label><select id="ba-proj" data-a="ba-upd">' + PROJECTS.slice(0,3).map(p => '<option value="' + p.id + '">' + esc(p.name) + '</option>').join('') + '</select></div><div class="f"><label>Amendment</label><select id="ba-title"><option>Completion date extension</option><option>Strata fee budget update</option><option>Parking stall assignment</option><option>Disclosure statement amendment</option></select></div></div><div class="f"><label>Amendment text</label><textarea id="ba-text">The estimated completion date for {project}, Unit {unit} is amended to the date below. All other terms of the agreement with {buyer_name} remain unchanged.</textarea></div><div class="note" id="ba-count"></div>',
+    '<button class="btn" data-a="close-modal">Cancel</button><button class="btn pri" data-a="ba-send">Send amendments</button>');
+  baUpdate();
+}
+function baTargets(){ const p = $('#ba-proj').value; return S.contracts.filter(k => k.status==='Fully signed' && S.units.find(u => u.id===k.unit).project === p); }
+function baUpdate(){ const t = baTargets(); $('#ba-count').innerHTML = '<b>' + t.length + '</b> past purchasers will receive this amendment.'; }
+
+/* ---------- AI (simulated) ---------- */
+const AI = {
+  sms: c => pick(['Hi ' + c.first + ', saw you were looking at the pricing for ' + proj(c.projects[0]).name + '. Would a quick call today or tomorrow help?','Hi ' + c.first + ', happy to answer anything on the floor plans. I have tour times open Saturday at 1 or 3, would either work?','Thanks ' + c.first + '! The deposit is 5% on signing, then 5% at 90 and 180 days. Want me to hold a unit while you decide?']),
+  email: c => 'Hi ' + c.first + ',\n\nThanks for your interest in ' + proj(c.projects[0]).name + '. Based on what you\'ve been looking at, I think the 2 bedroom plans on the upper floors would suit you well. I\'ve attached the floor plans and current pricing.\n\nWould you like to come by this weekend for a private tour?\n\nBest,\n' + user(ME).name
+};
+function aiDrip(goal){
+  return [
+    {day:0, channel:'sms', subject:'', body:'Hi {first_name}, thanks for your interest in {project}! I\'m here to help with ' + goal.toLowerCase() + '. Want the floor plans and pricing?'},
+    {day:1, channel:'email', subject:'Everything you need on {project}', body:'Hi {first_name},\n\nHere are the floor plans, current pricing and deposit structure for {project}.\n\n[Floor plans] [Pricing] [Book a tour]'},
+    {day:3, channel:'sms', subject:'', body:'Hi {first_name}, any questions so far? I can hold a private tour time for you this week.'},
+    {day:7, channel:'email', subject:'Homes are moving at {project}', body:'Hi {first_name},\n\nA quick update: several homes were reserved this week. Here is what is still available in your price range...'},
+    {day:14, channel:'email', subject:'Still thinking it over?', body:'Hi {first_name},\n\nNo pressure at all. If timing has changed, just reply and let me know, and I\'ll check back in a few months.'}
+  ];
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', ev => {
+  const t = ev.target.closest('[data-a]'); if (!t) { if (ev.target.id === 'overlay') closeDrawer(); if (ev.target.id === 'modal') closeModal(); return; }
+  if (ev.target.closest('[data-stop]') && t.dataset.a === 'open-contact') return;
+  const a = t.dataset.a, id = t.dataset.id;
+  if (t.tagName === 'SELECT' || (t.tagName === 'INPUT' && !['checkbox'].includes(t.type))) return;
+  switch(a){
+    case 'close-modal': closeModal(); break;
+    case 'close-drawer': closeDrawer(); break;
+    case 'open-contact': closeModal(); openDrawer(id); break;
+    case 'dtab': U.dtab = t.dataset.v; renderDrawer(); break;
+    case 'call': mCall(id); break;
+    case 'text': mText(id); break;
+    case 'email': mEmail(id); break;
+    case 'note': mNote(id); break;
+    case 'log': mLog(id); break;
+    case 'task': mTask(id); break;
+    case 'new-contact': mNewContact(); break;
+    case 'import': mImport(); break;
+    case 'dups': mDups(); break;
+    case 'call-save': { const o = $('#call-outcome').value, n = $('#call-notes').value.trim(), tk = $('#call-task').value.trim(); addEvent(id, 'call_out', {outcome:o, duration:(Math.floor(between(1,6)) + 'm ' + Math.floor(between(5,59)) + 's') + ($('#call-rec').checked ? ' · recorded' : '')}); if (n) addEvent(id, 'note', {body:n}); if (tk) S.tasks.push({id:uid('t'), cid:id, title:tk, due:now()+DAY, done:false, owner:ME}); if (o==='Booked appointment') toast('Appointment booked. Active drips for this lead are stopped.'); closeModal(); toast('Call logged to the timeline'); refresh(); break; }
+    case 'ai-sms': $('#sms-body').value = AI.sms(C(id)); break;
+    case 'ai-email': $('#em-body').value = AI.email(C(id)); break;
+    case 'sms-send': { const b = $('#sms-body').value.trim(); if (!b) return; addEvent(id, 'sms_out', {body:b}); closeModal(); toast('Text sent'); refresh(); break; }
+    case 'email-send': { addEvent(id, 'email_sent', {subject:$('#em-subj').value}); closeModal(); toast('Email sent'); refresh(); break; }
+    case 'note-save': { const b = $('#note-body').value.trim(); if (!b) return; addEvent(id, 'note', {body:b}); closeModal(); refresh(); break; }
+    case 'log-save': { const ty = $('#log-type').value, b = $('#log-body').value.trim(), w = new Date($('#log-when').value).getTime() || now(); addEvent(id, ty, ty==='call_out' ? {outcome:b || 'Logged manually', duration:'logged'} : {body:b || '(no details)'}, w); closeModal(); toast('Added to the timeline'); refresh(); break; }
+    case 'task-save': { const ti = $('#task-title').value.trim(); if (!ti) return; S.tasks.push({id:uid('t'), cid:id, title:ti, due:new Date($('#task-due').value + 'T12:00').getTime(), done:false, owner:$('#task-owner').value}); addEvent(id, 'task', {body:'Task added: ' + ti}); closeModal(); U.dtab='tasks'; refresh(); break; }
+    case 'task-done': { const tk = S.tasks.find(x => x.id===id); tk.done = t.checked; if (tk.done) toast('Task done'); refresh(); break; }
+    case 'add-tag': { openModal('Add tag', '<div class="f"><label>Tag</label><input id="tag-v" list="tag-list"><datalist id="tag-list">' + TAGS.map(x => '<option value="' + esc(x) + '">').join('') + '</datalist></div>', '<button class="btn" data-a="close-modal">Cancel</button><button class="btn pri" data-a="tag-save" data-id="' + id + '">Add</button>'); break; }
+    case 'tag-save': { const v = $('#tag-v').value.trim(); const ids = id ? [id] : [...U.sel]; if (v){ ids.forEach(cid => { const c = C(cid); if (!c.tags.includes(v)) c.tags.push(v); }); if (!TAGS.includes(v)) TAGS.push(v); } closeModal(); refresh(); break; }
+    case 'nc-save': { const d = {first:$('#nc-first').value.trim(), last:$('#nc-last').value.trim(), email:$('#nc-email').value.trim(), phone:$('#nc-phone').value.trim(), project:$('#nc-proj').value, source:$('#nc-src').value, owner:$('#nc-owner').value, consent:$('#nc-consent').value}; if (!d.first && !d.email && !d.phone) return; const r = upsertContact(d); closeModal(); toast(r.merged ? 'Matched an existing contact. Merged, no duplicate created.' : 'Lead added and assigned to ' + esc(user(r.c.owner).name)); refresh(); openDrawer(r.c.id); break; }
+    case 'imp-run': { const rows = parseCSV($('#imp-text').value); const hdr = rows.shift().map(h => h.trim().toLowerCase()); let added = 0, merged = 0; rows.forEach(r => { const o = {}; hdr.forEach((h,i) => o[h] = (r[i]||'').trim()); const res = upsertContact({first:o.first||o.first_name, last:o.last||o.last_name, email:o.email, phone:o.phone, project:PROJECTS.some(p => p.id===o.project) ? o.project : 'pp', source:o.source||'Import: CSV'}); res.merged ? merged++ : added++; }); closeModal(); toast(added + ' added, ' + merged + ' merged into existing contacts'); refresh(); break; }
+    case 'merge': { const g = findDuplicates()[+t.dataset.i]; if (!g) return; const keep = g[0]; g.slice(1).forEach(d => { S.events.forEach(e => { if (e.cid===d.id) e.cid = keep.id; }); S.tasks.forEach(x => { if (x.cid===d.id) x.cid = keep.id; }); S.contracts.forEach(x => { if (x.cid===d.id) x.cid = keep.id; }); d.projects.forEach(p => { if (!keep.projects.includes(p)) keep.projects.push(p); }); d.tags.forEach(p => { if (!keep.tags.includes(p)) keep.tags.push(p); }); S.contacts = S.contacts.filter(c => c.id !== d.id); }); addEvent(keep.id, 'merge', {body:'Merged ' + (g.length-1) + ' duplicate record(s) from older systems. Full history kept.'}); save(); toast('Merged into one record'); mDups(); render(); break; }
+    case 'sel': { t.checked ? U.sel.add(id) : U.sel.delete(id); render(); break; }
+    case 'sel-all': { const {list} = filteredContacts(); if (t.checked) list.forEach(c => U.sel.add(c.id)); else U.sel.clear(); render(); break; }
+    case 'clear-sel': U.sel.clear(); render(); break;
+    case 'bulk-sms': mBlast('sms', [...U.sel]); break;
+    case 'bulk-email': mBlast('email', [...U.sel]); break;
+    case 'bulk-tag': openModal('Add tag to ' + U.sel.size + ' contacts', '<div class="f"><label>Tag</label><input id="tag-v" list="tag-list"><datalist id="tag-list">' + TAGS.map(x => '<option value="' + esc(x) + '">').join('') + '</datalist></div>', '<button class="btn" data-a="close-modal">Cancel</button><button class="btn pri" data-a="tag-save">Add</button>'); break;
+    case 'bulk-assign': openModal('Assign ' + U.sel.size + ' contacts', '<div class="f"><label>Salesperson</label><select id="as-v">' + USERS.map(u => '<option value="' + u.id + '">' + esc(u.name) + '</option>').join('') + '</select></div>', '<button class="btn" data-a="close-modal">Cancel</button><button class="btn pri" data-a="assign-save">Assign</button>'); break;
+    case 'assign-save': { const v = $('#as-v').value; U.sel.forEach(cid => { C(cid).owner = v; addEvent(cid, 'assign', {body:'Assigned to ' + user(v).name}); }); closeModal(); toast(U.sel.size + ' contacts assigned to ' + esc(user(v).name)); U.sel.clear(); refresh(); break; }
+    case 'bulk-drip': openModal('Add ' + U.sel.size + ' contacts to a drip', '<div class="f"><label>Drip</label><select id="dr-v">' + S.drips.map(d => '<option value="' + d.id + '">' + esc(d.name) + ' (' + d.status + ')</option>').join('') + '</select></div>', '<button class="btn" data-a="close-modal">Cancel</button><button class="btn pri" data-a="drip-enroll">Add</button>'); break;
+    case 'drip-enroll': { const d = S.drips.find(x => x.id === $('#dr-v').value); const ok = [...U.sel].filter(cid => canSend(C(cid),'email')); d.enrolled += ok.length; closeModal(); toast(ok.length + ' enrolled in "' + esc(d.name) + '"' + (U.sel.size - ok.length ? ', ' + (U.sel.size - ok.length) + ' skipped' : '')); U.sel.clear(); refresh(); break; }
+    case 'export-contacts': { const sm = scoreMap(); csvDownload('contacts.csv', [['First','Last','Email','Phone','Projects','Stage','Owner','Source','Campaign','Tags','Consent','Score']].concat(S.contacts.map(c => [c.first,c.last,c.email,c.phone,c.projects.map(p => proj(p).name).join('; '),c.stage,user(c.owner).name,c.source,c.campaign,c.tags.join('; '),c.consent.type,sm[c.id]||0]))); break; }
+    case 'toggle-live': U.live = !U.live; render(); break;
+    case 'feed-type': U.feedType = t.dataset.v; render(); break;
+    case 'camp-tab': U.campTab = t.dataset.v; render(); break;
+    case 'new-blast': mBlast(t.dataset.ch); break;
+    case 'ai-blast': $('#bl-subj').value = pick(['Last chance: final homes at {project}','{first_name}, your floor plan shortlist','This weekend only: private previews at {project}']); $('#bl-h').value = pick(['Find your home at {project}','The final release is here','Come see it in person']); $('#bl-body').value = 'Hi {first_name}, we\'re opening the final homes at {project} this weekend. Upper-floor plans with views are the most requested, so we\'re offering private previews first to people on our list.'; blPreview(); break;
+    case 'ai-blast-sms': $('#bl-sms').value = pick(['Hi {first_name}, private previews at {project} this Saturday. Want me to save you a time? Reply STOP to opt out.','Hi {first_name}, new pricing for {project} just came out. Should I send it over? Reply STOP to opt out.']); break;
+    case 'bl-save-tpl': toast('Saved as a reusable template'); break;
+    case 'bl-schedule': toast('Scheduled for Saturday 9:00 AM'); closeModal(); break;
+    case 'bl-send': {
+      const ch = $('#bl-ch').value, a = blRecipients(), name = $('#bl-name').value || 'Untitled';
+      const subj = ch==='email' ? $('#bl-subj').value : '';
+      a.ok.forEach(c => addEvent(c.id, ch==='email' ? 'email_sent' : 'sms_out', ch==='email' ? {subject:fill(subj, c)} : {body:fill($('#bl-sms').value, c)}));
+      const f = blastSel ? null : blFilter();
+      S.campaigns.push({id:uid('m'), channel:ch, name, segment: blastSel ? blastSel.length + ' selected contacts' : [f.project ? proj(f.project).name : 'All projects', f.stage ? 'Stage ' + f.stage : '', f.tag ? 'Tag: ' + f.tag : ''].filter(Boolean).join(' · '), sentAt:now(), sent:a.ok.length, delivered:a.ok.length, opens:0, clicks:0, replies:0, unsub:0, live:true, subject:subj});
+      closeModal(); toast((ch==='email' ? 'Email' : 'Text') + ' sent to ' + a.ok.length + ' people individually. Watch Live activity for opens, clicks and replies.'); U.sel.clear(); U.campTab = ch; refresh(); break; }
+    case 'pick-drip': U.drip = id; render(); break;
+    case 'drip-ai': openModal('Generate a drip with AI', '<div class="f"><label>Name</label><input id="da-name" value="Cedar Lane: new Meta leads"></div><div class="f"><label>Goal</label><input id="da-goal" value="Booking a presentation centre tour"></div><div class="f2"><div class="f"><label>Starts when</label><select id="da-trig"><option>New lead from a Meta ad</option><option>New lead from a website form</option><option>Tag added: Open house</option><option>Stage changes to B</option></select></div><div class="f"><label>Tone</label><select><option>Friendly and short</option><option>Professional</option><option>Luxury</option></select></div></div><div class="note">The AI writes a draft sequence. Nothing is sent until someone on your team reviews and approves it.</div>', '<button class="btn" data-a="close-modal">Cancel</button><button class="btn ai" data-a="da-go">✦ Generate draft</button>'); break;
+    case 'da-go': { const d = {id:uid('d'), name:$('#da-name').value, trigger:$('#da-trig').value, status:'Draft', approved:false, enrolled:0, stop:{reply:true, dnd:true, booked:true}, steps:aiDrip($('#da-goal').value)}; S.drips.unshift(d); U.drip = d.id; closeModal(); toast('Draft created. Review each step before activating.'); refresh(); break; }
+    case 'step-add': { const d = S.drips.find(x => x.id===U.drip); readDripForm(d); const last = d.steps[d.steps.length-1]; d.steps.push({day:(last ? last.day : 0) + 3, channel:'sms', subject:'', body:'Hi {first_name}, '}); d.approved = false; refresh(); break; }
+    case 'step-del': { const d = S.drips.find(x => x.id===U.drip); readDripForm(d); d.steps.splice(+t.dataset.i, 1); d.approved = false; refresh(); break; }
+    case 'step-ai': { const d = S.drips.find(x => x.id===U.drip); readDripForm(d); const s = d.steps[+t.dataset.i]; s.body = s.channel==='sms' ? pick(['Hi {first_name}! Quick one: would Saturday or Sunday suit you better for a tour of {project}?','Hi {first_name}, just a heads up that the homes you looked at are getting interest. Want me to hold one for 48 hours?']) : 'Hi {first_name},\n\nI wanted to share a short summary of what makes {project} different: the location, the finishes, and a deposit structure that spreads payments over 6 months.\n\n[Floor plans] [Pricing] [Book a tour]'; d.approved = false; refresh(); toast('Step rewritten. Approval reset.'); break; }
+    case 'drip-approve': { const d = S.drips.find(x => x.id===U.drip); readDripForm(d); d.approved = t.checked; refresh(); break; }
+    case 'drip-stop': { const d = S.drips.find(x => x.id===U.drip); d.stop[t.dataset.k] = t.checked; save(); break; }
+    case 'drip-save': { const d = S.drips.find(x => x.id===U.drip); readDripForm(d); refresh(); toast('Drip saved'); break; }
+    case 'drip-toggle': { const d = S.drips.find(x => x.id===U.drip); readDripForm(d); if (d.status==='Active'){ d.status = 'Paused'; } else { if (!d.approved) return; d.status = 'Active'; } toast('Drip ' + d.status.toLowerCase()); refresh(); break; }
+    case 'inv-proj': U.invProject = t.dataset.v; U.invSel.clear(); render(); break;
+    case 'inv-sel': t.checked ? U.invSel.add(id) : U.invSel.delete(id); render(); break;
+    case 'inv-clear': U.invSel.clear(); render(); break;
+    case 'edit-unit': mUnit(id); break;
+    case 'unit-save': {
+      const u = S.units.find(x => x.id===id), np = Math.round(+$('#un-price').value);
+      if (np && np !== u.price){ u.price = np; u.history.push({t:now(), price:np, by:user(ME).name}); }
+      u.status = $('#un-status').value; u.scheme = $('#un-scheme').value; u.upgrades = $$('.un-up').filter(x => x.checked).map(x => x.value); u.buyer = $('#un-buyer').value;
+      closeModal(); toast('Unit ' + esc(u.label) + ' saved'); refresh(); break; }
+    case 'bulk-price': openModal('Change price for ' + U.invSel.size + ' units', '<div class="f2"><div class="f"><label>Change by</label><select id="bp-mode"><option value="pct">Percent</option><option value="amt">Dollar amount</option></select></div><div class="f"><label>Value (use a minus for a reduction)</label><input type="number" id="bp-v" value="2"></div></div><div class="note">The old price is kept in each unit\'s price history.</div>', '<button class="btn" data-a="close-modal">Cancel</button><button class="btn pri" data-a="bp-go">Apply</button>'); break;
+    case 'bp-go': { const m = $('#bp-mode').value, v = +$('#bp-v').value; U.invSel.forEach(uid2 => { const u = S.units.find(x => x.id===uid2); const np = Math.round((m==='pct' ? u.price*(1+v/100) : u.price+v)/1000)*1000; if (np !== u.price){ u.price = np; u.history.push({t:now(), price:np, by:user(ME).name}); } }); toast(U.invSel.size + ' prices updated'); U.invSel.clear(); closeModal(); refresh(); break; }
+    case 'export-units': csvDownload('inventory-' + U.invProject + '.csv', [['Project','Unit','Type','Sq ft','List price','Status','Colour scheme','Upgrades','Total','Buyer','Buyer email']].concat(S.units.filter(u => u.project===U.invProject).map(u => { const b = C(u.buyer); return [proj(u.project).name,u.label,u.type,u.sqft,u.price,u.status,u.scheme,u.upgrades.map(x => UPGRADES.find(y => y.id===x).name).join('; '),unitTotal(u),b ? fullName(b) : '',b ? b.email : '']; }))); break;
+    case 'k-filter': U.kFilter = t.dataset.v; render(); break;
+    case 'open-contract': closeDrawer(); mContract(id); break;
+    case 'new-contract': closeDrawer(); mNewContract(t.dataset.cid); break;
+    case 'nk-create': {
+      const u = S.units.find(x => x.id === $('#nk-unit').value), cid = $('#nk-buyer').value; if (!u || !cid) return;
+      u.scheme = $('#nk-scheme').value; u.upgrades = $$('.nk-up').filter(x => x.checked).map(x => x.value); u.buyer = cid; u.status = 'Reserved';
+      const total = unitTotal(u), pcts = $('#nk-dep').value.split(',').map(Number), created = now();
+      const k = {id:'K-' + (1001 + S.contracts.length + Math.floor(Math.random()*90)), unit:u.id, cid, status:'Drafted', created, updated:created, closing:new Date($('#nk-close').value).getTime() || created + 420*DAY, realtor:$('#nk-realtor').value, commission:+$('#nk-comm').value || 0, counter:'', deposits:pcts.map((p,i) => ({label:['1st','2nd','3rd'][i] + ' deposit', amount:Math.round(total*p/100), due:created + [7,90,180][i]*DAY, received:0})), amendments:[]};
+      S.contracts.push(k); const c = C(cid); c.stage = 'Reserved'; addEvent(cid, 'contract', {body:'Contract ' + k.id + ' drafted for ' + proj(u.project).name + ' ' + u.label});
+      closeModal(); save(); render(); mContract(k.id); toast('Contract generated from the deal sheet'); break; }
+    case 'k-step': {
+      const k = S.contracts.find(x => x.id===id), to = t.dataset.to; k.status = to; k.updated = now();
+      const msg = {Sent:'Sent to buyer through DocuSign', Viewed:'Buyer opened the contract in DocuSign', 'Signed by buyer':'Buyer signed in DocuSign', 'Fully signed':'Vendor signed. Contract fully executed.'}[to];
+      addEvent(k.cid, 'contract', {body:k.id + ': ' + msg});
+      if (to==='Fully signed'){ const u = S.units.find(x => x.id===k.unit); u.status = 'Sold'; C(k.cid).stage = 'Purchased'; }
+      save(); render(); mContract(id); toast(msg); break; }
+    case 'k-counter': openModal('Counter / mark up ' + id, '<p class="small muted" style="margin-top:0">The buyer has signed. Add your changes before the vendor signs. The buyer is asked to initial the changes in DocuSign.</p><div class="f"><label>Changes</label><textarea id="kc-text">Vendor to include one additional parking stall (P2-14). Second deposit due date moved to 120 days.</textarea></div>', '<button class="btn" data-a="close-modal">Cancel</button><button class="btn pri" data-a="kc-send" data-id="' + id + '">Send counter to buyer</button>'); break;
+    case 'kc-send': { const k = S.contracts.find(x => x.id===id); k.counter = $('#kc-text').value; k.status = 'Countered'; k.updated = now(); addEvent(k.cid, 'contract', {body:k.id + ': vendor counter sent to buyer for initials'}); save(); render(); mContract(id); toast('Counter sent to buyer'); break; }
+    case 'dep-recv': { const k = S.contracts.find(x => x.id===id); k.deposits[+t.dataset.i].received = now(); addEvent(k.cid, 'contract', {body:k.id + ': ' + k.deposits[+t.dataset.i].label + ' of ' + money(k.deposits[+t.dataset.i].amount) + ' received'}); save(); render(); mContract(id); break; }
+    case 'bulk-amend': mBulkAmend(); break;
+    case 'ba-send': { const tg = baTargets(), title = $('#ba-title').value; tg.forEach(k => { k.amendments.push({title, t:now(), status:'Sent'}); k.updated = now(); addEvent(k.cid, 'contract', {body:k.id + ': amendment "' + title + '" sent via DocuSign'}); }); closeModal(); toast(tg.length + ' amendments sent, one DocuSign envelope per buyer'); refresh(); break; }
+    case 'int-toggle': { const i = S.integrations.find(x => x.id===id); if (i.tone !== 'good'){ i.tone = 'good'; i.status = 'Connected'; } refresh(); break; }
+    case 'reset': if (confirmReset()) { try { localStorage.removeItem(KEY); } catch(e){} S = seed(); save(); U.sel.clear(); closeDrawer(); render(); toast('Demo data reset'); } break;
+  }
+});
+let resetArmed = 0;
+function confirmReset(){ if (now() - resetArmed < 4000) return true; resetArmed = now(); toast('Click "Reset demo data" again to confirm'); return false; }
+function readDripForm(d){
+  const tr = $('#drip-trigger'); if (tr) d.trigger = tr.value;
+  $$('[data-step]').forEach(el => { const s = d.steps[+el.dataset.step]; if (!s) return; const k = el.dataset.k; s[k] = k==='day' ? Math.max(0, +el.value || 0) : el.value; });
+}
+
+document.addEventListener('change', ev => {
+  const t = ev.target;
+  if (t.id === 'fProject'){ U.fProject = t.value; render(); }
+  if (t.id === 'fStage'){ U.fStage = t.value; render(); }
+  if (t.id === 'fTag'){ U.fTag = t.value; render(); }
+  if (t.id === 'sort'){ U.sort = t.value; render(); }
+  if (t.id === 'pipeProject'){ U.pipeProject = t.value; render(); }
+  if (t.id === 'invStatus'){ U.invStatus = t.value; render(); }
+  if (t.id === 'range'){ U.range = +t.value; render(); }
+  if (t.dataset.a === 'set-stage'){ const c = C(t.dataset.id), old = c.stage; c.stage = t.value; addEvent(c.id, 'stage', {body:'Stage changed from ' + old + ' to ' + t.value}); if (NOSEND.includes(t.value)) toast('Marked ' + t.value + '. Removed from all blasts and drips.'); refresh(); }
+  if (t.dataset.a === 'set-owner'){ const c = C(t.dataset.id); c.owner = t.value; addEvent(c.id, 'assign', {body:'Assigned to ' + user(t.value).name}); toast(esc(user(t.value).name) + ' has been notified'); refresh(); }
+  if (t.dataset.a === 'bl-upd'){ blUpdate(); blPreview(); }
+  if (t.dataset.a === 'ba-upd') baUpdate();
+  if (t.dataset.step && t.dataset.k === 'channel'){ const d = S.drips.find(x => x.id===U.drip); readDripForm(d); d.approved = false; refresh(); }
+});
+document.addEventListener('input', ev => {
+  const t = ev.target;
+  if (t.id === 'q'){ U.q = t.value; render(); }
+  if (t.dataset.a === 'bl-prev') blPreview();
+});
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape'){ if (modalOpen()) closeModal(); else if (U.drawer) closeDrawer(); } });
+
+/* drag and drop on the pipeline */
+let dragId = null;
+document.addEventListener('dragstart', ev => { const k = ev.target.closest('[data-drag]'); if (!k) return; dragId = k.dataset.drag; ev.dataTransfer.effectAllowed = 'move'; try { ev.dataTransfer.setData('text/plain', dragId); } catch(e){} });
+document.addEventListener('dragover', ev => { const col = ev.target.closest('.col'); if (!col || !dragId) return; ev.preventDefault(); $$('.col.over').forEach(x => x !== col && x.classList.remove('over')); col.classList.add('over'); });
+document.addEventListener('dragleave', ev => { const col = ev.target.closest('.col'); if (col && !col.contains(ev.relatedTarget)) col.classList.remove('over'); });
+document.addEventListener('drop', ev => { const col = ev.target.closest('.col'); if (!col || !dragId) return; ev.preventDefault(); const c = C(dragId), to = col.dataset.stage; if (c && c.stage !== to){ const old = c.stage; c.stage = to; addEvent(c.id, 'stage', {body:'Stage changed from ' + old + ' to ' + to}); toast(esc(fullName(c)) + ' moved to ' + esc(to)); } dragId = null; refresh(); });
+document.addEventListener('dragend', () => { dragId = null; $$('.col.over').forEach(x => x.classList.remove('over')); });
+
+/* ---------- live simulation ---------- */
+function simulate(){
+  if (!U.live) return;
+  const pool = S.contacts.filter(c => !NOSEND.includes(c.stage) && !c.unsub);
+  if (!pool.length) return;
+  const before = scoreMap();
+  const c = R() < .5 ? pick(pool.slice().sort((a,b) => (before[b.id]||0) - (before[a.id]||0)).slice(0,15)) : pick(pool);
+  const live = S.campaigns.filter(m => m.live && m.channel === 'email' && now() - m.sentAt < 2*DAY);
+  const r = Math.random();
+  let type = r < .3 ? 'email_open' : r < .55 ? 'email_click' : r < .8 ? 'site_visit' : r < .9 ? 'sms_in' : r < .95 ? 'filtered' : 'call_in';
+  const extra = {};
+  if (live.length && (type==='email_open' || type==='email_click')){ const m = pick(live); extra.subject = fill(m.subject || m.name, c); if (type==='email_open') m.opens++; else m.clicks++; }
+  const e = addEvent(c.id, type, extra);
+  const after = scoreMap();
+  if ((before[c.id]||0) < HOT && (after[c.id]||0) >= HOT) toast('🔥 Hot lead: <a data-a="open-contact" data-id="' + c.id + '">' + esc(fullName(c)) + '</a> · ' + esc(e.text) + '<br><span style="opacity:.85">' + esc(user(c.owner).name) + ' was notified</span>', 'hot');
+  else if (type === 'call_in') toast('☏ Missed call from ' + esc(fullName(c)) + '. Auto text sent and voicemail transcribed.');
+  save();
+  if (!modalOpen() && ['dashboard','activity'].includes(U.route) && !(document.activeElement && ['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName))) render();
+  else { renderNav(); if (U.drawer === c.id) renderDrawer(); }
+}
+setInterval(simulate, 6500);
+
+render();
+})();
+</script>
+</body>
+</html>
