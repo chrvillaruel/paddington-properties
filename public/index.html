@@ -520,6 +520,15 @@ body.wfmode main{padding:0;max-width:none}
 .wrs i{width:10px;height:10px;border-radius:50%;margin-top:4px;flex:none;background:#2f855a}
 .wrs.wait i{background:#3182ce}.wrs.stop i{background:#98a2b3}.wrs.skip i{background:#b7791f}.wrs.error i{background:var(--bad)}
 @media (max-width:1000px){.wbody{grid-template-columns:minmax(0,1fr)}.wpanel{border-left:0;border-top:1px solid var(--line);max-height:none}.wfb{height:auto}.wcv{max-height:70vh}}
+/* ===== integrations ===== */
+.ilogo{display:inline-grid;place-items:center;border-radius:9px;color:#fff;flex:none}
+.ilist .irow{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid #f0f2f5}
+.ilist .irow:last-child{border-bottom:0}
+.ihit{display:flex;align-items:center;gap:12px;flex:1;min-width:0;border:0;background:none;padding:0;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+.ihit:hover b{color:var(--primary)}
+.istep{width:20px;height:20px;border-radius:50%;border:2px solid #c5ccd6;display:grid;place-items:center;flex:none}
+.istep.ok{background:var(--good);border-color:var(--good);color:#fff}
+.istep.wip{border-color:#d69e2e;background:#fff8e8}
 </style>
 </head>
 <body>
@@ -573,7 +582,7 @@ const ICONS = {
   swap:'M7 7h13l-4-4M17 17H4l4 4', merge:'M6 3v6a6 6 0 0 0 6 6h6M15 12l3 3-3 3M6 21v-6', image:'M3 4h18v16H3zM3 16l5-5 5 5 3-3 5 5M15 9h.01',
   ban:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M5.6 5.6l12.8 12.8', alert:'M12 3 2 20h20zM12 10v4M12 17h.01', tag:'M3 3h8l10 10-8 8L3 11zM7.5 7.5h.01',
   flame:'M12 22a7 7 0 0 0 7-7c0-4-3-6-4-10-2 2-3 4-3 6-1-1-2-2-2-4-2 2-5 5-5 8a7 7 0 0 0 7 7z', rect:'M3 8h18v8H3z', clock:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M12 7v5l3 2',
-  user:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21a8 8 0 0 1 16 0', arrow:'M5 12h14M13 6l6 6-6 6', dot:'M12 12h.01'
+  user:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21a8 8 0 0 1 16 0', plug:'M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4', back:'M15 18l-6-6 6-6', arrow:'M5 12h14M13 6l6 6-6 6', dot:'M12 12h.01'
 };
 function ic(name, size, sw){ const z = size || 16; return '<svg class="i" width="' + z + '" height="' + z + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (sw || 1.8) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (ICONS[name] || ICONS.dot) + '"/></svg>'; }
 let sd = 11;
@@ -882,12 +891,12 @@ const NAV = [
   {g:'Sales', items:[['contacts','Leads & contacts','users'],['pipeline','Pipeline','pipeline'],['projects','Projects','building'],['worksheets','Worksheets','sheet'],['realtors','Realtors','realtor'],['contracts','Contracts','contract'],['deposits','Deposits','dollar']]},
   {g:'Marketing', items:[['campaigns','Campaigns','send'],['drips','AI drips','sparkle'],['templates','Templates','template']]},
   {g:'Inventory and insights', items:[['inventory','Units & pricing','grid'],['reports','Reports','chart'],['kiosk','Check-in kiosk','tablet']]},
-  {g:'Setup', items:[['automations','Automations','bolt'],['migration','Data migration','upload'],['settings','Settings','sliders']]}
+  {g:'Setup', items:[['automations','Automations','bolt'],['integrations','Integrations','plug'],['migration','Data migration','upload'],['settings','Settings','sliders']]}
 ];
-const TITLES = {flow:'Automations', worksheets:'Worksheets', kiosk:'Check-in kiosk', tasks:'Tasks & calendar', projects:'Projects', project:'Projects', realtors:'Realtors', deposits:'Deposits', templates:'Templates', automations:'Automations', migration:'Data migration', dashboard:'Home', activity:'Live activity', inbox:'Inbox', contacts:'Leads & contacts', contact:'Leads & contacts', pipeline:'Pipeline', contracts:'Contracts', campaigns:'Campaigns', drips:'AI drips', inventory:'Units & pricing', reports:'Reports', settings:'Settings'};
+const TITLES = {integrations:'Integrations', integration:'Integrations', flow:'Automations', worksheets:'Worksheets', kiosk:'Check-in kiosk', tasks:'Tasks & calendar', projects:'Projects', project:'Projects', realtors:'Realtors', deposits:'Deposits', templates:'Templates', automations:'Automations', migration:'Data migration', dashboard:'Home', activity:'Live activity', inbox:'Inbox', contacts:'Leads & contacts', contact:'Leads & contacts', pipeline:'Pipeline', contracts:'Contracts', campaigns:'Campaigns', drips:'AI drips', inventory:'Units & pricing', reports:'Reports', settings:'Settings'};
 function renderSide(){
   const sm = scoreMap(), hot = S.contacts.filter(c => (sm[c.id]||0) >= HOT && !NOSEND.includes(c.stage)).length, un = convList().filter(x => x.unread).length;
-  const cur = U.route === 'contact' ? 'contacts' : U.route === 'project' ? 'projects' : U.route === 'flow' ? 'automations' : U.route, td = S.tasks.filter(t => !t.done && t.owner === ME && t.due <= endOfToday()).length;
+  const cur = U.route === 'contact' ? 'contacts' : U.route === 'project' ? 'projects' : U.route === 'flow' ? 'automations' : U.route === 'integration' ? 'integrations' : U.route, td = S.tasks.filter(t => !t.done && t.owner === ME && t.due <= endOfToday()).length;
   $('#sb').innerHTML = '<div class="brand"><div class="logo">P</div><div><b>Paddington</b><small>Properties CRM</small></div></div><nav>' +
     NAV.map(s => '<div class="grp">' + s.g + '</div>' + s.items.map(n => '<a href="#/' + n[0] + '" class="' + (cur===n[0] ? 'on' : '') + '"><span class="ic">' + ic(n[2], 18) + '</span>' + n[1] + (['worksheets','kiosk'].includes(n[0]) ? '<span class="badge new">New</span>' : '') + (n[0]==='activity' && hot ? '<span class="badge">' + hot + '</span>' : '') + (n[0]==='inbox' && un ? '<span class="badge blue">' + un + '</span>' : '') + (n[0]==='tasks' && td ? '<span class="badge">' + td + '</span>' : '') + '</a>').join('')).join('') +
     '</nav><div class="foot">Prototype with sample data.<br>Changes save in this browser only.</div>';
@@ -1464,7 +1473,7 @@ function vSettings(){
     '<div class="card"><div class="ch"><h3>Permissions by role</h3></div><div class="tw"><table class="mx"><thead><tr><th>Permission</th><th>Admin</th><th>Sales manager</th><th>Sales</th></tr></thead><tbody>' + PERMS.map(p => '<tr><td>' + esc(p[0]) + '</td>' + [1,2,3].map(i => '<td>' + (p[i] ? '<span style="color:var(--good)">' + ic('check') + '</span>' : '<span class="muted">·</span>') + '</td>').join('') + '</tr>').join('') + '</tbody></table></div><div class="tfoot">Sales users can edit and message only the leads they own.</div></div></div>';
   if (U.stab === 'comms'){ const tw = S.integrations.find(i => i.id === 'twilio'); body = '<div class="comps c11"><div class="card"><div class="ch"><h3>Phone numbers (Twilio)</h3><span class="pill ' + tw.tone + ' r">' + esc(tw.status) + '</span></div><div class="tw"><table><thead><tr><th>Number</th><th>Used by</th><th>Routing</th></tr></thead><tbody>' + [['+1 604 555 0100','Main sales line','Rings all sales · missed-call text-back'],['+1 604 555 0101','Jordan Kim','Direct line'],['+1 604 555 0102','Sam Patel','Direct line'],['+1 604 555 0103','Riley Chen','Direct line']].map(r => '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td><td class="small muted">' + r[2] + '</td></tr>').join('') + '</tbody></table></div><div class="tfoot">Sample numbers. Real numbers are bought in Paddington\'s own Twilio account.</div></div>' +
     '<div class="card"><div class="ch"><h3>Email sending (Amazon SES)</h3><span class="pill good r">Connected</span></div><div class="cb">' + kv('Sending domain', 'mail.paddingtonproperties.ca') + kv('From name', 'Paddington Properties') + kv('Reply-to', esc(COMPANY.email)) + kv('SPF', '<span class="pill good">Verified</span>') + kv('DKIM', '<span class="pill good">Verified</span>') + kv('DMARC', '<span class="pill warn">Pending DNS update</span>') + kv('Unsubscribe link', 'Added to every email automatically') + '</div></div></div>'; }
-  if (U.stab === 'integrations') body = '<div class="int">' + S.integrations.map(i => '<div class="card"><div class="cb"><b>' + esc(i.name) + '</b><div style="margin:6px 0"><span class="pill ' + i.tone + '">' + esc(i.status) + '</span></div><div class="small muted">' + esc(i.desc) + '</div><button class="btn sm" style="margin-top:10px" data-a="int-toggle" data-id="' + i.id + '">' + (i.tone === 'good' ? 'Manage' : 'Mark connected (demo)') + '</button></div></div>').join('') + '</div><div class="note" style="margin-top:12px">Meta app review, Twilio sender registration and DocuSign go-live review are submitted in week 1, because each approval can take weeks.</div>' +
+  if (U.stab === 'integrations') body = vIntegrations(); else if (false) body = '<div class="int">' + S.integrations.map(i => '<div class="card"><div class="cb"><b>' + esc(i.name) + '</b><div style="margin:6px 0"><span class="pill ' + i.tone + '">' + esc(i.status) + '</span></div><div class="small muted">' + esc(i.desc) + '</div><button class="btn sm" style="margin-top:10px" data-a="int-toggle" data-id="' + i.id + '">' + (i.tone === 'good' ? 'Manage' : 'Mark connected (demo)') + '</button></div></div>').join('') + '</div><div class="note" style="margin-top:12px">Meta app review, Twilio sender registration and DocuSign go-live review are submitted in week 1, because each approval can take weeks.</div>' +
     '<div class="card" style="margin-top:12px"><div class="ch"><h3>Website tracking script</h3></div><div class="cb"><p class="small muted" style="margin-top:0">Paste once on each project page. Visits are tied to a known lead when they arrive from a tracked email or text link, or fill in a form.</p><pre class="code">&lt;script async src="https://crm.paddingtonproperties.ca/t.js"\n  data-project="regent-place"&gt;&lt;/script&gt;</pre></div></div>';
   if (U.stab === 'consent'){ const cc = countBy(S.contacts, c => c.unsub ? 'Unsubscribed' : c.consent.type); body = '<div class="comps k4">' + kp('Express consent', cc.Express || 0, '', 'good') + kp('Implied consent', cc.Implied || 0, 'Expires after 2 years without activity') + kp('No consent', cc.None || 0, 'Cannot be emailed or texted') + kp('Unsubscribed', cc.Unsubscribed || 0, '', 'bad') + '</div><div class="card"><div class="cb small muted">Every contact stores consent type, source and date. Campaigns and drips skip anyone without valid consent, marked DND or Spam, or unsubscribed. Every email carries an unsubscribe link, and texting STOP opts a number out automatically. Changes to consent are logged on the contact\'s timeline.</div></div>'; }
   if (U.stab === 'audit'){ const rows = S.audit.map(a => ({t:a.t, by:a.by, text:a.text, cid:null})).concat(S.events.filter(e => e.by).map(e => ({t:e.t, by:e.by, text:e.text, cid:e.cid}))).sort((a,b) => b.t - a.t).slice(0,80); body = '<div class="card"><div class="tw"><table><thead><tr><th>When</th><th>User</th><th>Action</th><th>Record</th></tr></thead><tbody>' + rows.map(r => { const c = r.cid ? C(r.cid) : null; return '<tr><td class="small muted">' + fmtDate(r.t) + ' ' + fmtTime(r.t) + '</td><td>' + esc(user(r.by).name) + '</td><td class="ell" style="max-width:520px">' + esc(r.text) + '</td><td>' + (c ? '<a data-a="open-contact" data-id="' + c.id + '">' + esc(fullName(c)) + '</a>' : '<span class="muted">Settings</span>') + '</td></tr>'; }).join('') + '</tbody></table></div><div class="tfoot">Showing the latest 80 actions</div></div>'; }
@@ -1538,7 +1547,8 @@ const WAPPS = {
   email:{name:'Email', color:'#2b5f8a', ic:'mail'}, calendar:{name:'Calendar', color:'#1f7a4d', ic:'calendar'},
   docusign:{name:'DocuSign', color:'#8a6a00', ic:'contract'}, schedule:{name:'Schedule', color:'#6b46c1', ic:'clock'},
   logic:{name:'Logic', color:'#5b6576', ic:'filter'}, slack:{name:'Slack', color:'#4a154b', ic:'message'},
-  webhook:{name:'Webhooks', color:'#0f766e', ic:'globe'}, ai:{name:'AI assistant', color:'#5b3aa8', ic:'sparkle'}
+  webhook:{name:'Webhooks', color:'#0f766e', ic:'globe'}, ai:{name:'AI assistant', color:'#5b3aa8', ic:'sparkle'},
+  whatsapp:{name:'WhatsApp Business', color:'#25d366', ic:'message'}, mailchimp:{name:'Mailchimp', color:'#c9a100', ic:'send'}
 };
 const F = {
   project:{k:'project', label:'Project', type:'project'}, source:{k:'source', label:'Lead source', type:'source'},
@@ -1555,6 +1565,7 @@ const WTRIG = {
   tag_added:{app:'crm', label:'Tag added', desc:'A tag is added to a contact', fields:[{k:'tag', label:'Tag', type:'tag'}]},
   hot_lead:{app:'crm', label:'Lead became hot', desc:'Engagement score crosses the hot threshold', fields:[]},
   text_received:{app:'twilio', label:'Text received', desc:'A lead replies by text', fields:[]},
+  whatsapp_received:{app:'whatsapp', label:'WhatsApp message received', desc:'A buyer messages your WhatsApp Business number', fields:[]},
   missed_call:{app:'twilio', label:'Missed call', desc:'An inbound call goes unanswered', fields:[]},
   appt_booked:{app:'calendar', label:'Appointment booked', desc:'A showing, visit or call is booked', fields:[]},
   appt_completed:{app:'calendar', label:'Appointment completed', desc:'An appointment is marked completed', fields:[]},
@@ -1578,6 +1589,8 @@ const WACT = {
   enroll_drip:{app:'crm', icon:'sparkle', label:'Add to AI drip', fields:[{k:'drip', label:'Drip', type:'drip', req:true}]},
   notify_team:{app:'crm', icon:'bell', label:'Notify team', fields:[{k:'who', label:'Notify', type:'select', options:['Lead owner','Sales manager','Everyone'], def:'Lead owner'}, {k:'message', label:'Message', type:'text', req:true, merge:true}]},
   ai_draft:{app:'ai', label:'Draft a reply with AI', fields:[{k:'goal', label:'What should the reply do?', type:'text', req:true}]},
+  send_whatsapp:{app:'whatsapp', label:'Send WhatsApp template', fields:[{k:'template', label:'Approved template', type:'select', options:['welcome_new_lead','showing_reminder','new_release_alert'], def:'welcome_new_lead'}]},
+  mailchimp_add:{app:'mailchimp', label:'Add to Mailchimp audience', fields:[{k:'audience', label:'Audience', type:'project'}]},
   slack_post:{app:'slack', label:'Post to a Slack channel', fields:[{k:'channel', label:'Channel', type:'text', def:'#sales', req:true}, {k:'message', label:'Message', type:'text', req:true, merge:true}]},
   webhook_post:{app:'webhook', label:'Send webhook (POST)', fields:[{k:'url', label:'URL', type:'text', req:true}]}
 };
@@ -1705,8 +1718,11 @@ function wfExec(f, run, steps, i, bid){
     if (!bid) wfFinish(run);
   } finally { WF_DEPTH--; }
 }
+const WF_INT = {twilio:'twilio', whatsapp:'whatsapp', mailchimp:'mailchimp', slack:'slack', email:'ses', webhook:'webhooks'};
+function wfAppReady(app){ const k = WF_INT[app]; return !k || typeof intOn !== 'function' || S.ints && S.ints[k] && S.ints[k].status !== 'off'; }
 function wfDo(s, c, run){
   const cfg = s.cfg || {}, need = () => ({status:'error', text:'No contact on this run'});
+  const app = (wfStepDef(s) || {}).app; if (app && !wfAppReady(app)) return {status:'error', text:WAPPS[app].name + ' is not connected. Connect it in Integrations.'};
   try {
     switch (s.type){
       case 'send_text': case 'send_email': {
@@ -1746,6 +1762,8 @@ function wfDo(s, c, run){
         return {status:'ok', text:'Notified ' + (who === 'Lead owner' && c ? user(c.owner).name : who === 'Sales manager' ? user('u4').name : 'the whole team')};
       }
       case 'ai_draft': { if (!c) return need(); notify(c.id, 'AI draft ready for ' + fullName(c) + ': review before it sends'); return {status:'ok', text:'Draft written ("' + (cfg.goal || '') + '"). Waiting for staff approval in AI drips.'}; }
+      case 'send_whatsapp': { if (!c) return need(); if (noSend(c) || !c.phone) return {status:'skip', text:'Skipped: no WhatsApp opt-in or do-not-contact'}; addEvent(c.id, 'sms_out', {body:'[WhatsApp template: ' + cfg.template + ']'}); return {status:'ok', text:'Sent WhatsApp template "' + cfg.template + '" to ' + c.phone}; }
+      case 'mailchimp_add': { if (!c) return need(); if (noSend(c) || c.consent.type === 'None') return {status:'skip', text:'Skipped: no consent'}; return {status:'ok', text:'Added to "' + proj(cfg.audience || c.projects[0]).name + ' buyers" with tags ' + c.stage + (c.rating ? ', ' + c.rating : '')}; }
       case 'slack_post': return {status:'ok', text:'Posted to ' + (cfg.channel || '#sales') + ': "' + wfFill(cfg.message, c, run) + '" (simulated)'};
       case 'webhook_post': return {status:'ok', text:'POST ' + (cfg.url || '') + ' → 200 OK (simulated) with the lead, unit and contract as JSON'};
     }
@@ -1893,7 +1911,7 @@ function wfNode(f, s, num, sel){
   return '<div class="wnode' + (sel === id ? ' sel' : '') + '" data-a="wf-sel" data-v="' + id + '" role="button" tabindex="0" aria-label="Step ' + num + ': ' + esc(title) + '">' +
     '<span class="wtile" style="color:' + a.color + ';background:' + a.color + '14;border-color:' + a.color + '33">' + ic(icn, 20, 1.8) + '</span>' +
     '<div class="wtx"><b>' + esc(title) + '</b><span class="ell">' + esc(sub) + '</span></div>' +
-    (ok ? '' : '<span class="wwarn" title="Needs setup">!</span>') + '<span class="wnum">' + num + '</span></div>';
+    (ok && (isT || s.kind !== 'action' || wfAppReady(app)) ? '' : '<span class="wwarn" title="' + (ok ? esc(a.name) + ' is not connected' : 'Needs setup') + '">!</span>') + '<span class="wnum">' + num + '</span></div>';
 }
 function wfPlus(bid, at){ return '<div class="wline"></div><button class="wplus" data-a="wf-add" data-b="' + (bid || '') + '" data-at="' + at + '" aria-label="Add a step here">' + ic('plus', 12, 2.6) + '</button><div class="wline"></div>'; }
 function wfCanvas(f){
@@ -1937,7 +1955,7 @@ function wfPanel(f){
   const sel = U.wfSel || 'trigger', tab = U.wfTab || 'setup';
   if (U.wfAdd) return '<div class="wph"><b>Add a step</b><button class="x" data-a="wf-add-cancel" aria-label="Close">×</button></div><div class="wpb">' +
     '<div class="small muted" style="margin-bottom:8px">Logic</div><div class="wpick">' + [['wait','Delay','Wait minutes, hours or days', 'clock'],['filter','Filter','Only continue if a condition is true', 'filter']].concat(U.wfAdd.b ? [] : [['paths','Paths','Split into if / else branches (ends the workflow)', 'merge']]).map(x => '<button class="wpk" data-a="wf-new-step" data-kind="' + x[0] + '"><span class="wbadge" style="background:#5b6576;width:30px;height:30px">' + ic(x[3], 17, 2) + '</span><span><b>' + x[1] + '</b><span class="small muted">' + x[2] + '</span></span></button>').join('') + '</div>' +
-    '<div class="small muted" style="margin:14px 0 8px">Actions</div><div class="wpick">' + Object.keys(WACT).map(k => '<button class="wpk" data-a="wf-new-step" data-kind="action" data-type="' + k + '">' + wfBadge(WACT[k].app, 30, WACT[k].icon) + '<span><b>' + esc(WACT[k].label) + '</b><span class="small muted">' + esc(WAPPS[WACT[k].app].name) + '</span></span></button>').join('') + '</div></div>';
+    '<div class="small muted" style="margin:14px 0 8px">Actions</div><div class="wpick">' + Object.keys(WACT).map(k => '<button class="wpk" data-a="wf-new-step" data-kind="action" data-type="' + k + '">' + wfBadge(WACT[k].app, 30, WACT[k].icon) + '<span class="grow"><b>' + esc(WACT[k].label) + '</b><span class="small muted">' + esc(WAPPS[WACT[k].app].name) + '</span></span>' + (wfAppReady(WACT[k].app) ? '' : '<span class="pill warn">Connect first</span>') + '</button>').join('') + '</div></div>';
   const isT = sel === 'trigger', s = isT ? null : wfFind(f, sel);
   if (!isT && !s){ U.wfSel = 'trigger'; return wfPanel(f); }
   const def = isT ? WTRIG[f.trigger.type] : s.kind === 'action' ? wfStepDef(s) : null;
@@ -1952,7 +1970,7 @@ function wfPanel(f){
     if (isT || s.kind === 'action'){
       const cfg = isT ? f.trigger.cfg : s.cfg;
       body = (def.fields.length ? def.fields.map(f2 => '<div class="f"><label>' + esc(f2.label) + (f2.req ? ' <span style="color:var(--bad)">*</span>' : '') + '</label>' + wfFieldInput(f2, cfg[f2.k], isT ? 'trigger' : s.id) + (f2.merge ? wfMergeChips(f2.k) : '') + '</div>').join('') : '<p class="small muted">Nothing to set up. It fires for every ' + esc(def.label.toLowerCase()) + '.</p>') +
-        (isT ? '' : '<div class="note" style="margin-top:6px">Texts and emails skip anyone without consent, on do-not-contact or marked spam (CASL).</div>');
+        (isT || wfAppReady(def.app) ? '' : '<div class="note warn" style="margin-bottom:8px">' + esc(WAPPS[def.app].name) + ' is not connected, so this step will fail. <a data-a="int-open" data-id="' + WF_INT[def.app] + '">Connect it</a></div>') + (isT ? '' : '<div class="note" style="margin-top:6px">Texts and emails skip anyone without consent, on do-not-contact or marked spam (CASL).</div>');
     } else if (s.kind === 'wait'){
       body = '<div class="f2"><div class="f"><label>Wait</label><input type="number" min="1" class="ctl" data-a="wf-field" data-k="amount" data-p="' + s.id + '" value="' + esc(s.cfg.amount || 1) + '"></div><div class="f"><label>Unit</label><select class="ctl" data-a="wf-field" data-k="unit" data-p="' + s.id + '">' + ['minutes','hours','days'].map(u => '<option ' + (s.cfg.unit === u ? 'selected' : '') + '>' + u + '</option>').join('') + '</select></div></div><label class="check"><input type="checkbox" data-a="wf-field" data-k="business" data-p="' + s.id + '" ' + (s.cfg.business ? 'checked' : '') + '> Then wait for business hours (9 AM to 7 PM)</label>';
     } else if (s.kind === 'filter'){
@@ -2055,13 +2073,159 @@ function wfChange(t){
   return false;
 }
 
-const VIEWS = {flow:vFlow, worksheets:vWorksheets, kiosk:vKiosk, tasks:vTasks, projects:vProjects, project:vProject, realtors:vRealtors, deposits:vDeposits, templates:vTemplates, automations:vAutomations, migration:vMigration, dashboard:vDashboard, contacts:vContacts, contact:vContact, pipeline:vPipeline, activity:vActivity, inbox:vInbox, campaigns:vCampaigns, drips:vDrips, inventory:vInventory, contracts:vContracts, reports:vReports, settings:vSettings};
+/* ================= Integrations hub =================
+   Catalog of every outside service, its connection state, how you connect it, and what it is used for.
+   Connection is simulated in the prototype; each entry lists what the real setup needs. */
+const INT_CATS = ['Lead sources','Messaging and calls','Email','Email marketing','Calendar and meetings','Contracts and money','Team','Developers'];
+const INTS = [
+  {id:'meta', name:'Meta Lead Ads', cat:'Lead sources', color:'#1877f2', ic:'users', auth:'oauth', by:'Facebook and Instagram', desc:'New leads from Facebook and Instagram lead forms land in the CRM in seconds, tagged with the campaign, ad set and ad.',
+   scopes:['Read leads from your Pages’ lead forms','Read ad, ad set and campaign names','Receive new leads by webhook'], approvals:[['Business verification','Done'],['App review: leads_retrieval','In review'],['Page access for 4 project pages','Done']]},
+  {id:'google_ads', name:'Google Ads lead forms', cat:'Lead sources', color:'#4285f4', ic:'globe', auth:'key', by:'Google', desc:'Leads from Google Ads lead form extensions, sent by webhook with the campaign and keyword.', fields:[['Webhook key','Generated by Paddington CRM','text']]},
+  {id:'forms', name:'Website forms', cat:'Lead sources', color:'#2b5f8a', ic:'template', auth:'none', by:'4 project sites', desc:'Registration forms on cameron, gordonsquare, regentplace and fletcherhomes sites post straight into the CRM with consent captured.'},
+  {id:'twilio', name:'Twilio texts and calls', cat:'Messaging and calls', color:'#d6243b', ic:'phone', auth:'key', by:'Twilio', desc:'Two-way texting, text blasts, browser calling, call recording, voicemail transcription and missed-call text-back.',
+   fields:[['Account SID','AC…','text'],['Auth token','••••••••','password']], approvals:[['Numbers purchased (4)','Done'],['Sender registration for texting','Submitted'],['Emergency address on file','Done']]},
+  {id:'whatsapp', name:'WhatsApp Business', cat:'Messaging and calls', color:'#25d366', ic:'message', auth:'oauth', by:'Meta Cloud API', desc:'Chat with buyers on WhatsApp from the Inbox. Many international and investor buyers prefer it. Messages outside a 24-hour reply window must use an approved template.',
+   scopes:['Send and receive WhatsApp messages','Manage message templates','Manage the business phone number'], approvals:[['Meta business verification','Done'],['WhatsApp number +1 604 555 0199','Not started'],['Display name "Paddington Properties"','Not started'],['Message templates','Not started']]},
+  {id:'gmail', name:'Gmail and Google Workspace', cat:'Email', color:'#ea4335', ic:'mail', auth:'oauth', by:'Google', desc:'Each rep connects their inbox. Emails to and from leads show on the timeline, and replies from the CRM send from their own address.', scopes:['Read and send email for matched contacts only','Read basic profile']},
+  {id:'outlook', name:'Microsoft 365 Outlook', cat:'Email', color:'#0f6cbd', ic:'mail', auth:'oauth', by:'Microsoft', desc:'Same as Gmail, for anyone on Microsoft 365.', scopes:['Read and send email for matched contacts only','Read basic profile']},
+  {id:'ses', name:'Email sending (Amazon SES)', cat:'Email', color:'#ff9900', ic:'send', auth:'key', by:'Amazon Web Services', desc:'Sends campaigns, drips and workflow emails from mail.paddingtonproperties.ca, with bounces and unsubscribes handled automatically.', fields:[['Access key ID','AKIA…','text'],['Secret access key','••••••••','password'],['Region','ca-central-1','text']]},
+  {id:'mailchimp', name:'Mailchimp', cat:'Email marketing', color:'#c9a100', ic:'send', auth:'oauth', by:'Intuit Mailchimp', desc:'Keep using Mailchimp for newsletters. Each project syncs to an audience, with stage and rating as tags; unsubscribes sync both ways.', scopes:['Read and write audiences','Read campaign reports']},
+  {id:'ccontact', name:'Constant Contact', cat:'Email marketing', color:'#1856ed', ic:'send', auth:'oauth', by:'Constant Contact', desc:'The same audience sync, for teams on Constant Contact.', scopes:['Read and write contacts and lists']},
+  {id:'gcal', name:'Google Calendar', cat:'Calendar and meetings', color:'#1f7a4d', ic:'calendar', auth:'oauth', by:'Google', desc:'Appointments booked in the CRM land on each rep’s calendar, and busy times block double-booking.', scopes:['Read free/busy','Create and edit events the CRM books']},
+  {id:'calendly', name:'Calendly', cat:'Calendar and meetings', color:'#006bff', ic:'clock', auth:'oauth', by:'Calendly', desc:'Showings booked through Calendly links create the appointment and move the lead to Appointment set.', scopes:['Read scheduled events','Receive booking webhooks']},
+  {id:'zoom', name:'Zoom', cat:'Calendar and meetings', color:'#2d8cff', ic:'eye', auth:'oauth', by:'Zoom', desc:'Adds a Zoom link to virtual consults automatically.', scopes:['Create meetings']},
+  {id:'docusign', name:'DocuSign', cat:'Contracts and money', color:'#8a6a00', ic:'contract', auth:'oauth', by:'DocuSign', desc:'Contracts and amendments go out as envelopes. Every status change, from sent to completed, updates the contract and fires workflows.', scopes:['Send envelopes','Read envelope status','Receive DocuSign Connect webhooks'], approvals:[['Developer sandbox','Done'],['Go-live review (20 test envelopes)','In progress'],['Templates mapped (2)','Done']]},
+  {id:'quickbooks', name:'QuickBooks Online', cat:'Contracts and money', color:'#2ca01c', ic:'dollar', auth:'oauth', by:'Intuit', desc:'Sends realtor commission bills and deposit receipts to accounting.', scopes:['Create bills and journal entries','Read vendors']},
+  {id:'slack', name:'Slack', cat:'Team', color:'#4a154b', ic:'message', auth:'oauth', by:'Slack', desc:'Hot leads, signed contracts and workflow alerts posted to your sales channels.', scopes:['Post messages to chosen channels']},
+  {id:'webhooks', name:'Webhooks', cat:'Developers', color:'#0f766e', ic:'globe', auth:'none', by:'Paddington CRM', desc:'Send CRM events to any URL as JSON, signed so the receiver can trust them. Used by the trustee lawyer’s system.'},
+  {id:'zapier', name:'Zapier and API keys', cat:'Developers', color:'#ff4f00', ic:'bolt', auth:'key', by:'Zapier', desc:'For anything else: an API key lets Zapier (or your own code) read and create leads, and react to CRM events.', fields:[['Key name','Zapier','text']]}
+];
+const INT_START = {meta:'pending', forms:'connected', twilio:'attention', ses:'connected', gmail:'connected', gcal:'connected', docusign:'attention', webhooks:'connected'};
+const INT_STATUS = {connected:['Connected','good'], pending:['Waiting on approval','warn'], attention:['Needs attention','warn'], off:['Not connected','']};
+function intDef(id){ return INTS.find(x => x.id === id); }
+function ensureInts(){
+  if (S.ints) return;
+  S.ints = {};
+  INTS.forEach(d => { const st = INT_START[d.id] || 'off'; S.ints[d.id] = {status:st, at: st === 'off' ? 0 : now() - (30 + Math.round(Math.random()*90))*DAY, account: st === 'off' ? '' : ({meta:'Paddington Properties (Business Manager)', forms:'4 sites', twilio:'Paddington Properties · AC9f…21', ses:'mail.paddingtonproperties.ca', gmail:'3 of 4 reps connected', gcal:'4 of 4 reps connected', docusign:'Sandbox · Paddington Properties', webhooks:'1 endpoint'}[d.id] || ''), log:[], cfg:{}}; });
+  const L = (id, ago2, text, ok) => S.ints[id].log.push({t:now() - ago2, text, ok:ok !== false});
+  L('meta', 2*3600e3, 'Lead received from form "Fletcher: register interest" (ad: 3 bed, 30 to 45)'); L('meta', 9*3600e3, 'Lead received from form "Cameron estate homes"'); L('meta', 3*DAY, 'App review submitted for leads_retrieval');
+  L('twilio', 40*60e3, 'Inbound text from +1 604 555 3329 routed to Alex Morgan'); L('twilio', 3*3600e3, 'Missed call from +1 604 555 4151, text-back sent'); L('twilio', DAY, 'Sender registration still pending: blasts limited to 200 a day', false);
+  L('ses', 3600e3, 'Campaign "Open house this Saturday" delivered to 405 of 412'); L('ses', 2*DAY, 'DKIM and SPF verified for mail.paddingtonproperties.ca');
+  L('docusign', 5*3600e3, 'Envelope for K-1041 completed by purchaser'); L('docusign', 2*DAY, 'Go-live review: 14 of 20 test envelopes sent', false);
+  L('webhooks', 16*3600e3, 'POST trust.vendor-law.example.com → 200 OK (deposit instructions, K-1032)');
+  L('gcal', 2*3600e3, 'Showing for Olivia Fraser added to Jordan Kim’s calendar');
+  S.ints.meta.cfg.forms = [['Fletcher: register interest','Fletcher Homes','fl',14],['Cameron estate homes','Paddington Properties','cam',9],['Regent Place VIP list','Regent Place','rp',11],['Gordon Square final homes','Paddington Properties','gs',4]];
+  S.ints.whatsapp.cfg.templates = [['welcome_new_lead','Utility','Approved'],['showing_reminder','Utility','Approved'],['new_release_alert','Marketing','Pending review']];
+  S.ints.mailchimp.cfg.audiences = PROJECTS.filter(p => p.id !== 'pp').map(p => [p.id, p.name + ' buyers', true]);
+  S.ints.webhooks.cfg.endpoints = [['https://trust.vendor-law.example.com/hooks/paddington','Contract executed, Deposit received','Active']];
+  S.ints.zapier.cfg.keys = [];
+}
+const intOn = id => { ensureInts(); return S.ints[id] && S.ints[id].status === 'connected'; };
+function intLogo(d, z){ z = z || 36; return '<span class="ilogo" style="width:' + z + 'px;height:' + z + 'px;background:' + d.color + '">' + ic(d.ic, Math.round(z * .52), 2) + '</span>'; }
+function intPill(id){ const s = INT_STATUS[S.ints[id].status]; return '<span class="pill ' + s[1] + '">' + (S.ints[id].status === 'connected' ? '<i class="sdot" style="background:var(--good);margin:0"></i>' : '') + s[0] + '</span>'; }
+function vIntegrations(){
+  ensureInts();
+  const q = (U.intQ || '').toLowerCase(), cat = U.intCat || '';
+  const match = d => (!cat || d.cat === cat) && (!q || (d.name + ' ' + d.desc + ' ' + d.cat).toLowerCase().includes(q));
+  const conn = INTS.filter(d => S.ints[d.id].status !== 'off' && match(d)), avail = INTS.filter(d => S.ints[d.id].status === 'off' && match(d));
+  const row = d => '<div class="irow"><button class="ihit" data-a="int-open" data-id="' + d.id + '">' + intLogo(d) + '<span class="grow"><span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b>' + esc(d.name) + '</b><span class="pill">' + esc(d.cat) + '</span></span><span class="small muted" style="display:block">' + esc(S.ints[d.id].status !== 'off' && S.ints[d.id].account ? S.ints[d.id].account : d.desc) + '</span></span></button>' + intPill(d.id) + (S.ints[d.id].status === 'off' ? '<button class="btn pri sm" data-a="int-connect" data-id="' + d.id + '">Connect</button>' : '<button class="btn sm" data-a="int-open" data-id="' + d.id + '">Manage</button>') + '</div>';
+  const need = INTS.filter(d => ['pending','attention'].includes(S.ints[d.id].status));
+  return '<div class="ph"><div><div style="font-size:13px;color:var(--muted)">Connect the services Paddington already uses. Each one shows what it does in the CRM and what still needs approval.</div></div></div>' +
+    (need.length ? '<div class="note warn" style="margin-bottom:12px">' + ic('alert') + ' <b>' + need.length + ' need your attention:</b> ' + need.map(d => '<a data-a="int-open" data-id="' + d.id + '">' + esc(d.name) + '</a>').join(', ') + '. Outside approvals (Meta app review, texting sender registration, DocuSign go-live) can take weeks, so they start in week 1.</div>' : '') +
+    '<div class="tb"><input class="ctl" id="int-q" placeholder="Search integrations" value="' + esc(U.intQ || '') + '" style="width:260px"><div class="vtabs">' + [''].concat(INT_CATS).map(c => '<button data-a="int-cat" data-v="' + esc(c) + '" class="' + (cat === c ? 'on' : '') + '">' + (c || 'All') + '</button>').join('') + '</div></div>' +
+    '<div class="card" style="margin-bottom:16px"><div class="ch"><h3>Connected</h3><span class="pill">' + conn.length + '</span></div><div class="ilist">' + (conn.map(row).join('') || '<div class="empty">Nothing here</div>') + '</div></div>' +
+    '<div class="card"><div class="ch"><h3>Available</h3><span class="pill">' + avail.length + '</span></div><div class="ilist">' + (avail.map(row).join('') || '<div class="empty">Nothing here</div>') + '</div></div>';
+}
+function intUsedBy(id){
+  if (!S.flows) return [];
+  const appMap = {twilio:['twilio'], meta:['meta'], docusign:['docusign'], ses:['email'], gmail:['email'], slack:['slack'], webhooks:['webhook'], whatsapp:['whatsapp'], mailchimp:['mailchimp'], forms:['crm'], gcal:['calendar']}[id] || [];
+  return S.flows.filter(f => wfApps(f).some(a => appMap.includes(a)));
+}
+function vIntegration(){
+  ensureInts();
+  const d = intDef(U.param); if (!d) return '<div class="empty">Not found. <a href="#/integrations">Back</a></div>';
+  const st = S.ints[d.id], tab = U.intTab || 'overview', on = st.status !== 'off';
+  const head = '<div class="rh"><button class="back" data-a="go" data-v="integrations" aria-label="Back">' + ic('back', 18, 2.2) + '</button>' + intLogo(d, 44) + '<div><h2>' + esc(d.name) + '</h2><div class="small muted">' + esc(d.by) + ' · ' + esc(d.cat) + (st.account ? ' · ' + esc(st.account) : '') + '</div></div>' + intPill(d.id) + '<span style="flex:1"></span>' +
+    (on ? '<button class="btn" data-a="int-test" data-id="' + d.id + '">Send a test</button><button class="btn danger" data-a="int-disconnect" data-id="' + d.id + '">Disconnect</button>' : '<button class="btn pri" data-a="int-connect" data-id="' + d.id + '">Connect ' + esc(d.name) + '</button>') + '</div>';
+  const tabs = '<div class="ph"><div class="vtabs">' + [['overview','Overview'],['settings','Settings'],['activity','Activity (' + st.log.length + ')']].map(t => '<button data-a="int-tab" data-v="' + t[0] + '" class="' + (tab === t[0] ? 'on' : '') + '">' + t[1] + '</button>').join('') + '</div></div>';
+  let body = '';
+  if (tab === 'overview'){
+    const used = intUsedBy(d.id);
+    body = '<div class="comps c21"><div class="card"><div class="ch"><h3>What it does</h3></div><div class="cb"><p style="margin-top:0">' + esc(d.desc) + '</p>' +
+      (d.scopes ? '<div class="small" style="font-weight:600;margin:12px 0 6px">Permissions Paddington CRM asks for</div>' + d.scopes.map(x => '<div class="row" style="padding:6px 0">' + ic('check', 15, 2.4) + '<span class="small">' + esc(x) + '</span></div>').join('') : '') +
+      '<div class="small" style="font-weight:600;margin:14px 0 6px">Used by workflows</div>' + (used.length ? used.map(f => '<div class="row" style="padding:6px 0"><a data-a="wf-open" data-id="' + f.id + '">' + esc(f.name) + '</a><span class="pill ' + (f.on ? 'good' : '') + '" style="margin-left:auto">' + (f.on ? 'Live' : f.status === 'draft' ? 'Draft' : 'Off') + '</span></div>').join('') : '<div class="small muted">None yet. <a href="#/automations">Create a workflow</a></div>') + '</div></div>' +
+      '<div class="card"><div class="ch"><h3>Setup checklist</h3></div><div class="cb">' + (d.approvals || [['Connect the account', on ? 'Done' : 'Not started']]).map(a2 => { const v = a2[0] === 'Connect the account' ? (on ? 'Done' : 'Not started') : (st.cfg.approvals && st.cfg.approvals[a2[0]]) || a2[1]; return '<div class="row"><span class="istep ' + (v === 'Done' ? 'ok' : v === 'Not started' ? '' : 'wip') + '">' + (v === 'Done' ? ic('check', 13, 2.8) : '') + '</span><span class="grow small">' + esc(a2[0]) + '</span><span class="small ' + (v === 'Done' ? 'muted' : '') + '">' + esc(v) + '</span></div>'; }).join('') +
+      (d.id === 'twilio' ? '<div class="note" style="margin-top:10px">Until sender registration is approved, carriers may filter bulk texts. One-to-one texts work now.</div>' : d.id === 'whatsapp' ? '<div class="note" style="margin-top:10px">Buyers must opt in to WhatsApp. Outside the 24-hour window after their last message, only approved templates can be sent.</div>' : d.id === 'meta' ? '<div class="note" style="margin-top:10px">Leads already arrive through the test app. App review unlocks every Page in the Business Manager.</div>' : '') + '</div></div></div>';
+  }
+  if (tab === 'settings'){
+    if (!on) body = '<div class="card"><div class="cb empty">Connect ' + esc(d.name) + ' to change its settings.</div></div>';
+    else body = intSettings(d, st);
+  }
+  if (tab === 'activity') body = '<div class="card"><div class="cb">' + (st.log.slice().sort((a,b) => b.t - a.t).map(l => '<div class="row"><span class="sdot" style="background:' + (l.ok ? 'var(--good)' : 'var(--warn)') + '"></span><span class="grow small">' + esc(l.text) + '</span><span class="small muted">' + ago(l.t) + '</span></div>').join('') || '<div class="empty">No activity yet</div>') + '</div></div>';
+  return head + tabs + body;
+}
+function intToggleRow(id, k, label, def){ const v = S.ints[id].cfg[k] == null ? def : S.ints[id].cfg[k]; return '<div class="row"><span class="grow">' + esc(label) + '</span><button class="sw ' + (v ? 'on' : '') + '" data-a="int-opt" data-id="' + id + '" data-k="' + k + '" aria-label="' + esc(label) + '"></button></div>'; }
+function intSettings(d, st){
+  const id = d.id, c = st.cfg, card = (t, b, r) => '<div class="card" style="margin-bottom:12px"><div class="ch"><h3>' + t + '</h3>' + (r ? '<span class="r">' + r + '</span>' : '') + '</div>' + b + '</div>';
+  const projSel = (k, v) => '<select class="ctl" data-a="int-map" data-id="' + id + '" data-k="' + k + '">' + PROJECTS.map(p => '<option value="' + p.id + '" ' + (p.id === v ? 'selected' : '') + '>' + esc(p.name) + '</option>').join('') + '</select>';
+  switch (id){
+    case 'meta': return card('Lead forms → projects', '<div class="tw"><table><thead><tr><th>Lead form</th><th>Page</th><th>Project</th><th class="num">Leads, 30 days</th></tr></thead><tbody>' + c.forms.map((f, i) => '<tr><td><b>' + esc(f[0]) + '</b></td><td class="small">' + esc(f[1]) + '</td><td>' + projSel(i, f[2]) + '</td><td class="num">' + f[3] + '</td></tr>').join('') + '</tbody></table></div>', '<button class="btn sm" data-a="int-test" data-id="meta">Send a test lead</button>') +
+      card('Options', '<div class="cb">' + intToggleRow(id, 'tagAd', 'Tag leads with the campaign, ad set and ad', true) + intToggleRow(id, 'dedupe', 'Merge into an existing contact when the email or phone matches', true) + intToggleRow(id, 'consent', 'Record the form’s consent checkbox as express consent (CASL)', true) + '</div>');
+    case 'twilio': return card('Phone numbers', '<div class="tw"><table><thead><tr><th>Number</th><th>Used by</th><th>Routing</th></tr></thead><tbody>' + [['+1 604 555 0100','Main sales line','Rings all sales, then missed-call text-back'],['+1 604 555 0101','Jordan Kim','Direct'],['+1 604 555 0102','Sam Patel','Direct'],['+1 604 555 0103','Riley Chen','Direct']].map(r => '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td><td class="small muted">' + r[2] + '</td></tr>').join('') + '</tbody></table></div>', '<button class="btn sm" data-a="int-test" data-id="twilio">Send a test text</button>') +
+      card('Calls and texts', '<div class="cb">' + intToggleRow(id, 'rec', 'Record calls (callers hear a notice first)', true) + intToggleRow(id, 'vm', 'Transcribe voicemail onto the timeline', true) + intToggleRow(id, 'stop', 'Opt out anyone who texts STOP, and confirm it', true) + intToggleRow(id, 'quiet', 'Hold automated texts between 9 PM and 8 AM', true) + '</div>');
+    case 'whatsapp': return card('Message templates', '<div class="tw"><table><thead><tr><th>Template</th><th>Category</th><th>Status</th></tr></thead><tbody>' + c.templates.map(t => '<tr><td><code>' + esc(t[0]) + '</code></td><td>' + esc(t[1]) + '</td><td><span class="pill ' + (t[2] === 'Approved' ? 'good' : t[2] === 'Rejected' ? 'bad' : 'warn') + '">' + esc(t[2]) + '</span></td></tr>').join('') + '</tbody></table></div>', '<button class="btn sm" data-a="int-wa-tpl">New template</button>') +
+      card('Number', '<div class="cb">' + kv('Business number', '+1 604 555 0199') + kv('Display name', 'Paddington Properties <span class="pill warn">In review</span>') + kv('Opt-in', 'Kiosk, website forms and a "message us on WhatsApp" link') + intToggleRow(id, 'inbox', 'Show WhatsApp chats in the shared Inbox', true) + '</div>');
+    case 'ses': return card('Sending domain: mail.paddingtonproperties.ca', '<div class="tw"><table><thead><tr><th>Record</th><th>Type</th><th>Status</th></tr></thead><tbody>' + [['SPF','TXT','Verified'],['DKIM (3 records)','CNAME','Verified'],['DMARC','TXT','Verified'],['Custom MAIL FROM','MX','Verified']].map(r => '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td><td><span class="pill good">' + r[2] + '</span></td></tr>').join('') + '</tbody></table></div>') +
+      '<div class="comps k4">' + kp('Sent, 30 days', '1,351') + kp('Bounce rate', '0.6%', 'Keep under 2%', 'good') + kp('Complaint rate', '0.02%', 'Keep under 0.1%', 'good') + kp('Daily limit', '50,000') + '</div>';
+    case 'mailchimp': return card('Project → audience sync', '<div class="tw"><table><thead><tr><th>Project</th><th>Mailchimp audience</th><th>Sync</th></tr></thead><tbody>' + c.audiences.map((a2, i) => '<tr><td><b>' + esc(proj(a2[0]).name) + '</b></td><td>' + esc(a2[1]) + '</td><td><button class="sw ' + (a2[2] ? 'on' : '') + '" data-a="int-aud" data-i="' + i + '" aria-label="Sync ' + esc(a2[1]) + '"></button></td></tr>').join('') + '</tbody></table></div>', '<button class="btn sm pri" data-a="int-sync" data-id="mailchimp">Sync now</button>') +
+      card('What syncs', '<div class="cb">' + intToggleRow(id, 'tags', 'Stage and rating become Mailchimp tags', true) + intToggleRow(id, 'unsub', 'Unsubscribes sync both ways', true) + intToggleRow(id, 'consentOnly', 'Only sync contacts with valid consent (CASL)', true) + intToggleRow(id, 'stats', 'Bring opens and clicks back onto the timeline', true) + '</div>');
+    case 'webhooks': return card('Endpoints', '<div class="tw"><table><thead><tr><th>URL</th><th>Events</th><th>Status</th></tr></thead><tbody>' + c.endpoints.map(e2 => '<tr><td class="small"><code>' + esc(e2[0]) + '</code></td><td class="small">' + esc(e2[1]) + '</td><td><span class="pill good">' + esc(e2[2]) + '</span></td></tr>').join('') + '</tbody></table></div><div class="tfoot">Each request is signed with a secret so the receiver can verify it came from Paddington CRM.</div>', '<button class="btn sm" data-a="int-hook-add">Add endpoint</button>');
+    case 'zapier': return card('API keys', '<div class="cb">' + (c.keys.length ? c.keys.map(k => '<div class="row"><b class="grow">' + esc(k[0]) + '</b><code>' + esc(k[1]) + '</code><span class="small muted">' + ago(k[2]) + '</span></div>').join('') : '<div class="small muted">No keys yet.</div>') + '</div>', '<button class="btn sm pri" data-a="int-key">Create key</button>');
+    case 'docusign': return card('Templates', '<div class="cb">' + kv('Townhomes and duplexes', 'Contract of Purchase and Sale, townhome <span class="pill good">Mapped</span>') + kv('Single-family', 'Contract of Purchase and Sale, single-family <span class="pill good">Mapped</span>') + kv('Signing officer', esc(user(SIGNER).name)) + kv('Environment', 'Sandbox, moving to production after go-live review') + '</div>');
+  }
+  return card('Settings', '<div class="cb">' + intToggleRow(id, 'enabled', 'Use ' + d.name + ' for the whole team', true) + intToggleRow(id, 'log', 'Log activity on contact timelines', true) + '</div>');
+}
+function mIntConnect(id){
+  const d = intDef(id);
+  if (d.auth === 'oauth') return openModal('Connect ' + d.name, '<div style="display:flex;gap:12px;align-items:center;margin-bottom:12px">' + intLogo(d, 44) + ic('arrow', 18) + '<span class="logo" style="width:44px;height:44px;font-size:20px">P</span></div><p style="margin-top:0">You’ll sign in to <b>' + esc(d.by) + '</b> in a new window and approve these permissions for Paddington CRM:</p>' + (d.scopes || []).map(x => '<div class="row" style="padding:6px 0">' + ic('check', 15, 2.4) + '<span class="small">' + esc(x) + '</span></div>').join('') + '<div class="note" style="margin-top:10px">Prototype: no real sign-in happens. In production this is a standard OAuth sign-in, and the token is stored encrypted.</div>',
+    '<button class="btn" data-a="close-modal">Cancel</button><button class="btn pri" data-a="int-do-connect" data-id="' + id + '">Continue to ' + esc(d.by) + '</button>');
+  if (d.auth === 'key') return openModal('Connect ' + d.name, (d.fields || []).map(f => '<div class="f"><label>' + esc(f[0]) + '</label><input type="' + (f[2] || 'text') + '" placeholder="' + esc(f[1]) + '"></div>').join('') + '<div class="note">Keys are stored encrypted and only admins can see this page.</div>',
+    '<button class="btn" data-a="close-modal">Cancel</button><button class="btn pri" data-a="int-do-connect" data-id="' + id + '">Test and connect</button>');
+  S.ints[id].status = 'connected'; S.ints[id].at = now(); refresh(); toast(esc(d.name) + ' turned on');
+}
+function intAction(a, t){
+  const id = t.dataset.id;
+  switch (a){
+    case 'int-open': U.intTab = 'overview'; location.hash = '#/integration/' + id; return true;
+    case 'int-cat': U.intCat = t.dataset.v; render(); return true;
+    case 'int-tab': U.intTab = t.dataset.v; render(); return true;
+    case 'int-connect': mIntConnect(id); return true;
+    case 'int-do-connect': { const d = intDef(id), st = S.ints[id]; closeModal(); toast('Connecting to ' + esc(d.by) + '…'); setTimeout(() => {
+        st.status = (d.approvals || []).some(a2 => a2[1] !== 'Done') ? 'pending' : 'connected'; st.at = now(); st.account = st.account || ({whatsapp:'+1 604 555 0199 (pending number approval)', mailchimp:'paddingtonproperties · 4 audiences', slack:'Paddington Properties · #sales', calendly:'alex-paddington', outlook:'1 of 4 reps connected', zapier:'API access on', quickbooks:'Paddington Properties Ltd.', zoom:'Paddington Properties', ccontact:'Paddington Properties', google_ads:'2 lead forms'}[id] || 'Connected');
+        st.log.push({t:now(), text:'Connected by ' + user(ME).name, ok:true}); audit('Connected ' + d.name); U.intTab = 'overview';
+        if (location.hash !== '#/integration/' + id) location.hash = '#/integration/' + id; else refresh();
+        toast(ic('check') + ' ' + esc(d.name) + (st.status === 'pending' ? ' connected. Some approvals are still pending: see the checklist.' : ' connected')); }, 700); return true; }
+    case 'int-disconnect': { const d = intDef(id); if (now() - (U._disc || 0) > 4000 || U._discId !== id){ U._disc = now(); U._discId = id; toast('Click Disconnect again to confirm. Workflows using ' + esc(d.name) + ' will skip those steps.'); return true; } S.ints[id].status = 'off'; S.ints[id].account = ''; S.ints[id].log.push({t:now(), text:'Disconnected by ' + user(ME).name, ok:false}); audit('Disconnected ' + d.name); refresh(); toast(esc(d.name) + ' disconnected'); return true; }
+    case 'int-opt': { const c = S.ints[id].cfg, k = t.dataset.k; c[k] = !(c[k] == null ? true : c[k]); refresh(); return true; }
+    case 'int-aud': { const a2 = S.ints.mailchimp.cfg.audiences[+t.dataset.i]; a2[2] = !a2[2]; refresh(); return true; }
+    case 'int-sync': { const n = S.contacts.filter(c => (c.type || 'Buyer') === 'Buyer' && !noSend(c) && c.consent.type !== 'None').length; S.ints.mailchimp.log.push({t:now(), text:'Synced ' + n + ' contacts with consent; ' + (S.contacts.length - n) + ' skipped (no consent, do-not-contact or not a buyer)', ok:true}); refresh(); toast('Synced ' + n + ' contacts to Mailchimp'); return true; }
+    case 'int-wa-tpl': S.ints.whatsapp.cfg.templates.push(['deposit_reminder','Utility','Pending review']); S.ints.whatsapp.log.push({t:now(), text:'Template deposit_reminder submitted to Meta for review', ok:true}); refresh(); toast('Template submitted to Meta for review (usually under 24 hours)'); return true;
+    case 'int-hook-add': S.ints.webhooks.cfg.endpoints.push(['https://hooks.zapier.com/hooks/catch/000000/paddington','Lead created, Stage changed','Active']); refresh(); toast('Endpoint added'); return true;
+    case 'int-key': { const k = 'pp_live_' + Math.random().toString(36).slice(2, 6) + '…' + Math.random().toString(36).slice(2, 6); S.ints.zapier.cfg.keys.push(['Zapier', k, now()]); if (S.ints.zapier.status === 'off'){ S.ints.zapier.status = 'connected'; S.ints.zapier.account = 'API access on'; } refresh(); toast('Key created. Copy it now; it won’t be shown in full again.'); return true; }
+    case 'int-test': {
+      if (id === 'meta'){ const r = upsertContact({first:'Test', last:'Lead ' + Math.floor(Math.random()*900 + 100), email:'test.lead' + Date.now() % 10000 + '@example.com', phone:'+1 (604) 555-' + String(Date.now() % 9000 + 1000), project:'fl', source:'Meta ad', consent:'Express', campaign:'Fletcher: register interest'}); S.ints.meta.log.push({t:now(), text:'Test lead received: ' + fullName(r.c), ok:true}); refresh(); toast('Test lead created: <a data-a="open-contact" data-id="' + r.c.id + '">' + esc(fullName(r.c)) + '</a>. Workflows for new Meta leads ran.'); return true; }
+      S.ints[id].log.push({t:now(), text:'Test ' + (id === 'twilio' ? 'text sent to ' + user(ME).name + '’s phone' : 'event sent') + ': delivered', ok:true}); refresh(); toast('Test sent and delivered'); return true; }
+  }
+  return false;
+}
+
+const VIEWS = {integrations:vIntegrations, integration:vIntegration, flow:vFlow, worksheets:vWorksheets, kiosk:vKiosk, tasks:vTasks, projects:vProjects, project:vProject, realtors:vRealtors, deposits:vDeposits, templates:vTemplates, automations:vAutomations, migration:vMigration, dashboard:vDashboard, contacts:vContacts, contact:vContact, pipeline:vPipeline, activity:vActivity, inbox:vInbox, campaigns:vCampaigns, drips:vDrips, inventory:vInventory, contracts:vContracts, reports:vReports, settings:vSettings};
 function parseRoute(){ const parts = (location.hash.replace(/^#\/?/, '') || 'dashboard').split('/'); U.route = VIEWS[parts[0]] ? parts[0] : 'dashboard'; U.param = parts[1] || null; }
 function render(){
   parseRoute();
   const active = document.activeElement, aid = active && active.id && active.id !== 'gsq' ? active.id : null, pos = aid ? active.selectionStart : null;
   const msgs = $('#msgs'), atBottom = !msgs || msgs.scrollHeight - msgs.scrollTop - msgs.clientHeight < 40;
-  syncStages(); ensureFlows();
+  syncStages(); ensureFlows(); ensureInts();
   document.body.classList.toggle('kiosk', U.route === 'kiosk');
   document.body.classList.toggle('wfmode', U.route === 'flow');
   $('#main').innerHTML = VIEWS[U.route]();
@@ -2268,6 +2432,7 @@ document.addEventListener('click', ev => {
   if (t.tagName === 'SELECT' || (t.tagName === 'INPUT' && t.type !== 'checkbox')) return;
   const inMenu = !!t.closest('.menu');
   if (a.indexOf('wf-') === 0 || a === 'auto-tab'){ if (wfAction(a, t)) return; }
+  if (a.indexOf('int-') === 0 && a !== 'int-toggle'){ if (intAction(a, t)) return; }
   switch(a){
     case 'close-modal': closeModal(); break;
     case 'burger': document.body.classList.toggle('nav'); break;
@@ -2471,6 +2636,7 @@ document.addEventListener('change', ev => {
 document.addEventListener('input', ev => {
   const t = ev.target;
   if (t.id === 'q'){ U.q = t.value; U.page = 0; render(); }
+  if (t.id === 'int-q'){ U.intQ = t.value; render(); const el = $('#int-q'); if (el){ el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }
   if (t.id === 'gsq'){ U.gq = t.value; U.menu = t.value.trim() ? 'search' : null; renderTop(); }
   if (t.dataset.a === 'bl-prev') blPreview();
   if (t.dataset.a === 'fsearch'){ const q = t.value.toLowerCase(); t.closest('.fp').querySelectorAll('.fitem').forEach(l => l.style.display = l.textContent.toLowerCase().includes(q) ? '' : 'none'); }
