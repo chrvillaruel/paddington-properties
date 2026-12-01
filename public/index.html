@@ -450,6 +450,10 @@ body.kiosk main{padding:0;max-width:none}
   .agenda li{grid-template-columns:62px 12px minmax(0,1fr)}.agenda li > :last-child{grid-column:3}
 }
 @media (max-width:560px){.kpi2 .spark{display:none}.comps.k4{grid-template-columns:1fr 1fr}.kpi2 .u{display:none}}
+.rate{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:5px;color:#fff;font-size:11px;font-weight:700;vertical-align:middle}
+.sguide{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-bottom:12px}
+.sguide div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:12px;color:var(--muted)}
+.sguide b{display:flex;align-items:center;gap:6px;color:var(--ink);font-size:12.5px;margin-bottom:2px}
 </style>
 </head>
 <body>
@@ -515,11 +519,11 @@ const PALETTE = ['#2b5f8a','#b8893a','#2f855a','#6b46c1','#d9480f','#3182ce','#9
 /* ================= Paddington details ================= */
 const COMPANY = {name:'Paddington Properties', tagline:'Find your way home with Paddington.', address:'#625 - 10833 160 Street, Surrey, BC V4N 1P3', phone:'604 585 7359', email:'info@paddingtonproperties.ca', site:'paddingtonproperties.ca'};
 const PROJECTS = [
-  {id:'cam', name:'Cameron', area:'Maple Ridge', status:'Now selling', kind:'Single-family homes, triple-car garages', slug:'cameron'},
-  {id:'gs', name:'Gordon Square', area:'Langley', status:'Now selling', kind:'3 and 4 bed townhomes and duplexes', slug:'gordon-square'},
-  {id:'rp', name:'Regent Place', area:'West Clayton, Surrey', status:'Coming soon', kind:'79 townhomes, 3 and 4 bed', slug:'regent-place'},
-  {id:'fl', name:'Fletcher', area:'Maple Ridge', status:'Coming soon', kind:'17 townhomes, 3 bed', slug:'fletcher'},
-  {id:'pp', name:'Paddington Properties', area:'Holding company', status:'', kind:'General inquiries', slug:''}
+  {id:'cam', name:'Cameron', area:'Albion, Maple Ridge', status:'Now selling', kind:'37 single-family homes, 6 to 7 bed with a legal suite, 2 or 3 car garage', slug:'cameron', addr:'Show home: 11018 243B Street, Maple Ridge', homes:37, site:'liveatcameron.ca', ready:'Move-in ready', presale:false},
+  {id:'gs', name:'Gordon Square', area:'Willoughby Heights, Langley', status:'Now selling', kind:'32 homes: 21 townhomes and 11 duplexes, 3 and 4 bed', slug:'gordon-square', addr:'68 Avenue and 206 Street, Langley', homes:32, site:'gordonsquare.ca', ready:'Move-in ready, final homes', presale:false},
+  {id:'rp', name:'Regent Place', area:'West Clayton, Surrey', status:'Coming soon', kind:'79 townhomes, 3 and 4 bed', slug:'regent-place', addr:'West Clayton, Surrey', homes:79, site:'regentplace.ca', ready:'Registering interest', presale:true},
+  {id:'fl', name:'Fletcher', area:'Town Centre, Maple Ridge', status:'Coming soon', kind:'17 modern townhomes, 3 bed, amenity with a climbing tower', slug:'fletcher', addr:'12229 228th Street, Maple Ridge', homes:17, site:'fletcherhomes.ca', ready:'Presentation centre opening soon', presale:true},
+  {id:'pp', name:'Paddington Properties', area:'Holding company', status:'', kind:'General inquiries', slug:'', addr:'', homes:0, site:'paddingtonproperties.ca', ready:'', presale:false}
 ];
 const SELLING = PROJECTS.slice(0,4);
 const proj = id => PROJECTS.find(p => p.id === id) || {name:'Unassigned', slug:'', area:''};
@@ -531,9 +535,29 @@ const USERS = [
 ];
 const user = id => USERS.find(u => u.id === id) || {name:'Unassigned', ini:'?'};
 const ME = 'u1';
-const STAGES = ['New','A','B','C','D','Reserved','Purchased','Realtor','Industry','DND','Spam'];
-const STAGE_COLOR = {New:'#3182ce', A:'#d9480f', B:'#dd6b20', C:'#b7791f', D:'#718096', Reserved:'#2f855a', Purchased:'#276749', Realtor:'#6b46c1', Industry:'#97266d', DND:'#c53030', Spam:'#4a5568'};
-const NOSEND = ['DND','Spam'];
+/* Buyer journey. One field, one meaning: where the buyer is. Rating, contact type and
+   do-not-contact live in their own fields (see RATINGS, CTYPES, noSend). */
+const STAGES = ['New','Contacted','Engaged','Appointment set','Toured','Worksheet or offer','Under contract','Firm','Closed','Lost'];
+const STAGE_HELP = {
+  'New':'Just came in. Nobody has reached them yet. Speed-to-lead clock is running.',
+  'Contacted':'We called, texted or emailed. No two-way conversation yet.',
+  'Engaged':'Two-way conversation. We know the project, home type and rough budget.',
+  'Appointment set':'Showing, presentation centre visit or call is booked.',
+  'Toured':'Has seen the show home, display home or presentation centre.',
+  'Worksheet or offer':'Submitted a presale worksheet, or a contract is out for signature.',
+  'Under contract':'Both sides signed. Inside the 7-day REDMA rescission period.',
+  'Firm':'Rescission is over and the deposit is in trust. Waiting for completion.',
+  'Closed':'Completed. Keys handed over. Now a past purchaser and referral source.',
+  'Lost':'Not buying with us. Always record why.'};
+const WON = ['Under contract','Firm','Closed'];
+const RATINGS = {A:'Buying in 0 to 30 days, pre-approved', B:'Buying in 1 to 3 months', C:'Buying in 3 to 12 months', D:'12+ months or just looking'};
+const CTYPES = ['Buyer','Realtor','Industry'];
+const LOST_REASONS = ['Bought elsewhere','Price or budget','Timing, revisit later','Location','Financing fell through','No response after 6 attempts','Asked not to be contacted','Spam'];
+const noSend = c => !c || !!c.dnc || !!c.spam;
+const stageRank = s => STAGES.indexOf(s);
+const STAGE_COLOR = {'New':'#3182ce', 'Contacted':'#5a9bd5', 'Engaged':'#6b46c1', 'Appointment set':'#b7791f', 'Toured':'#dd6b20', 'Worksheet or offer':'#c2410c', 'Under contract':'#2f855a', 'Firm':'#276749', 'Closed':'#1f2f3d', 'Lost':'#98a2b3'};
+const RATING_COLOR = {A:'#c2410c', B:'#dd6b20', C:'#b7791f', D:'#718096'};
+const NOSEND = []; /* replaced by noSend(contact): dnc and spam flags */
 const SOURCES = ['Meta ad','Website form','Referral','Walk-in','Realtor','Import: Spark','Import: GHL','Import: AvesDo'];
 const TAGS = ['3 Bed','4 Bed','Single-family','Investor','First-time buyer','Downsizer','Budget under 1M','Budget 1M+','VIP list','Open house'];
 const UPGRADES = [{id:'qz',name:'Quartz counters',price:6500},{id:'hw',name:'Hardwood upgrade',price:9800},{id:'ac',name:'Air conditioning',price:7200},{id:'ev',name:'EV charger',price:2400},{id:'sh',name:'Smart home package',price:3100}];
@@ -544,7 +568,9 @@ const SUBJECTS = ['Final townhomes now available','Your floor plan package','Ope
 let WEIGHTS = {email_open:1, email_click:6, site_visit:4, sms_in:5, call_in:5, form:8};
 const ENGAGE = ['email_open','email_click','site_visit','sms_in','call_in','form'];
 const UNIT_STATUS = ['Not released','Available','Held','Reserved','Sold'];
-const CONTRACT_FLOW = ['Drafted','Sent','Viewed','Signed by buyer','Countered','Fully signed'];
+const CONTRACT_FLOW = ['Drafted','Sent','Viewed','Signed by buyer','Fully signed'];
+const KLABEL = {Drafted:'Draft', Sent:'Sent for signature', Viewed:'Opened by purchaser', 'Signed by buyer':'Purchaser signed', Countered:'Correction sent', 'Fully signed':'Fully executed', Rescinded:'Rescinded', Voided:'Voided'};
+const RESC_DAYS = 7, SIGNER = 'u4';
 const STAFF_TYPES = ['email_sent','sms_out','call_out','note','stage','assign','task','contract','merge','appt','edit'];
 let HOT = 40;
 
@@ -573,6 +599,43 @@ function makeEvent(cid, t, type, extra){
   return {id:uid('e'), cid, t, type, text, meta, by:null};
 }
 
+/* ================= stages: migrate old Spark-style stages, then keep in sync with deals ================= */
+function normalizeStages(st){
+  st.contacts.forEach(c => {
+    if (c.type) return;
+    const old = c.stage, evs = st.events.filter(e => e.cid === c.id), aps = (st.appts || []).filter(a => a.cid === c.id);
+    c.type = old === 'Realtor' ? 'Realtor' : old === 'Industry' ? 'Industry' : 'Buyer';
+    c.rating = ['A','B','C','D'].includes(old) ? old : ['Reserved','Purchased'].includes(old) ? 'A' : old === 'New' ? '' : 'D';
+    c.dnc = old === 'DND'; c.spam = old === 'Spam';
+    if (c.type !== 'Buyer'){ c.stage = ''; return; }
+    let s2 = 'New';
+    if (evs.some(e => ['email_sent','sms_out','call_out'].includes(e.type))) s2 = 'Contacted';
+    if (evs.some(e => ['sms_in','call_in','form'].includes(e.type))) s2 = 'Engaged';
+    if (aps.some(a => a.status === 'Booked')) s2 = 'Appointment set';
+    if (aps.some(a => a.status === 'Completed') || c.source === 'Walk-in' || ['Reserved','Purchased','A'].includes(old)) s2 = 'Toured';
+    if (old === 'New' && (c.createdAt > now() - 14*DAY || R() < .5)) s2 = 'New';
+    if (c.dnc || c.spam){ s2 = 'Lost'; c.lost = c.spam ? 'Spam' : 'Asked not to be contacted'; }
+    else if (old === 'D' && R() < .45){ s2 = 'Lost'; c.lost = pick(LOST_REASONS.slice(0, 6)); }
+    c.stage = s2;
+  });
+}
+function syncStages(){
+  const best = {};
+  S.contracts.forEach(k => {
+    if (['Rescinded','Voided'].includes(k.status)) return;
+    const ph = kPhase(k), st2 = ph.key === 'Completed' ? 'Closed' : ph.key === 'Firm' ? 'Firm' : ph.key === 'Rescission' ? 'Under contract' : 'Worksheet or offer';
+    if (!best[k.cid] || stageRank(st2) > stageRank(best[k.cid])) best[k.cid] = st2;
+  });
+  if (S.ws && S.ws.list) S.ws.list.forEach(w => { if (!best[w.cid]) best[w.cid] = 'Worksheet or offer'; });
+  S.contacts.forEach(c => {
+    if (c.type && c.type !== 'Buyer') return;
+    const b = best[c.id];
+    if (b && (stageRank(b) > stageRank(c.stage) || WON.includes(c.stage))) c.stage = b;
+    else if (!b && WON.includes(c.stage)) c.stage = 'Toured';
+    if (c.stage === 'Closed') c.rating = '';
+  });
+}
+
 /* ================= seed ================= */
 function seed(){
   sd = 11;
@@ -580,14 +643,14 @@ function seed(){
   const lasts = ['Thompson','Nguyen','Singh','Martin','Wilson','Tremblay','Roy','Gill','Lee','Brown','Campbell','Anderson','Clark','Wong','Patel','Fraser','Murray','Sandhu','Kaur','Chen','Reid','Dhillon','Grant','Leblanc'];
   const st = {contacts:[], events:[], tasks:[], units:[], contracts:[], campaigns:[], drips:[], integrations:[], notifs:[], read:{}};
   S = st;
-  for (let i = 0; i < 70; i++){
+  for (let i = 0; i < 170; i++){
     const f = pick(firsts), l = pick(lasts), id = 'c' + i;
     const projects = [pick(SELLING).id];
     if (R() < .18){ const p2 = pick(SELLING).id; if (!projects.includes(p2)) projects.push(p2); }
     const r = R();
     const stage = r<.17?'New':r<.35?'A':r<.53?'B':r<.65?'C':r<.73?'D':r<.81?'Realtor':r<.85?'Industry':r<.9?'DND':r<.92?'Spam':'B';
     const source = stage === 'Realtor' ? 'Realtor' : pick(SOURCES);
-    const created = now() - between(1,130)*DAY;
+    const created = now() - (i < 90 ? between(120,720) : between(1,130))*DAY;
     const tags = Array.from(new Set([pick(TAGS), R() < .5 ? pick(TAGS) : null].filter(Boolean)));
     st.contacts.push({id, first:f, last:l, email:(f+'.'+l+i+'@example.com').toLowerCase(), phone:'+1 (604) 555-' + String(1000 + (i*137)%9000).padStart(4,'0'), projects, stage, owner:pick(USERS.slice(1)).id, source, campaign: source==='Meta ad' ? pick(['Gordon Square launch','Cameron estate homes','Regent Place VIP','Retargeting']) : '', tags, consent:{type: R()<.82 ? 'Express' : 'Implied', source, date:created}, unsub:false, createdAt:created});
   }
@@ -619,28 +682,33 @@ function seed(){
   const d2 = Object.assign({}, st.contacts[10], {id:'c91', email:st.contacts[10].email.replace('@example.com','@mail.example.com'), source:'Import: AvesDo', stage:'B', tags:['Investor']});
   [d1,d2].forEach(d => { st.contacts.push(d); st.events.push(Object.assign(makeEvent(d.id, d.createdAt - 200*DAY, 'created'), {text:'Imported from ' + d.source.replace('Import: ','')})); st.events.push(makeEvent(d.id, d.createdAt - 150*DAY, 'note', {body:'Visited the presentation centre last year.'})); });
 
-  let kn = 1001;
+  let kn = 1001, rv = 0;
   const mkUnits = (pid, n, fn) => { for (let i = 0; i < n; i++) st.units.push(Object.assign({id:'u-' + pid + i, project:pid, scheme:'', upgrades:[], buyer:'', history:[]}, fn(i))); };
   const price = (sqft, lo, hi) => Math.round(sqft*between(lo,hi)/1000)*1000;
-  const sold = r => r<.3 ? 'Available' : r<.4 ? 'Held' : r<.58 ? 'Reserved' : 'Sold';
-  mkUnits('cam', 12, i => { const sqft = Math.round(between(2600,3400)); return {label:'Lot ' + (i+1), type:'Single-family', sqft, price:price(sqft,560,620), status:sold(R())}; });
-  mkUnits('gs', 18, i => { const dx = i >= 14; const sqft = Math.round(dx ? between(2000,2300) : between(1450,1850)); return {label: dx ? 'DX-' + (i-13) : 'TH-' + (i+1), type: dx ? 'Duplex' : (sqft > 1650 ? '4 Bed Town' : '3 Bed Town'), sqft, price:price(sqft,560,620), status:sold(R())}; });
-  mkUnits('rp', 16, i => { const sqft = Math.round(between(1500,1900)); return {label:'R-' + (101+i), type: sqft > 1700 ? '4 Bed Town' : '3 Bed Town', sqft, price:price(sqft,590,640), status: R() < .25 ? 'Held' : 'Not released'}; });
-  mkUnits('fl', 8, i => { const sqft = Math.round(between(1450,1600)); return {label:'F-' + (i+1), type:'3 Bed Town', sqft, price:price(sqft,600,640), status: R() < .3 ? 'Held' : 'Not released'}; });
-  st.units.forEach(u => { u.history = [{t:now()-75*DAY, price:Math.round(u.price*0.96/1000)*1000, by:'Riley Chen'},{t:now()-21*DAY, price:u.price, by:'Riley Chen'}]; });
+  const p9 = (lo, hi) => Math.round(between(lo, hi)/10000)*10000 - 100;
+  mkUnits('cam', 37, i => { const big = R() < .45; return {label:'Lot ' + (i+1), type: big ? '7 bed + 3 bed suite' : '6 bed + 2 bed suite', sqft:Math.round(big ? between(4600,4820) : between(4045,4450)), lot:Math.round(between(5990,6400)), garage: big || R() < .4 ? 3 : 2, price: big ? p9(1940000,2000000) : p9(1840000,1910000), status: i < 31 ? 'Sold' : i < 33 ? 'Reserved' : i === 33 ? 'Held' : 'Available'}; });
+  mkUnits('gs', 32, i => { const dx = i >= 21, corner = i === 0 || i === 20, four = dx || corner || R() < .4; const sqft = dx ? Math.round(between(2150,2400)) : corner ? 2082 : Math.round(four ? between(1940,2060) : between(1680,1890)); return {label: dx ? 'DX-' + (i-20) : 'TH-' + (i+1), type: dx ? 'Duplex, 4 bed' : (four ? '4 bed townhome' : '3 bed townhome') + (corner ? ', corner' : ''), sqft, price: dx ? p9(1230000,1300000) : four ? p9(1050000,1100000) : p9(950000,1000000), status: [3,12,27].includes(i) ? 'Available' : [8,30].includes(i) ? 'Reserved' : 'Sold'}; });
+  mkUnits('rp', 79, i => { const four = R() < .4; return {label:'R-' + (i+1), type: four ? '4 bed townhome' : '3 bed townhome', sqft:Math.round(four ? between(1820,1960) : between(1560,1720)), price: four ? p9(1000000,1060000) : p9(900000,960000), status:'Not released'}; });
+  mkUnits('fl', 17, i => ({label:'F-' + (i+1), type: i === 0 || i === 7 || i === 8 || i === 16 ? '3 bed townhome, end' : '3 bed townhome', sqft:Math.round(between(1420,1610)), price:p9(880000,950000), phase: i < 8 ? 1 : 2, status:'Not released'}));
+  st.units.forEach(u => { u.history = [{t:now()-(u.project === 'cam' || u.project === 'gs' ? 420 : 75)*DAY, price:Math.round(u.price*0.96/1000)*1000, by:'Riley Chen'},{t:now()-21*DAY, price:u.price, by:'Riley Chen'}]; });
   st.units.filter(u => ['Reserved','Sold','Held'].includes(u.status)).forEach(u => {
-    const cand = st.contacts.find(c => c.projects.includes(u.project) && ['A','B','C','D','New'].includes(c.stage) && !st.units.some(x => x.buyer === c.id));
+    const ok = c => ['A','B','C','D','New'].includes(c.stage) && !st.units.some(x => x.buyer === c.id);
+    let cand = st.contacts.find(c => c.projects.includes(u.project) && ok(c)) || st.contacts.find(ok);
+    if (cand && !cand.projects.includes(u.project)) cand.projects.unshift(u.project);
     if (!cand){ if (u.status !== 'Held') u.status = 'Available'; return; }
     u.buyer = cand.id;
     if (u.status === 'Held'){ if (!cand.tags.includes('VIP list')) cand.tags.push('VIP list'); return; }
     cand.stage = u.status === 'Sold' ? 'Purchased' : 'Reserved';
     u.scheme = pick(SCHEMES); u.upgrades = UPGRADES.filter(() => R() < .35).map(x => x.id);
-    const created = now() - between(u.status==='Sold' ? 40 : 3, u.status==='Sold' ? 200 : 30)*DAY;
-    const ks = u.status === 'Sold' ? 'Fully signed' : pick(['Drafted','Sent','Viewed','Signed by buyer']);
-    const total = unitTotal(u), dueBase = ks === 'Fully signed' ? created : now();
-    const deps = [5,5,5].map((pct,j) => ({label:['1st','2nd','3rd'][j] + ' deposit', amount:Math.round(total*pct/100), due:dueBase + [7,90,180][j]*DAY, received: dueBase + [7,90,180][j]*DAY < now() ? dueBase + [5,88,176][j]*DAY : 0}));
+    const created = now() - (u.status === 'Sold' ? between(60, 640) : between(4, 12))*DAY;
+    const ks = u.status === 'Sold' ? 'Fully signed' : ['Signed by buyer','Fully signed','Viewed','Sent'][(rv++) % 4];
+    const total = unitTotal(u), signed = u.status !== 'Sold' && ks === 'Fully signed' ? now() - 3*DAY : created + between(.2, 2)*DAY;
+    // Move-in ready homes: 5% deposit within 7 days after the 7-day rescission period, balance on completion about 45 days out
+    const deps = [{label:'Deposit, 5%', amount:Math.round(total*.05), due:signed + 14*DAY, received: ks === 'Fully signed' && signed + 12*DAY < now() ? signed + 12*DAY : 0}];
     const kid = 'K-' + (kn++);
-    st.contracts.push({id:kid, unit:u.id, cid:cand.id, status:ks, created, updated:created + between(0,3)*DAY, closing:now() + between(200,500)*DAY, realtor:'', commission:0, counter:'', deposits:deps, amendments:[]});
+    st.contracts.push({id:kid, unit:u.id, cid:cand.id, status:ks, created, updated: ks === 'Fully signed' ? signed : created + between(0,1)*DAY, signedAt: ks === 'Fully signed' ? signed : 0, closing:signed + 45*DAY, realtor:'', commission:0, counter:'', deposits:deps, amendments:[]});
+    if (ks === 'Fully signed' && signed + 7*DAY > now()) u.status = 'Reserved';
+    if (ks === 'Fully signed' && signed + 7*DAY <= now()){ u.status = 'Sold'; cand.stage = 'Purchased'; }
     st.events.push(Object.assign(makeEvent(cand.id, created, 'contract'), {text:'Contract ' + kid + ' created for ' + proj(u.project).name + ' ' + u.label, by:cand.owner}));
   });
   const tt = ['Call back about pricing','Send floor plans','Follow up after open house','Confirm deposit received','Book second showing','Send Regent Place VIP info','Send garage and lot details'];
@@ -661,7 +729,7 @@ function seed(){
       {day:0, channel:'email', subject:'Your {project} brochure', body:'Hi {first_name},\n\nHere is the brochure and the latest price list for {project}. The presentation centre is open Saturday and Sunday, 12 to 5.\n\n[Brochure] [Floor plans] [Book a tour]'},
       {day:2, channel:'sms', subject:'', body:'Hi {first_name}, any questions on the floor plans? Happy to hold a time for a private tour this week.'},
       {day:5, channel:'email', subject:'Which home fits you best?', body:'Hi {first_name},\n\nMost buyers at {project} choose between our 3 and 4 bedroom plans. Here is a quick comparison...'},
-      {day:10, channel:'email', subject:'Deposit structure, explained simply', body:'Hi {first_name},\n\nA lot of buyers ask how deposits work. Here is the schedule: 5% on signing, 5% in 90 days, 5% in 180 days...'}
+      {day:10, channel:'email', subject:'Deposit structure, explained simply', body:'Hi {first_name},\n\nA lot of buyers ask how deposits work. For move-in ready homes at Cameron and Gordon Square it is 5% after your 7-day rescission period, with the balance on completion. Presale deposits for Fletcher and Regent Place will be in the disclosure statement. All deposits are held in trust by our lawyer.'}
     ]},
     {id:'d2', name:'Regent Place VIP list', trigger:'Tag added: VIP list', status:'Draft', approved:false, enrolled:0, stop:{reply:true, dnd:true, booked:true}, steps:[
       {day:0, channel:'email', subject:"You're on the Regent Place VIP list", body:'Hi {first_name},\n\nThanks for registering for Regent Place in West Clayton. VIPs get first access to floor plans and pricing before the public release.'},
@@ -678,18 +746,19 @@ function seed(){
   ];
   st.events.filter(e => e.type === 'sms_in').sort((a,b) => b.t-a.t).slice(0,3).forEach(e => st.notifs.push({id:uid('n'), t:e.t, cid:e.cid, text:'New text from ' + fullName(st.contacts.find(c => c.id===e.cid)), read:false}));
   seedExtras(st);
+  normalizeStages(st);
   return st;
 }
 
 /* ================= state ================= */
-const KEY = 'pp-crm-prototype-v3';
+const KEY = 'pp-crm-prototype-v5';
 let S = null;
 try { S = JSON.parse(localStorage.getItem(KEY)); } catch(e){ S = null; }
 if (!S || !S.contacts || !S.auto || !S.appts) S = seed();
 applyAuto();
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
 save();
-const emptyF = () => ({stage:[], project:[], source:[], owner:[], tag:[], hot:false});
+const emptyF = () => ({stage:[], rating:[], type:[], project:[], source:[], owner:[], tag:[], hot:false});
 const U = {route:'dashboard', param:null, sel:new Set(), q:'', page:0, f:emptyF(), sort:'score', cv:'', showFilter:window.innerWidth > 900,
   live:true, rtab:'overview', tlType:'', invProject:'', invF:{status:[], type:[]}, invSel:new Set(), kF:{status:[], project:[]}, drip:'d1', campTab:'email', pipeProject:'', feedType:'', range:90, rProject:'', conv:null, convF:'all', menu:null, gq:'', ttab:'tasks', tf:'open', tw:'mine', wkOff:0, ptab:'overview', depF:'upcoming', tplTab:'email', migSrc:'spark', stab:'company', invView:'list'};
 
@@ -710,7 +779,17 @@ function toast(html, cls){ const t = document.createElement('div'); t.className 
 function openModal(title, body, foot, wide){ $('#modal').innerHTML = '<div class="mbox ' + (wide ? 'wide' : '') + '"><div class="mh"><h3>' + esc(title) + '</h3><button class="x" data-a="close-modal" aria-label="Close">×</button></div><div class="mb">' + body + '</div>' + (foot ? '<div class="mf">' + foot + '</div>' : '') + '</div>'; $('#modal').classList.add('show'); }
 function closeModal(){ $('#modal').classList.remove('show'); $('#modal').innerHTML = ''; }
 const modalOpen = () => $('#modal').classList.contains('show');
-function stagePill(s){ return '<span class="pill"><span class="sdot" style="background:' + (STAGE_COLOR[s]||'#999') + ';margin-right:0"></span>' + esc(s) + '</span>'; }
+function ratingSelect(c){
+  if (c.type && c.type !== 'Buyer') return '';
+  return ' <select data-a="set-rating" data-id="' + c.id + '" class="ctl" style="padding:3px 6px" aria-label="Rating" title="Rating: how soon they will buy"><option value="">No rating</option>' + Object.keys(RATINGS).map(r => '<option value="' + r + '" ' + (c.rating === r ? 'selected' : '') + '>' + r + ' · ' + RATINGS[r] + '</option>').join('') + '</select>' +
+    (c.stage === 'Lost' ? ' <select data-a="set-lost" data-id="' + c.id + '" class="ctl" style="padding:3px 6px" aria-label="Lost reason">' + ['Not recorded'].concat(LOST_REASONS).map(r => '<option ' + (c.lost === r ? 'selected' : '') + '>' + r + '</option>').join('') + '</select>' : '');
+}
+function contactPill(c){
+  if (!c) return '';
+  if (c.type && c.type !== 'Buyer') return '<span class="pill purple">' + esc(c.type) + '</span>' + (c.dnc ? ' <span class="pill bad">Do not contact</span>' : '');
+  return stagePill(c && c.stage) + (c.rating ? ' <span class="rate" title="' + esc(RATINGS[c.rating]) + '" style="background:' + RATING_COLOR[c.rating] + '">' + c.rating + '</span>' : '') + (c.spam ? ' <span class="pill">Spam</span>' : c.dnc ? ' <span class="pill bad">Do not contact</span>' : '');
+}
+function stagePill(s){ if (!s) return ''; return '<span class="pill"><span class="sdot" style="background:' + (STAGE_COLOR[s]||'#999') + ';margin-right:0"></span>' + esc(s) + '</span>'; }
 function scoreCell(v){ v = v || 0; return '<div class="score ' + (v>=HOT ? 'hot' : '') + '"><div class="bar"><i style="width:' + v + '%"></i></div><b>' + v + '</b></div>'; }
 function hbars(rows, fmt){ if (!rows.length) return '<div class="empty">No data</div>'; const max = Math.max(1, ...rows.map(r => r[1])); return '<div class="hbars">' + rows.map(r => '<div class="b"><span class="ell">' + esc(r[0]) + '</span><div class="t"><i style="width:' + (r[1]/max*100) + '%"></i></div><span class="n">' + (fmt ? fmt(r[1]) : r[1]) + '</span></div>').join('') + '</div>'; }
 function donut(rows){
@@ -839,7 +918,7 @@ function filteredContacts(){
   const sm = scoreMap(), q = U.q.trim().toLowerCase(), F = U.f, wk = now() - 7*DAY;
   let list = S.contacts.filter(c =>
     (!q || (fullName(c) + ' ' + c.email + ' ' + c.phone + ' ' + c.tags.join(' ')).toLowerCase().includes(q)) &&
-    (!F.stage.length || F.stage.includes(c.stage)) && (!F.project.length || c.projects.some(p => F.project.includes(p))) &&
+    (!F.stage.length || F.stage.includes(c.stage)) && (!(F.rating||[]).length || F.rating.includes(c.rating)) && (!(F.type||[]).length || F.type.includes(c.type || 'Buyer')) && (!F.project.length || c.projects.some(p => F.project.includes(p))) &&
     (!F.source.length || F.source.includes(c.source)) && (!F.owner.length || F.owner.includes(c.owner)) &&
     (!F.tag.length || c.tags.some(t => F.tag.includes(t))) && (!F.hot || (sm[c.id]||0) >= HOT) && (U.cv !== 'new' || c.createdAt >= wk));
   const la = {}; list.forEach(c => la[c.id] = lastActivity(c.id));
@@ -858,15 +937,17 @@ function vContacts(){
   const {list, sm, la} = filteredContacts(), dups = findDuplicates(), all = S.contacts;
   const PER = 25, pages = Math.max(1, Math.ceil(list.length/PER)); if (U.page >= pages) U.page = pages-1;
   const rows = list.slice(U.page*PER, U.page*PER + PER);
-  const cs = countBy(all, c => c.stage), cp = countBy(all, c => c.projects), cso = countBy(all, c => c.source), co = countBy(all, c => c.owner), ct = countBy(all, c => c.tags);
+  const cs = countBy(all, c => c.stage), cr = countBy(all, c => c.rating), cty = countBy(all, c => c.type || 'Buyer'), cp = countBy(all, c => c.projects), cso = countBy(all, c => c.source), co = countBy(all, c => c.owner), ct = countBy(all, c => c.tags);
   const panel = fpanel([
     {scope:'c', key:'stage', title:'Stage', items:STAGES.map(s => [s, s, cs[s]||0]), sel:U.f.stage, dot:s => STAGE_COLOR[s]},
+    {scope:'c', key:'rating', title:'Rating (how soon)', items:Object.keys(RATINGS).map(r => [r, r + ' · ' + RATINGS[r].replace('Buying in ','').replace(', pre-approved',''), cr[r]||0]), sel:U.f.rating, dot:r => RATING_COLOR[r]},
+    {scope:'c', key:'type', title:'Contact type', items:CTYPES.map(t => [t, t, cty[t]||0]), sel:U.f.type},
     {scope:'c', key:'project', title:'Project', items:PROJECTS.map(p => [p.id, p.name, cp[p.id]||0]), sel:U.f.project},
     {scope:'c', key:'source', title:'Lead source', items:SOURCES.map(s => [s, s, cso[s]||0]), sel:U.f.source},
     {scope:'c', key:'owner', title:'Lead owner', items:USERS.map(u => [u.id, u.name, co[u.id]||0]), sel:U.f.owner},
     {scope:'c', key:'tag', title:'Tags', items:TAGS.map(t => [t, t, ct[t]||0]), sel:U.f.tag}
   ], '<label class="fitem" style="padding:6px 0"><input type="checkbox" data-a="fhot" ' + (U.f.hot ? 'checked' : '') + '> <b style="color:var(--hot)">Hot leads only</b></label>');
-  const nf = U.f.stage.length + U.f.project.length + U.f.source.length + U.f.owner.length + U.f.tag.length + (U.f.hot ? 1 : 0);
+  const nf = U.f.stage.length + U.f.rating.length + U.f.type.length + U.f.project.length + U.f.source.length + U.f.owner.length + U.f.tag.length + (U.f.hot ? 1 : 0);
   return '<div class="ph"><div class="vtabs">' + [['','All leads'],['hot','Hot leads'],['mine','My leads'],['new','New this week']].map(v => '<button data-a="cview" data-v="' + v[0] + '" class="' + (U.cv===v[0] ? 'on' : '') + '">' + v[1] + '</button>').join('') + '</div></div>' +
   (dups.length ? '<div class="note warn" style="margin-bottom:10px">' + ic('alert') + ' ' + dups.length + ' possible duplicate ' + (dups.length===1 ? 'person' : 'people') + ' found across Spark, GHL and AvesDo imports. <a data-a="dups">Review and merge</a></div>' : '') +
   '<div class="tb"><button class="btn ' + (U.showFilter ? 'on' : '') + '" data-a="toggle-filter">' + ic('filter') + ' Filter' + (nf ? ' (' + nf + ')' : '') + '</button>' + (nf ? '<a data-a="clear-filters" class="small">Clear</a>' : '') +
@@ -877,7 +958,7 @@ function vContacts(){
   '<div class="lv ' + (U.showFilter ? '' : 'nofilter') + '">' + (U.showFilter ? panel : '') +
   '<div class="card">' + (U.sel.size ? '<div class="bulk" style="margin:8px"><b>' + U.sel.size + ' selected</b><button class="btn sm" data-a="bulk-sms">' + ic('message') + ' Text each</button><button class="btn sm" data-a="bulk-email">' + ic('mail') + ' Email</button><button class="btn sm" data-a="bulk-tag">Add tag</button><button class="btn sm" data-a="bulk-assign">Assign owner</button><button class="btn sm" data-a="bulk-drip">' + ic('sparkle') + ' Add to drip</button><a class="small" data-a="clear-sel">Clear</a></div>' : '') +
   '<div class="tw"><table><thead><tr><th style="width:30px"><input type="checkbox" data-a="sel-all" ' + (rows.length && rows.every(c => U.sel.has(c.id)) ? 'checked' : '') + '></th><th>Lead name</th><th>Project</th><th>Stage</th><th>Phone</th><th>Email</th><th>Lead source</th><th>Lead owner</th><th>Engagement</th><th>Last activity</th></tr></thead><tbody>' +
-  rows.map(c => '<tr class="click ' + (U.sel.has(c.id) ? 'sel' : '') + '" data-a="open-contact" data-id="' + c.id + '"><td data-stop="1"><input type="checkbox" data-a="sel" data-id="' + c.id + '" ' + (U.sel.has(c.id) ? 'checked' : '') + '></td><td><div class="who"><span class="av">' + initials(c) + '</span><b>' + esc(fullName(c)) + '</b>' + ((sm[c.id]||0) >= HOT ? '<span class="pill hot">Hot</span>' : '') + '</div></td><td>' + c.projects.map(p => esc(proj(p).name)).join(', ') + '</td><td>' + stagePill(c.stage) + '</td><td>' + esc(c.phone) + '<span class="callico" data-a="call" data-id="' + c.id + '" title="Call">' + ic('message') + '</span></td><td class="small">' + esc(c.email) + '</td><td class="small">' + esc(c.source) + '</td><td>' + esc(user(c.owner).name) + '</td><td>' + scoreCell(sm[c.id]) + '</td><td class="small muted">' + (la[c.id] ? ago(la[c.id]) : '') + '</td></tr>').join('') +
+  rows.map(c => '<tr class="click ' + (U.sel.has(c.id) ? 'sel' : '') + '" data-a="open-contact" data-id="' + c.id + '"><td data-stop="1"><input type="checkbox" data-a="sel" data-id="' + c.id + '" ' + (U.sel.has(c.id) ? 'checked' : '') + '></td><td><div class="who"><span class="av">' + initials(c) + '</span><b>' + esc(fullName(c)) + '</b>' + ((sm[c.id]||0) >= HOT ? '<span class="pill hot">Hot</span>' : '') + '</div></td><td>' + c.projects.map(p => esc(proj(p).name)).join(', ') + '</td><td>' + contactPill(c) + '</td><td>' + esc(c.phone) + '<span class="callico" data-a="call" data-id="' + c.id + '" title="Call">' + ic('message') + '</span></td><td class="small">' + esc(c.email) + '</td><td class="small">' + esc(c.source) + '</td><td>' + esc(user(c.owner).name) + '</td><td>' + scoreCell(sm[c.id]) + '</td><td class="small muted">' + (la[c.id] ? ago(la[c.id]) : '') + '</td></tr>').join('') +
   (rows.length ? '' : '<tr><td colspan="10" class="empty">No leads match these filters</td></tr>') +
   '</tbody></table></div><div class="tfoot">Total records <b>' + list.length + '</b><span class="sp"></span>' + (list.length ? (U.page*PER+1) + ' to ' + Math.min(list.length, U.page*PER+PER) : '0') + '<button class="btn sm" data-a="page" data-v="-1" ' + (U.page===0 ? 'disabled' : '') + '>‹</button><button class="btn sm" data-a="page" data-v="1" ' + (U.page>=pages-1 ? 'disabled' : '') + '>›</button></div></div></div>';
 }
@@ -909,7 +990,7 @@ function vContact(){
   if (U.rtab === 'overview'){
     main = '<div class="card" style="margin-bottom:12px"><div class="cb"><div class="kvs">' +
         kv('Lead owner', '<select data-a="set-owner" data-id="' + c.id + '">' + USERS.map(u => '<option value="' + u.id + '" ' + (u.id===c.owner ? 'selected' : '') + '>' + esc(u.name) + '</option>').join('') + '</select>') +
-        kv('Stage', '<select data-a="set-stage" data-id="' + c.id + '">' + STAGES.map(s => '<option ' + (s===c.stage ? 'selected' : '') + '>' + s + '</option>').join('') + '</select>') +
+        kv('Stage', '<select data-a="set-stage" data-id="' + c.id + '">' + STAGES.map(s => '<option ' + (s===c.stage ? 'selected' : '') + '>' + s + '</option>').join('') + '</select>') + (c.type && c.type !== 'Buyer' ? kv('Contact type', esc(c.type)) : kv('Rating', ratingSelect(c))) +
         kv('Email', '<a data-a="email" data-id="' + c.id + '">' + esc(c.email) + '</a>') +
         kv('Phone', esc(c.phone) + '<span class="callico" data-a="call" data-id="' + c.id + '" title="Call">' + ic('message') + '</span>') +
         kv('Project', c.projects.map(p => esc(proj(p).name)).join(', ')) +
@@ -936,7 +1017,7 @@ function vContact(){
   const side = '<div class="rs"><div class="card" style="margin-bottom:12px"><div class="ch"><h3>' + ic('sparkle') + ' AI summary</h3></div><div class="cb small">' + esc(aiSummary(c, evs, sm)) + '</div></div>' + sideExtras(c) +
     '<div class="card" style="margin-bottom:12px"><div class="ch"><h3>Open tasks</h3><a class="r" data-a="task" data-id="' + c.id + '">' + ic('plus') + ' Add</a></div><div class="cb">' + (tasks.filter(t => !t.done).slice(0,4).map(t => '<div class="row"><input type="checkbox" data-a="task-done" data-id="' + t.id + '"><div class="grow"><b>' + esc(t.title) + '</b><div class="small muted">' + fmtDate(t.due) + '</div></div></div>').join('') || '<div class="small muted">No open tasks</div>') + '</div></div>' +
     '<div class="card"><div class="ch"><h3>Deals</h3><a class="r" data-a="new-contract" data-cid="' + c.id + '">' + ic('plus') + ' Add</a></div><div class="cb">' + (deals.map(k => { const u = S.units.find(x => x.id===k.unit); return '<div class="row"><div class="grow"><a data-a="open-contract" data-id="' + k.id + '"><b>' + k.id + '</b></a> · ' + esc(proj(u.project).name) + ' ' + esc(u.label) + '<div class="small muted">' + money(unitTotal(u)) + '</div></div><span class="pill">' + k.status + '</span></div>'; }).join('') || '<div class="small muted">No deals yet</div>') + '</div></div></div>';
-  return '<div class="crumb"><a data-a="go" data-v="contacts">← Leads &amp; contacts</a><span class="muted">/</span><span>' + esc(fullName(c)) + '</span><span style="flex:1"></span>' + (ni >= 0 ? '<span class="small muted">' + (ni+1) + ' of ' + navIds.length + '</span><div class="seg"><button data-a="nav-rec" data-v="-1" ' + (ni === 0 ? 'disabled' : '') + ' title="Previous lead">‹</button><button data-a="nav-rec" data-v="1" ' + (ni === navIds.length-1 ? 'disabled' : '') + ' title="Next lead">›</button></div>' : '') + '</div><div class="rh"><span class="av" style="width:42px;height:42px;font-size:15px">' + initials(c) + '</span><div><h2>' + esc(fullName(c)) + ' <span class="muted" style="font-weight:400;font-size:14px">· ' + c.projects.map(p => esc(proj(p).name)).join(', ') + '</span></h2><div style="margin-top:4px;display:flex;gap:5px;flex-wrap:wrap">' + stagePill(c.stage) + c.tags.map(t => '<span class="pill">' + ic('tag') + ' ' + esc(t) + '</span>').join('') + (isHot ? '<span class="pill hot">Hot · ' + sm[c.id] + '</span>' : '') + '</div></div><span style="flex:1"></span>' +
+  return '<div class="crumb"><a data-a="go" data-v="contacts">← Leads &amp; contacts</a><span class="muted">/</span><span>' + esc(fullName(c)) + '</span><span style="flex:1"></span>' + (ni >= 0 ? '<span class="small muted">' + (ni+1) + ' of ' + navIds.length + '</span><div class="seg"><button data-a="nav-rec" data-v="-1" ' + (ni === 0 ? 'disabled' : '') + ' title="Previous lead">‹</button><button data-a="nav-rec" data-v="1" ' + (ni === navIds.length-1 ? 'disabled' : '') + ' title="Next lead">›</button></div>' : '') + '</div><div class="rh"><span class="av" style="width:42px;height:42px;font-size:15px">' + initials(c) + '</span><div><h2>' + esc(fullName(c)) + ' <span class="muted" style="font-weight:400;font-size:14px">· ' + c.projects.map(p => esc(proj(p).name)).join(', ') + '</span></h2><div style="margin-top:4px;display:flex;gap:5px;flex-wrap:wrap">' + contactPill(c) + c.tags.map(t => '<span class="pill">' + ic('tag') + ' ' + esc(t) + '</span>').join('') + (isHot ? '<span class="pill hot">Hot · ' + sm[c.id] + '</span>' : '') + '</div></div><span style="flex:1"></span>' +
     '<button class="btn pri" data-a="email" data-id="' + c.id + '">Send email</button><button class="btn" data-a="text" data-id="' + c.id + '">' + ic('message') + ' Text</button><button class="btn" data-a="call" data-id="' + c.id + '">' + ic('phone') + ' Call</button><button class="btn" data-a="book" data-id="' + c.id + '">' + ic('calendar') + ' Book</button><button class="btn" data-a="log" data-id="' + c.id + '">Log call/text</button><button class="btn" data-a="edit-lead" data-id="' + c.id + '">Edit</button><button class="btn" data-a="new-contract" data-cid="' + c.id + '">Convert to deal</button></div>' +
   '<div class="rv"><aside class="rel"><b>Related list</b>' + rel.map(r => '<a data-a="rtab" data-v="' + r[0] + '" class="' + (U.rtab===r[0] ? 'on' : '') + '">' + r[1] + '<span>' + r[2] + '</span></a>').join('') + '</aside><div>' +
   '<div class="seg" style="margin-bottom:10px"><button data-a="rtab" data-v="overview" class="' + (U.rtab==='overview' ? 'on' : '') + '">Overview</button><button data-a="rtab" data-v="timeline" class="' + (U.rtab!=='overview' ? 'on' : '') + '">Timeline</button></div>' + main + '</div>' + side + '</div>';
@@ -944,8 +1025,9 @@ function vContact(){
 
 function vPipeline(){
   const sm = scoreMap(), list = S.contacts.filter(c => !U.pipeProject || c.projects.includes(U.pipeProject));
-  return '<div class="tb"><div class="seg"><button data-a="go" data-v="contacts">' + ic('list') + ' List</button><button class="on">' + ic('pipeline') + ' Kanban</button></div><select class="ctl" id="pipeProject"><option value="">All projects</option>' + PROJECTS.map(p => '<option value="' + p.id + '" ' + (U.pipeProject===p.id ? 'selected' : '') + '>' + esc(p.name) + '</option>').join('') + '</select><span class="small muted">Drag a card to change its stage. DND and Spam never receive blasts or drips.</span><span class="sp"></span><button class="btn pri" data-a="new-contact">Create lead</button></div>' +
-  '<div class="kb">' + STAGES.map(s => { const cs = list.filter(c => c.stage === s).sort((a,b) => (sm[b.id]||0)-(sm[a.id]||0)), hot = cs.filter(c => (sm[c.id]||0) >= HOT).length; return '<div class="kc" data-stage="' + s + '"><div class="kh" style="border-top-color:' + STAGE_COLOR[s] + '"><b><span>' + esc(s) + '</span><span class="muted">' + cs.length + '</span></b><div class="small muted">' + (hot ? '<span style="color:var(--hot)">' + hot + ' hot</span>' : 'No hot leads') + '</div></div>' + cs.slice(0,40).map(c => '<div class="kcard" draggable="true" data-drag="' + c.id + '" data-a="open-contact" data-id="' + c.id + '"><b>' + esc(fullName(c)) + '</b>' + ((sm[c.id]||0) >= HOT ? ' <span class="pill hot" style="font-size:10.5px">Hot</span>' : '') + '<br><span class="muted">' + esc(proj(c.projects[0]).name) + '</span><br>' + esc(user(c.owner).name) + ' · <span class="muted">' + esc(c.source) + '</span><div style="margin-top:5px">' + scoreCell(sm[c.id]) + '</div></div>').join('') + '</div>'; }).join('') + '</div>';
+  return '<div class="tb"><div class="seg"><button data-a="go" data-v="contacts">' + ic('list') + ' List</button><button class="on">' + ic('pipeline') + ' Kanban</button></div><select class="ctl" id="pipeProject"><option value="">All projects</option>' + PROJECTS.map(p => '<option value="' + p.id + '" ' + (U.pipeProject===p.id ? 'selected' : '') + '>' + esc(p.name) + '</option>').join('') + '</select><span class="small muted">Drag a card to change its stage. Under contract, Firm and Closed follow the DocuSign contract. Do-not-contact and spam never get blasts or drips.</span><span class="sp"></span><button class="btn pri" data-a="new-contact">Create lead</button></div>' +
+  '<details class="note" style="margin-bottom:10px"><summary style="cursor:pointer;font-weight:600;color:var(--ink)">What each stage means</summary><div class="sguide" style="margin:10px 0 0">' + STAGES.map(st2 => '<div><b><i class="sdot" style="background:' + STAGE_COLOR[st2] + ';margin:0"></i>' + esc(st2) + '</b>' + esc(STAGE_HELP[st2]) + '</div>').join('') + '</div><div class="small" style="margin-top:8px">Rating is separate from stage: <b>A</b> buying in 0 to 30 days, <b>B</b> 1 to 3 months, <b>C</b> 3 to 12 months, <b>D</b> 12+ months. Realtors and industry contacts are contact types, not stages.</div></details>' +
+  '<div class="kb">' + STAGES.map(s => { const cs = list.filter(c => c.stage === s && (c.type || 'Buyer') === 'Buyer').sort((a,b) => (sm[b.id]||0)-(sm[a.id]||0)), hot = cs.filter(c => (sm[c.id]||0) >= HOT).length; return '<div class="kc" data-stage="' + s + '"><div class="kh" title="' + esc(STAGE_HELP[s]) + '" style="border-top-color:' + STAGE_COLOR[s] + '"><b><span>' + esc(s) + '</span><span class="muted">' + cs.length + '</span></b><div class="small muted">' + (hot ? '<span style="color:var(--hot)">' + hot + ' hot</span>' : 'No hot leads') + '</div></div>' + cs.slice(0,40).map(c => '<div class="kcard" draggable="true" data-drag="' + c.id + '" data-a="open-contact" data-id="' + c.id + '"><b>' + esc(fullName(c)) + '</b>' + (c.rating ? ' <span class="rate" title="' + esc(RATINGS[c.rating]) + '" style="background:' + RATING_COLOR[c.rating] + ';width:17px;height:17px;font-size:10px">' + c.rating + '</span>' : '') + ((sm[c.id]||0) >= HOT ? ' <span class="pill hot" style="font-size:10.5px">Hot</span>' : '') + '<br><span class="muted">' + esc(proj(c.projects[0]).name) + (c.stage === 'Lost' && c.lost ? ' · ' + esc(c.lost) : '') + '</span><br>' + esc(user(c.owner).name) + ' · <span class="muted">' + esc(c.source) + '</span><div style="margin-top:5px">' + scoreCell(sm[c.id]) + '</div></div>').join('') + '</div>'; }).join('') + '</div>';
 }
 
 function vActivity(){
@@ -980,7 +1062,7 @@ function vInbox(){
     '<div class="th">' + (c ? '<div class="thh"><button class="btn sm" data-a="conv" data-id="" title="Back to list">←</button><span class="av">' + initials(c) + '</span><div class="grow"><b>' + esc(fullName(c)) + '</b><div class="small muted">' + esc(c.phone) + ' · ' + esc(proj(c.projects[0]).name) + '</div></div><button class="btn sm" data-a="call" data-id="' + c.id + '">' + ic('phone') + ' Call</button><button class="btn sm" data-a="open-contact" data-id="' + c.id + '">Open record</button></div><div class="msgs" id="msgs">' + (thread || '<div class="empty">No messages yet. Say hi.</div>') + '</div>' +
       '<div class="cmp"><textarea id="ib-msg" placeholder="' + (ok ? 'Write a text… (Enter to send)' : 'Texts are blocked: DND, Spam or unsubscribed') + '" ' + (ok ? '' : 'disabled') + '></textarea><button class="btn ai" data-a="ib-ai" data-id="' + c.id + '" title="Suggest a reply with AI" ' + (ok ? '' : 'disabled') + '>' + ic('sparkle') + '</button><button class="btn pri" data-a="ib-send" data-id="' + c.id + '" ' + (ok ? '' : 'disabled') + '>Send</button></div>' : '<div class="empty" style="margin:auto">Select a conversation</div>') + '</div>' +
     '<div class="cp">' + (c ? '<div style="text-align:center"><span class="av" style="width:56px;height:56px;font-size:18px">' + initials(c) + '</span><h3 style="margin:8px 0 2px">' + esc(fullName(c)) + '</h3><div class="small muted">' + esc(proj(c.projects[0]).name) + '</div><div style="display:flex;gap:6px;justify-content:center;margin:12px 0"><button class="iconbtn" data-a="call" data-id="' + c.id + '" title="Call">' + ic('phone') + '</button><button class="iconbtn" data-a="email" data-id="' + c.id + '" title="Email">' + ic('mail') + '</button><button class="iconbtn" data-a="task" data-id="' + c.id + '" title="Add task">' + ic('check') + '</button></div></div>' +
-      row('Stage', '<select data-a="set-stage" data-id="' + c.id + '" class="ctl" style="padding:3px 6px">' + STAGES.map(s => '<option ' + (s===c.stage ? 'selected' : '') + '>' + s + '</option>').join('') + '</select>') + row('Owner', esc(user(c.owner).name)) + row('Score', scoreCell(sm[c.id])) + row('Email', esc(c.email)) + row('Source', esc(c.source)) +
+      row('Stage', '<select data-a="set-stage" data-id="' + c.id + '" class="ctl" style="padding:3px 6px">' + STAGES.map(s => '<option ' + (s===c.stage ? 'selected' : '') + '>' + s + '</option>').join('') + '</select>') + (c.type && c.type !== 'Buyer' ? '' : row('Rating', ratingSelect(c))) + row('Owner', esc(user(c.owner).name)) + row('Score', scoreCell(sm[c.id])) + row('Email', esc(c.email)) + row('Source', esc(c.source)) +
       '<h4 style="margin:14px 0 6px;font-size:13px">Open tasks</h4>' + (tasks.map(t => '<div class="row"><input type="checkbox" data-a="task-done" data-id="' + t.id + '"><div class="grow small"><b>' + esc(t.title) + '</b><div class="muted">' + fmtDate(t.due) + '</div></div></div>').join('') || '<div class="small muted">No open tasks</div>') : '') + '</div></div>';
 }
 
@@ -1024,15 +1106,17 @@ function vInventory(){
 
 function depProgress(k){ const total = k.deposits.reduce((s,d) => s+d.amount, 0), got = k.deposits.filter(d => d.received).reduce((s,d) => s+d.amount, 0); return {total, got}; }
 function vContracts(){
-  const base = S.contracts, uOf = k => S.units.find(u => u.id===k.unit), cs = countBy(base, k => k.status), cp = countBy(base, k => uOf(k).project);
-  const ks = base.filter(k => (!U.kF.status.length || U.kF.status.includes(k.status)) && (!U.kF.project.length || U.kF.project.includes(uOf(k).project))).sort((a,b) => b.updated-a.updated);
-  const cls = s => ({Drafted:'', Sent:'blue', Viewed:'blue', 'Signed by buyer':'warn', Countered:'purple', 'Fully signed':'good'}[s]);
-  const panel = fpanel([{scope:'k', key:'status', title:'Contract status', items:CONTRACT_FLOW.map(s => [s,s,cs[s]||0]), sel:U.kF.status}, {scope:'k', key:'project', title:'Project', items:SELLING.map(p => [p.id,p.name,cp[p.id]||0]), sel:U.kF.project}]);
-  const due = base.reduce((s,k) => s + k.deposits.filter(d => !d.received && d.due < now()+30*DAY).reduce((a,d) => a+d.amount, 0), 0);
-  return '<div class="comps k4"><div class="card kpi"><div class="l">Awaiting buyer signature</div><div class="v">' + base.filter(k => ['Sent','Viewed','Countered'].includes(k.status)).length + '</div></div><div class="card kpi"><div class="l">Buyer signed, vendor to sign</div><div class="v">' + (cs['Signed by buyer']||0) + '</div></div><div class="card kpi"><div class="l">Fully signed</div><div class="v">' + (cs['Fully signed']||0) + '</div></div><div class="card kpi"><div class="l">Deposits due in 30 days</div><div class="v">' + moneyK(due) + '</div></div></div>' +
-  '<div class="tb"><button class="btn ' + (U.showFilter ? 'on' : '') + '" data-a="toggle-filter">' + ic('filter') + ' Filter</button><span class="sp"></span><button class="btn" data-a="bulk-amend">' + ic('merge') + ' Bulk amendment</button><button class="btn pri" data-a="new-contract">Create contract</button></div>' +
-  '<div class="lv ' + (U.showFilter ? '' : 'nofilter') + '">' + (U.showFilter ? panel : '') + '<div class="card"><div class="tw"><table><thead><tr><th>Contract</th><th>Buyer</th><th>Project / unit</th><th class="num">Price incl. upgrades</th><th>Status</th><th>Deposits received</th><th>Next deposit due</th><th>Updated</th></tr></thead><tbody>' +
-  ks.map(k => { const u = uOf(k), c = C(k.cid), dp = depProgress(k), next = k.deposits.find(d => !d.received), od = next && next.due < now(); return '<tr class="click" data-a="open-contract" data-id="' + k.id + '"><td><b>' + k.id + '</b>' + (k.amendments.length ? ' <span class="pill">' + k.amendments.length + ' amend.</span>' : '') + '</td><td>' + esc(fullName(c)) + '</td><td>' + esc(proj(u.project).name) + ' · ' + esc(u.label) + '</td><td class="num">' + money(unitTotal(u)) + '</td><td><span class="pill ' + cls(k.status) + '">' + k.status + '</span></td><td>' + money(dp.got) + ' <span class="muted small">of ' + money(dp.total) + '</span></td><td>' + (next ? '<span class="' + (od ? 'pill bad' : 'small') + '">' + fmtDate(next.due) + (od ? ' · overdue' : '') + '</span>' : '<span class="pill good">All received</span>') + '</td><td class="small muted">' + ago(k.updated) + '</td></tr>'; }).join('') +
+  const base = S.contracts, uOf = k => S.units.find(u => u.id===k.unit);
+  const phases = {}; base.forEach(k => phases[k.id] = kPhase(k));
+  const keys = ['Drafted','Sent','Viewed','Signed by buyer','Countered','Rescission','Firm','Completed','Rescinded','Voided'], kl = {Rescission:'In rescission', Firm:'Firm', Completed:'Completed'};
+  const cs = countBy(base, k => phases[k.id].key), cp = countBy(base, k => uOf(k).project);
+  const ks = base.filter(k => (!U.kF.status.length || U.kF.status.includes(phases[k.id].key)) && (!U.kF.project.length || U.kF.project.includes(uOf(k).project))).sort((a,b) => b.updated-a.updated);
+  const panel = fpanel([{scope:'k', key:'status', title:'Status', items:keys.map(s => [s, kl[s] || KLABEL[s], cs[s]||0]), sel:U.kF.status}, {scope:'k', key:'project', title:'Project', items:SELLING.map(p => [p.id,p.name,cp[p.id]||0]), sel:U.kF.project}]);
+  const due = base.reduce((s,k) => s + (['Rescinded','Voided'].includes(k.status) ? 0 : k.deposits.filter(d => !d.received && d.due < now()+30*DAY).reduce((a,d) => a+d.amount, 0)), 0);
+  return '<div class="comps k4">' + kp('Out for signature', (cs.Sent||0) + (cs.Viewed||0) + (cs.Countered||0), 'Waiting on purchasers') + kp('Ready to countersign', cs['Signed by buyer']||0, 'Purchaser has signed', (cs['Signed by buyer'] ? 'warn' : '')) + kp('In rescission', cs.Rescission||0, '7 days under REDMA') + kp('Deposits due in 30 days', moneyK(due), 'Held in trust when paid') + '</div>' +
+  '<div class="tb"><button class="btn ' + (U.showFilter ? 'on' : '') + '" data-a="toggle-filter">' + ic('filter') + ' Filter</button><span class="small muted">' + base.filter(k => phases[k.id].key === 'Completed').length + ' completed sales at Cameron and Gordon Square</span><span class="sp"></span><button class="btn" data-a="bulk-amend">' + ic('merge') + ' Bulk amendment</button><button class="btn pri" data-a="new-contract">Create contract</button></div>' +
+  '<div class="lv ' + (U.showFilter ? '' : 'nofilter') + '">' + (U.showFilter ? panel : '') + '<div class="card"><div class="tw"><table><thead><tr><th>Contract</th><th>Purchaser</th><th>Home</th><th class="num">Price</th><th>Status</th><th>DocuSign</th><th>Deposits</th><th>Completion</th><th>Updated</th></tr></thead><tbody>' +
+  ks.map(k => { const u = uOf(k), c = C(k.cid), dp = depProgress(k), ph = phases[k.id], env = ensureEnv(k), done = env.recipients.filter(r => r.action === 'Needs to sign' && r.status === 'Signed').length; return '<tr class="click" data-a="open-contract" data-id="' + k.id + '"><td><b>' + k.id + '</b>' + (k.amendments.length ? ' <span class="pill">' + k.amendments.length + ' amend.</span>' : '') + '</td><td>' + esc(fullName(c)) + '</td><td>' + esc(proj(u.project).name) + ' · ' + esc(u.label) + '<div class="small muted">' + esc(u.type) + '</div></td><td class="num">' + money(unitTotal(u)) + '</td><td><span class="pill ' + ph.tone + '">' + esc(ph.label) + '</span></td><td class="small">' + (k.status === 'Drafted' ? '<span class="muted">Not sent</span>' : ['Voided','Rescinded'].includes(k.status) ? '<span class="muted">Closed</span>' : done + ' of 2 signed') + '</td><td>' + money(dp.got) + ' <span class="muted small">of ' + money(dp.total) + '</span></td><td class="small">' + fmtDate(k.closing) + '</td><td class="small muted">' + ago(k.updated) + '</td></tr>'; }).join('') +
   '</tbody></table></div><div class="tfoot">Total records <b>' + ks.length + '</b></div></div></div>';
 }
 
@@ -1043,7 +1127,7 @@ function vReports(){
   const months = [2,1,0].map(i => { const d = new Date(); d.setDate(1); d.setHours(0,0,0,0); d.setMonth(d.getMonth()-i); const e = new Date(d); e.setMonth(e.getMonth()+1); return {label:d.toLocaleDateString('en-CA',{month:'short',year:'numeric'}), s:d.getTime(), e:e.getTime()}; });
   const mrow = (label, fn) => '<tr><td><b>' + label + '</b></td>' + months.map(m => '<td class="num">' + fn(m) + '</td>').join('') + '</tr>';
   const kIn = m => S.contracts.filter(k => k.created >= m.s && k.created < m.e && (!U.rProject || S.units.find(u => u.id===k.unit).project === U.rProject));
-  const team = USERS.slice(1).map(u => { const ids = new Set(S.contacts.filter(c => c.owner===u.id).map(c => c.id)); const ev = S.events.filter(e => ids.has(e.cid) && e.t >= since); return [u.name, ev.filter(e => e.type==='call_out').length, ev.filter(e => e.type==='sms_out').length, ev.filter(e => e.type==='email_sent').length, S.contacts.filter(c => c.owner===u.id && ['Reserved','Purchased'].includes(c.stage)).length]; });
+  const team = USERS.slice(1).map(u => { const ids = new Set(S.contacts.filter(c => c.owner===u.id).map(c => c.id)); const ev = S.events.filter(e => ids.has(e.cid) && e.t >= since); return [u.name, ev.filter(e => e.type==='call_out').length, ev.filter(e => e.type==='sms_out').length, ev.filter(e => e.type==='email_sent').length, S.contacts.filter(c => c.owner===u.id && WON.includes(c.stage)).length]; });
   return '<div class="tb"><select class="ctl" id="range">' + [30,90,180,365].map(d => '<option value="' + d + '" ' + (U.range===d ? 'selected' : '') + '>Last ' + d + ' days</option>').join('') + '</select><select class="ctl" id="rProject"><option value="">All projects</option>' + SELLING.map(p => '<option value="' + p.id + '" ' + (U.rProject===p.id ? 'selected' : '') + '>' + esc(p.name) + '</option>').join('') + '</select><span class="sp"></span><button class="btn" data-a="export-contacts">' + ic('download') + ' Export leads</button></div>' +
   '<div class="comps"><div class="card"><div class="ch"><h3>Last 3 months performance</h3></div><div class="tw"><table><thead><tr><th></th>' + months.map(m => '<th class="num">' + m.label + '</th>').join('') + '</tr></thead><tbody>' + mrow('Leads created', m => S.contacts.filter(c => c.createdAt >= m.s && c.createdAt < m.e && inP(c)).length) + mrow('Contracts created', m => kIn(m).length) + mrow('Contract value', m => moneyK(kIn(m).reduce((s,k) => s + unitTotal(S.units.find(u => u.id===k.unit)), 0))) + mrow('Deposits received', m => moneyK(S.contracts.reduce((s,k) => s + k.deposits.filter(d => d.received >= m.s && d.received < m.e).reduce((a,d) => a+d.amount, 0), 0))) + '</tbody></table></div></div>' +
   '<div class="card"><div class="ch"><h3>Leads by source</h3></div><div class="cb">' + donut(tally(leads, c => c.source)) + '</div></div>' +
@@ -1061,8 +1145,8 @@ function seedExtras(st){
   realtors.forEach(r => { r.brokerage = pick(BROKERS); });
   st.contacts.filter(c => !['Realtor','Industry'].includes(c.stage)).forEach(c => { if (realtors.length && R() < .3) c.realtor = pick(realtors).id; });
   st.contracts.forEach(k => { const b = st.contacts.find(c => c.id === k.cid); if (b && b.realtor){ k.realtor = b.realtor; k.commission = 2.5; } });
-  st.contracts.filter(k => k.status === 'Signed by buyer').slice(0,2).forEach((k,i) => { k.deposits[0].due = now() - (2+i)*DAY; k.deposits[0].received = 0; });
-  st.contacts.forEach(c => { c.drips = (c.source === 'Meta ad' && !NOSEND.includes(c.stage) && !['Reserved','Purchased'].includes(c.stage)) ? ['d1'] : []; });
+  st.contracts.filter(k => k.status === 'Fully signed' && k.signedAt < now() - 12*DAY && k.signedAt > now() - 40*DAY).slice(0,1).forEach(k => { k.deposits[0].due = now() - 2*DAY; k.deposits[0].received = 0; });
+  st.contacts.forEach(c => { c.drips = (c.source === 'Meta ad' && !['DND','Spam'].includes(c.stage) && !['Reserved','Purchased'].includes(c.stage)) ? ['d1'] : []; });
   st.drips[0].enrolled = st.contacts.filter(c => c.drips.includes('d1')).length;
   const AT = ['Presentation centre visit','Private showing','Phone consult','Contract signing','Site walk'];
   const pool = st.contacts.filter(x => ['New','A','B','C','Reserved'].includes(x.stage));
@@ -1124,7 +1208,7 @@ function apptList(aps){
   if (!aps.length) return '<div class="empty">No appointments</div>';
   return aps.slice().sort((a,b) => a.t - b.t).map(a => { const c = C(a.cid); return '<div class="row click" data-a="appt" data-id="' + a.id + '" style="cursor:pointer"><div class="datebox" style="border-color:' + (ACOL[a.type]||'#ccc') + '"><b>' + new Date(a.t).getDate() + '</b><span>' + new Date(a.t).toLocaleDateString('en-CA',{month:'short'}) + '</span></div><div class="grow"><b>' + esc(a.type) + '</b><div class="small muted ell">' + fmtTime(a.t) + ' · ' + a.dur + ' min · ' + (c ? esc(fullName(c)) : '') + ' · ' + esc(user(a.owner).name) + '</div></div><span class="pill ' + (a.status==='Completed' ? 'good' : a.status==='No-show' || a.status==='Cancelled' ? 'bad' : 'blue') + '">' + a.status + '</span></div>'; }).join('');
 }
-function leadTable(list, sm){ return '<div class="card"><div class="tw"><table><thead><tr><th>Lead name</th><th>Stage</th><th>Lead source</th><th>Lead owner</th><th>Engagement</th><th>Last activity</th></tr></thead><tbody>' + (list.map(c => '<tr class="click" data-a="open-contact" data-id="' + c.id + '"><td><div class="who"><span class="av">' + initials(c) + '</span><b>' + esc(fullName(c)) + '</b>' + ((sm[c.id]||0) >= HOT ? '<span class="pill hot">Hot</span>' : '') + '</div></td><td>' + stagePill(c.stage) + '</td><td class="small">' + esc(c.source) + '</td><td>' + esc(user(c.owner).name) + '</td><td>' + scoreCell(sm[c.id]) + '</td><td class="small muted">' + ago(lastActivity(c.id)) + '</td></tr>').join('') || '<tr><td colspan="6" class="empty">No leads</td></tr>') + '</tbody></table></div><div class="tfoot">Total records <b>' + list.length + '</b></div></div>'; }
+function leadTable(list, sm){ return '<div class="card"><div class="tw"><table><thead><tr><th>Lead name</th><th>Stage</th><th>Lead source</th><th>Lead owner</th><th>Engagement</th><th>Last activity</th></tr></thead><tbody>' + (list.map(c => '<tr class="click" data-a="open-contact" data-id="' + c.id + '"><td><div class="who"><span class="av">' + initials(c) + '</span><b>' + esc(fullName(c)) + '</b>' + ((sm[c.id]||0) >= HOT ? '<span class="pill hot">Hot</span>' : '') + '</div></td><td>' + contactPill(c) + '</td><td class="small">' + esc(c.source) + '</td><td>' + esc(user(c.owner).name) + '</td><td>' + scoreCell(sm[c.id]) + '</td><td class="small muted">' + ago(lastActivity(c.id)) + '</td></tr>').join('') || '<tr><td colspan="6" class="empty">No leads</td></tr>') + '</tbody></table></div><div class="tfoot">Total records <b>' + list.length + '</b></div></div>'; }
 function depRow(r){ const u = S.units.find(x => x.id === r.k.unit), c = C(r.k.cid), od = !r.d.received && r.d.due < now(); return '<div class="row"><div class="grow"><a data-a="open-contract" data-id="' + r.k.id + '"><b>' + esc(fullName(c)) + '</b></a><div class="small muted">' + esc(proj(u.project).name) + ' ' + esc(u.label) + ' · ' + esc(r.d.label) + '</div></div><div style="text-align:right"><b>' + money(r.d.amount) + '</b><div class="small" style="color:' + (od ? 'var(--bad)' : 'var(--muted)') + '">' + (od ? 'Overdue · ' : 'Due ') + fmtDate(r.d.due) + '</div></div></div>'; }
 function dashExtras(){
   const today = S.appts.filter(a => a.t >= startOfToday() && a.t <= endOfToday() && a.status !== 'Cancelled');
@@ -1137,7 +1221,7 @@ function dashExtras(){
 function realtorKv(c){
   let h = '';
   if (c.realtor){ const r = C(c.realtor); if (r) h += kv('Realtor', '<a data-a="open-contact" data-id="' + r.id + '">' + esc(fullName(r)) + '</a>' + (r.brokerage ? ' <span class="muted">· ' + esc(r.brokerage) + '</span>' : '')); }
-  if (c.stage === 'Realtor'){ const b = S.contacts.filter(x => x.realtor === c.id); h += kv('Brokerage', esc(c.brokerage || '·')) + kv('Buyers referred', b.length ? b.map(x => '<a data-a="open-contact" data-id="' + x.id + '">' + esc(fullName(x)) + '</a>').join(', ') : '·'); }
+  if (c.type === 'Realtor'){ const b = S.contacts.filter(x => x.realtor === c.id); h += kv('Brokerage', esc(c.brokerage || '·')) + kv('Buyers referred', b.length ? b.map(x => '<a data-a="open-contact" data-id="' + x.id + '">' + esc(fullName(x)) + '</a>').join(', ') : '·'); }
   return h;
 }
 function sideExtras(c){
@@ -1187,7 +1271,7 @@ function vTasks(){
   '<div class="card"><div class="tw"><table><thead><tr><th style="width:30px"></th><th>Task</th><th>Lead</th><th>Project</th><th>Engagement</th><th>Due</th><th>Owner</th></tr></thead><tbody>' + (list.map(t => { const c = C(t.cid), od = !t.done && t.due < sod; return '<tr><td><input type="checkbox" data-a="task-done" data-id="' + t.id + '" ' + (t.done ? 'checked' : '') + '></td><td style="' + (t.done ? 'text-decoration:line-through;color:var(--muted)' : '') + '"><b>' + esc(t.title) + '</b></td><td>' + (c ? '<a data-a="open-contact" data-id="' + c.id + '">' + esc(fullName(c)) + '</a>' : '') + '</td><td>' + (c ? esc(proj(c.projects[0]).name) : '') + '</td><td>' + (c ? scoreCell(sm[c.id]) : '') + '</td><td>' + (od ? '<span class="pill bad">' + fmtDate(t.due) + '</span>' : !t.done && t.due <= eod ? '<span class="pill warn">Today</span>' : '<span class="small">' + fmtDate(t.due) + '</span>') + '</td><td>' + esc(user(t.owner).name) + '</td></tr>'; }).join('') || '<tr><td colspan="7" class="empty">Nothing here</td></tr>') + '</tbody></table></div><div class="tfoot">Total records <b>' + list.length + '</b></div></div>';
 }
 function mBook(cid){
-  const leads = S.contacts.filter(c => !NOSEND.includes(c.stage)).sort((a,b) => fullName(a).localeCompare(fullName(b)));
+  const leads = S.contacts.filter(c => !noSend(c)).sort((a,b) => fullName(a).localeCompare(fullName(b)));
   const d = new Date(now() + DAY), ds = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
   openModal('Book appointment', '<div class="f"><label>Lead</label><select id="bk-c">' + leads.map(c => '<option value="' + c.id + '" ' + (c.id === cid ? 'selected' : '') + '>' + esc(fullName(c)) + ' · ' + esc(proj(c.projects[0]).name) + '</option>').join('') + '</select></div><div class="f2"><div class="f"><label>Type</label><select id="bk-type">' + APPT_TYPES.map(x => '<option>' + x + '</option>').join('') + '</select></div><div class="f"><label>With</label><select id="bk-owner">' + USERS.map(u => '<option value="' + u.id + '" ' + (u.id === ME ? 'selected' : '') + '>' + esc(u.name) + '</option>').join('') + '</select></div></div><div class="f3"><div class="f"><label>Date</label><input type="date" id="bk-date" value="' + ds + '"></div><div class="f"><label>Time</label><input type="time" id="bk-time" value="11:00" step="900"></div><div class="f"><label>Length</label><select id="bk-dur"><option value="30">30 min</option><option value="45">45 min</option><option value="60" selected>60 min</option></select></div></div><div class="check"><input type="checkbox" id="bk-sms" checked> Text the buyer a confirmation</div>' + (S.auto.stop.on ? '<div class="note" style="margin-top:10px">Booking stops this lead\'s active drips automatically.</div>' : ''),
     '<button class="btn" data-a="close-modal">Cancel</button><button class="btn pri" data-a="book-save">Book</button>');
@@ -1198,32 +1282,32 @@ function mAppt(id){
     '<button class="btn" data-a="close-modal">Close</button>' + (a.status === 'Booked' ? '<button class="btn danger" data-a="appt-status" data-id="' + id + '" data-v="Cancelled">Cancel</button><button class="btn" data-a="appt-status" data-id="' + id + '" data-v="No-show">No-show</button><button class="btn pri" data-a="appt-status" data-id="' + id + '" data-v="Completed">Mark completed</button>' : ''));
 }
 function mTaskAny(){
-  const leads = S.contacts.filter(c => !NOSEND.includes(c.stage)).sort((a,b) => fullName(a).localeCompare(fullName(b)));
+  const leads = S.contacts.filter(c => !noSend(c)).sort((a,b) => fullName(a).localeCompare(fullName(b)));
   openModal('New task', '<div class="f"><label>Task</label><input id="task-title" placeholder="e.g. Send floor plans"></div><div class="f"><label>Lead</label><select id="task-c">' + leads.map(c => '<option value="' + c.id + '">' + esc(fullName(c)) + '</option>').join('') + '</select></div><div class="f2"><div class="f"><label>Due</label><input type="date" id="task-due" value="' + isoDate(now()+DAY) + '"></div><div class="f"><label>Assigned to</label><select id="task-owner">' + USERS.map(u => '<option value="' + u.id + '" ' + (u.id === ME ? 'selected' : '') + '>' + esc(u.name) + '</option>').join('') + '</select></div></div>', '<button class="btn" data-a="close-modal">Cancel</button><button class="btn pri" data-a="task-save-any">Add task</button>');
 }
 function mEdit(id){
-  const c = C(id), realtors = S.contacts.filter(x => x.stage === 'Realtor' && x.id !== id);
-  openModal('Edit lead', '<div class="f2"><div class="f"><label>First name</label><input id="ed-first" value="' + esc(c.first) + '"></div><div class="f"><label>Last name</label><input id="ed-last" value="' + esc(c.last) + '"></div></div><div class="f2"><div class="f"><label>Email</label><input id="ed-email" value="' + esc(c.email) + '"></div><div class="f"><label>Phone</label><input id="ed-phone" value="' + esc(c.phone) + '"></div></div><div class="f"><label>Projects</label>' + PROJECTS.map(p => '<label class="check" style="display:inline-flex;margin-right:14px"><input type="checkbox" class="ed-proj" value="' + p.id + '" ' + (c.projects.includes(p.id) ? 'checked' : '') + '> ' + esc(p.name) + '</label>').join('') + '</div><div class="f2"><div class="f"><label>Lead source</label><select id="ed-src">' + SOURCES.concat(SOURCES.includes(c.source) ? [] : [c.source]).map(s => '<option ' + (s === c.source ? 'selected' : '') + '>' + esc(s) + '</option>').join('') + '</select></div><div class="f"><label>Campaign</label><input id="ed-camp" value="' + esc(c.campaign) + '"></div></div><div class="f2"><div class="f"><label>Tags (comma separated)</label><input id="ed-tags" value="' + esc(c.tags.join(', ')) + '"></div><div class="f"><label>Referred by realtor</label><select id="ed-realtor"><option value="">None</option>' + realtors.map(r => '<option value="' + r.id + '" ' + (r.id === c.realtor ? 'selected' : '') + '>' + esc(fullName(r)) + '</option>').join('') + '</select></div></div><div class="f2"><div class="f"><label>Consent (CASL)</label><select id="ed-consent">' + ['Express','Implied','None'].map(x => '<option ' + (x === c.consent.type ? 'selected' : '') + '>' + x + '</option>').join('') + '</select></div><div class="f"><label>Email and texts</label><div class="check"><input type="checkbox" id="ed-unsub" ' + (c.unsub ? 'checked' : '') + '> Unsubscribed from everything</div></div></div>' + (c.stage === 'Realtor' ? '<div class="f"><label>Brokerage</label><input id="ed-brok" value="' + esc(c.brokerage || '') + '"></div>' : ''),
+  const c = C(id), realtors = S.contacts.filter(x => x.type === 'Realtor' && x.id !== id);
+  openModal('Edit lead', '<div class="f2"><div class="f"><label>First name</label><input id="ed-first" value="' + esc(c.first) + '"></div><div class="f"><label>Last name</label><input id="ed-last" value="' + esc(c.last) + '"></div></div><div class="f2"><div class="f"><label>Email</label><input id="ed-email" value="' + esc(c.email) + '"></div><div class="f"><label>Phone</label><input id="ed-phone" value="' + esc(c.phone) + '"></div></div><div class="f"><label>Projects</label>' + PROJECTS.map(p => '<label class="check" style="display:inline-flex;margin-right:14px"><input type="checkbox" class="ed-proj" value="' + p.id + '" ' + (c.projects.includes(p.id) ? 'checked' : '') + '> ' + esc(p.name) + '</label>').join('') + '</div><div class="f2"><div class="f"><label>Lead source</label><select id="ed-src">' + SOURCES.concat(SOURCES.includes(c.source) ? [] : [c.source]).map(s => '<option ' + (s === c.source ? 'selected' : '') + '>' + esc(s) + '</option>').join('') + '</select></div><div class="f"><label>Campaign</label><input id="ed-camp" value="' + esc(c.campaign) + '"></div></div><div class="f2"><div class="f"><label>Tags (comma separated)</label><input id="ed-tags" value="' + esc(c.tags.join(', ')) + '"></div><div class="f"><label>Referred by realtor</label><select id="ed-realtor"><option value="">None</option>' + realtors.map(r => '<option value="' + r.id + '" ' + (r.id === c.realtor ? 'selected' : '') + '>' + esc(fullName(r)) + '</option>').join('') + '</select></div></div><div class="f2"><div class="f"><label>Consent (CASL)</label><select id="ed-consent">' + ['Express','Implied','None'].map(x => '<option ' + (x === c.consent.type ? 'selected' : '') + '>' + x + '</option>').join('') + '</select></div><div class="f"><label>Email and texts</label><div class="check"><input type="checkbox" id="ed-unsub" ' + (c.unsub ? 'checked' : '') + '> Unsubscribed from everything</div></div></div>' + (c.type === 'Realtor' ? '<div class="f"><label>Brokerage</label><input id="ed-brok" value="' + esc(c.brokerage || '') + '"></div>' : ''),
     '<button class="btn" data-a="close-modal">Cancel</button><button class="btn pri" data-a="edit-save" data-id="' + id + '">Save</button>');
 }
 
 /* ================= extras: projects ================= */
-function projStats(pid){ const sm = scoreMap(), leads = S.contacts.filter(c => c.projects.includes(pid)), us = S.units.filter(u => u.project === pid), sold = us.filter(u => u.status === 'Sold'); return {sm, leads, us, sold, hot:leads.filter(c => (sm[c.id]||0) >= HOT && !NOSEND.includes(c.stage)).length, vol:sold.reduce((s,u) => s + unitTotal(u), 0)}; }
+function projStats(pid){ const sm = scoreMap(), leads = S.contacts.filter(c => c.projects.includes(pid)), us = S.units.filter(u => u.project === pid), sold = us.filter(u => u.status === 'Sold'); return {sm, leads, us, sold, hot:leads.filter(c => (sm[c.id]||0) >= HOT && !noSend(c)).length, vol:sold.reduce((s,u) => s + unitTotal(u), 0)}; }
 function vProjects(){
-  return '<div class="ph"><span class="small muted">Every lead, unit and contract is linked to a project. General inquiries go to Paddington Properties (holding).</span></div><div class="pcards">' + SELLING.map(p => { const st = projStats(p.id); return '<div class="card pcard" data-a="open-project" data-id="' + p.id + '"><div class="ban"><span class="pill ' + (p.status === 'Now selling' ? 'good' : 'warn') + '">' + esc(p.status) + '</span><b>' + esc(p.name) + '</b><span>' + esc(p.area) + ' · ' + esc(p.kind) + '</span></div><div class="cb"><div class="eng"><div><b>' + st.leads.length + '</b><span>Leads</span></div><div><b style="color:var(--hot)">' + st.hot + '</b><span>Hot</span></div><div><b>' + st.sold.length + '/' + st.us.length + '</b><span>Sold</span></div><div><b>' + moneyK(st.vol) + '</b><span>Volume</span></div></div><div style="margin-top:12px">' + unitBar(st.us) + '</div></div></div>'; }).join('') + '</div><div style="margin-top:12px">' + unitLegend() + '</div>';
+  return '<div class="ph"><span class="small muted">Every lead, unit and contract is linked to a project. General inquiries go to Paddington Properties (holding).</span></div><div class="pcards">' + SELLING.map(p => { const st = projStats(p.id); return '<div class="card pcard" data-a="open-project" data-id="' + p.id + '"><div class="ban"><span class="pill ' + (p.status === 'Now selling' ? 'good' : 'warn') + '">' + esc(p.status) + '</span><b>' + esc(p.name) + '</b><span>' + esc(p.area) + ' · ' + esc(p.ready) + '</span></div><div class="cb"><div class="small muted" style="margin-bottom:10px">' + esc(p.kind) + '</div><div class="eng"><div><b>' + st.leads.length + '</b><span>Leads</span></div><div><b style="color:var(--hot)">' + st.hot + '</b><span>Hot</span></div><div><b>' + st.sold.length + '/' + st.us.length + '</b><span>Sold</span></div><div><b>' + moneyK(st.vol) + '</b><span>Volume</span></div></div><div style="margin-top:12px">' + unitBar(st.us) + '</div></div></div>'; }).join('') + '</div><div style="margin-top:12px">' + unitLegend() + '</div>';
 }
 function vProject(){
   const p = PROJECTS.find(x => x.id === U.param); if (!p) return '<div class="empty">Project not found. <a href="#/projects">Back to projects</a></div>';
   const st = projStats(p.id), sm = st.sm, tab = U.ptab;
   const cnt = f => st.leads.filter(f).length;
-  const head = '<div class="rh"><button class="back" data-a="go" data-v="projects" title="Back">←</button><div class="logo" style="width:42px;height:42px;font-size:18px">' + esc(p.name[0]) + '</div><div><h2>' + esc(p.name) + '</h2><div class="small muted">' + esc(p.area) + ' · ' + esc(p.kind) + '</div></div><span class="pill ' + (p.status === 'Now selling' ? 'good' : 'warn') + '">' + esc(p.status) + '</span><span style="flex:1"></span><button class="btn" data-a="proj-blast" data-id="' + p.id + '">' + ic('mail') + ' Email this project\'s leads</button><button class="btn pri" data-a="new-contact">Create lead</button></div>';
+  const head = '<div class="rh"><button class="back" data-a="go" data-v="projects" title="Back">←</button><div class="logo" style="width:42px;height:42px;font-size:18px">' + esc(p.name[0]) + '</div><div><h2>' + esc(p.name) + '</h2><div class="small muted">' + esc(p.area) + ' · ' + esc(p.kind) + '</div><div class="small muted">' + esc(p.addr) + ' · ' + esc(p.ready) + ' · <a href="https://' + esc(p.site) + '" target="_blank" rel="noopener">' + esc(p.site) + '</a></div></div><span class="pill ' + (p.status === 'Now selling' ? 'good' : 'warn') + '">' + esc(p.status) + '</span><span style="flex:1"></span><button class="btn" data-a="proj-blast" data-id="' + p.id + '">' + ic('mail') + ' Email this project\'s leads</button><button class="btn pri" data-a="new-contact">Create lead</button></div>';
   const tabs = '<div class="ph"><div class="vtabs">' + [['overview','Overview'],['units','Site plan (' + st.us.length + ')'],['leads','Leads (' + st.leads.length + ')'],['campaigns','Campaigns']].map(t => '<button data-a="ptab" data-v="' + t[0] + '" class="' + (tab === t[0] ? 'on' : '') + '">' + t[1] + '</button>').join('') + '</div></div>';
   let body = '';
   if (tab === 'overview'){
-    const qual = c => ['A','B','Reserved','Purchased'].includes(c.stage), toured = c => qual(c) && (['Reserved','Purchased'].includes(c.stage) || S.appts.some(a => a.cid === c.id && a.status === 'Completed')), won = c => ['Reserved','Purchased'].includes(c.stage);
-    const fun = [['Leads', st.leads.length],['Qualified (A, B or beyond)', cnt(qual)],['Toured or met', cnt(toured)],['Reserved or purchased', cnt(won)],['Purchased', cnt(c => c.stage === 'Purchased')]], max = Math.max(1, st.leads.length);
+    const qual = c => c.stage !== 'Lost' && stageRank(c.stage) >= stageRank('Engaged'), toured = c => c.stage !== 'Lost' && stageRank(c.stage) >= stageRank('Toured'), won = c => WON.includes(c.stage);
+    const fun = [['Leads', st.leads.length],['Engaged or beyond', cnt(qual)],['Toured', cnt(toured)],['Under contract or later', cnt(won)],['Closed', cnt(c => c.stage === 'Closed')]], max = Math.max(1, st.leads.length);
     const apts = S.appts.filter(a => a.project === p.id && a.t >= startOfToday() && a.t < now() + 7*DAY && a.status === 'Booked');
-    const hot = st.leads.filter(c => !NOSEND.includes(c.stage)).sort((a,b) => (sm[b.id]||0) - (sm[a.id]||0)).slice(0,6);
+    const hot = st.leads.filter(c => !noSend(c)).sort((a,b) => (sm[b.id]||0) - (sm[a.id]||0)).slice(0,6);
     body = '<div class="comps k4">' + kp('Leads', st.leads.length, cnt(c => c.createdAt > now() - 30*DAY) + ' in the last 30 days') + kp('Hot leads', st.hot, 'Score ' + HOT + '+', 'hot') + kp('Homes sold', st.sold.length + ' / ' + st.us.length, st.us.filter(u => u.status === 'Reserved').length + ' reserved') + kp('Sales volume', moneyK(st.vol), 'Incl. upgrades') + '</div>' +
       '<div class="comps"><div class="card"><div class="ch"><h3>Sales funnel</h3></div><div class="cb">' + fun.map((f,i) => '<div class="fun"><span>' + f[0] + '</span><div><div class="fb" style="width:' + Math.max(6, f[1]/max*100) + '%;opacity:' + (1 - i*.14) + '">' + f[1] + '</div></div><span class="small muted">' + (i ? Math.round(f[1]/Math.max(1, fun[i-1][1])*100) + '%' : '') + '</span></div>').join('') + '<div class="small muted" style="margin-top:6px">Percent shows how many carried on from the step above.</div></div></div>' +
       '<div class="card"><div class="ch"><h3>Lead sources</h3></div><div class="cb">' + donut(Object.entries(countBy(st.leads, c => c.source)).sort((a,b) => b[1]-a[1])) + '</div></div>' +
@@ -1238,7 +1322,7 @@ function vProject(){
 
 /* ================= extras: realtors ================= */
 function vRealtors(){
-  const rs = S.contacts.filter(c => c.stage === 'Realtor');
+  const rs = S.contacts.filter(c => c.type === 'Realtor');
   const rows = rs.map(r => { const buyers = S.contacts.filter(c => c.realtor === r.id), ks = S.contracts.filter(k => k.realtor === r.id), sold = ks.filter(k => k.status === 'Fully signed'); return {r, buyers, ks, sold, comm:sold.reduce((s,k) => s + unitTotal(S.units.find(u => u.id === k.unit))*k.commission/100, 0)}; }).sort((a,b) => b.buyers.length - a.buyers.length || b.ks.length - a.ks.length);
   const tot = rows.reduce((s,x) => ({b:s.b + x.buyers.length, k:s.k + x.ks.length, c:s.c + x.comm}), {b:0,k:0,c:0});
   return '<div class="ph"><span class="small muted">Realtors are contacts in the Realtor stage. Buyers they bring are linked to them, and their commission is set on each contract.</span><span style="flex:1"></span><button class="btn pri" data-a="new-realtor">Add realtor</button></div>' +
@@ -1326,9 +1410,9 @@ function vSettings(){
 /* ================= Worksheets (presale unit allocation) ================= */
 function ensureWS(){
   if (S.ws && S.ws.list) return;
-  const fl = S.units.filter(u => u.project === 'fl');
-  const buyers = S.contacts.filter(c => !NOSEND.includes(c.stage) && !['Realtor','Industry','Purchased'].includes(c.stage)).slice(0, 26);
-  const realtors = S.contacts.filter(c => c.stage === 'Realtor');
+  const fl = S.units.filter(u => u.project === 'fl' && (u.phase || 1) === 1);
+  const buyers = S.contacts.filter(c => !noSend(c) && c.type === 'Buyer' && !['Under contract','Firm','Closed','Lost'].includes(c.stage)).slice(0, 26);
+  const realtors = S.contacts.filter(c => c.type === 'Realtor');
   const weights = [6,2,2,4,1,2,1,1];
   const pickU = (ex) => { let pool = []; fl.forEach((u,i) => { if (!ex.includes(u.id)) for (let n = 0; n < (weights[i]||1); n++) pool.push(u.id); }); return pool[Math.floor(Math.random()*pool.length)]; };
   const list = buyers.map((c,i) => { const ch = []; while (ch.length < 3 && ch.length < fl.length) ch.push(pickU(ch)); return {id:'w' + i, cid:c.id, realtor: c.realtor || (Math.random() < .6 && realtors.length ? realtors[i % realtors.length].id : ''), choices:ch, id_ok:true, cheque:Math.random() < .8, preapp:Math.random() < .65, t:now() - Math.round(Math.random()*96)*3600e3}; });
@@ -1337,7 +1421,7 @@ function ensureWS(){
 }
 function wsState(){
   ensureWS();
-  const units = S.units.filter(u => u.project === 'fl'), list = S.ws.list;
+  const units = S.units.filter(u => u.project === 'fl' && (u.phase || 1) === 1), list = S.ws.list;
   const first = {}; units.forEach(u => first[u.id] = list.filter(w => w.choices[0] === u.id));
   const any = {}; units.forEach(u => any[u.id] = list.filter(w => w.choices.includes(u.id)));
   return {units, list, first, any, alloc:S.ws.alloc, sent:S.ws.sent, contested:units.filter(u => first[u.id].length > 1 && !S.ws.alloc[u.id]).length};
@@ -1352,7 +1436,7 @@ function vWorksheets(){
   const doc = (ok, l) => '<span class="pill ' + (ok ? 'good' : 'warn') + '">' + (ok ? l : l + ' missing') + '</span>';
   const tile = x => { const f = st.first[x.id].length, a = st.alloc[x.id], w = a && st.list.find(y => y.id === a); return '<button type="button" class="wsu ' + (a ? 'alloc' : f > 1 ? 'cont' : '') + (x.id === sel ? ' sel' : '') + '" data-a="ws-sel" data-id="' + x.id + '" aria-pressed="' + (x.id === sel) + '"><span class="t"><b>' + esc(x.label) + '</b><span class="small">' + (a ? 'Allocated' : f + ' first') + '</span></span><span class="small">' + esc(x.type) + ' · ' + x.sqft.toLocaleString() + ' sf</span><b style="font-size:13px">' + money(x.price) + '</b><span class="small">' + (w ? esc(fullName(C(w.cid))) : 'On ' + st.any[x.id].length + ' worksheets') + '</span></button>'; };
   const hrs = Math.max(0, Math.round((S.ws.closes - now())/3600e3));
-  return '<div class="hello"><div><h2>Fletcher, Phase 1 release</h2><div class="d">' + st.units.length + ' of 17 townhomes released. Worksheets close ' + fmtDay(S.ws.closes) + ' at 5:00 PM (' + (hrs > 24 ? Math.floor(hrs/24) + ' day ' + (hrs % 24) + ' h' : hrs + ' h') + ' left).</div></div><span style="flex:1"></span><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-a="ws-link">' + ic('send') + ' Copy realtor worksheet link</button><button class="btn" data-a="ws-auto">' + ic('sparkle') + ' Suggest allocations</button><button class="btn pri" data-a="ws-send" ' + (Object.keys(st.alloc).length && !st.sent ? '' : 'disabled') + '>Send allocation results</button></div></div>' +
+  return '<div class="hello"><div><h2>Fletcher, Phase 1 release</h2><div class="d">' + st.units.length + ' of ' + proj('fl').homes + ' townhomes in Phase 1, ' + esc(proj('fl').addr) + '. Worksheets close ' + fmtDay(S.ws.closes) + ' at 5:00 PM (' + (hrs > 24 ? Math.floor(hrs/24) + ' day ' + (hrs % 24) + ' h' : hrs + ' h') + ' left).</div></div><span style="flex:1"></span><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-a="ws-link">' + ic('send') + ' Copy realtor worksheet link</button><button class="btn" data-a="ws-auto">' + ic('sparkle') + ' Suggest allocations</button><button class="btn pri" data-a="ws-send" ' + (Object.keys(st.alloc).length && !st.sent ? '' : 'disabled') + '>Send allocation results</button></div></div>' +
   '<div class="comps k4">' + kp('Worksheets received', st.list.length, st.list.filter(w => w.realtor).length + ' via realtors') + kp('Units in release', st.units.length) + kp('Contested units', st.contested, 'More than one first choice', st.contested ? 'hot' : '') + kp('Allocated', Object.keys(st.alloc).length + ' of ' + st.units.length, st.sent ? 'Results sent' : 'Not sent yet') + '</div>' +
   '<div class="comps c11"><div class="card"><div class="ch"><h3>Allocation board</h3><div class="lg r"><span><i style="background:#fde7d9;border:1px solid #e9a77f"></i>Contested</span><span><i style="background:#fff;border:1px solid #c5ccd6"></i>One or none</span><span><i style="background:var(--brand)"></i>Allocated</span></div></div><div class="cb"><div class="wsboard">' + st.units.map(tile).join('') + '</div><div class="note" style="margin-top:14px">Ranking: their choice number for this unit, then complete paperwork (ID, deposit cheque, pre-approval), then time submitted. You can override any suggestion.</div></div></div>' +
   '<div class="card"><div class="ch"><div><div class="small muted" style="text-transform:uppercase;letter-spacing:.06em;font-weight:600">Unit ' + esc(u.label) + '</div><h3 style="font-size:17px">' + esc(u.type) + ' · ' + money(u.price) + '</h3></div><div class="r" style="text-align:right"><b style="font-size:24px;color:var(--hot)">' + st.first[sel].length + '</b><div class="small muted">first choice</div></div></div><div class="cb">' +
@@ -1369,7 +1453,7 @@ function vKiosk(){
   const p = proj(U.kProj || 'fl');
   const left = '<div class="l"><div style="display:flex;align-items:center;gap:12px"><div class="logo" style="width:40px;height:40px;font-size:19px">P</div><b style="font-size:15px">Paddington Properties</b></div><span class="ey" style="margin-top:56px">Presentation centre</span><h1 style="margin-top:0">Welcome to ' + esc(p.name) + '</h1><p>Check in and a sales associate will be with you in a moment.</p><div class="ft"><span>' + esc(COMPANY.phone) + ' · ' + esc(COMPANY.site) + '</span><a data-a="go" data-v="dashboard">Exit kiosk</a></div></div>';
   if (U.kDone) return '<div class="kio">' + left + '<div class="r"><div class="done"><div class="ok">' + ic('check', 40, 2.2) + '</div><h2>You’re checked in, ' + esc(U.kDone) + '</h2><p style="font-size:18px;color:var(--muted);max-width:460px;margin:0">' + esc(U.kOwner || 'Our team') + ' will be right with you. Feel free to look around the display home in the meantime.</p><button class="kchip" data-a="k-next" style="margin-top:12px">Next guest</button></div></div></div>';
-  const homes = ['3 bed townhome','4 bed townhome','Single-family','Not sure yet'];
+  const homes = {cam:['6 bed + suite','7 bed + suite','3 car garage','Not sure yet'], gs:['3 bed townhome','4 bed townhome','Duplex','Not sure yet'], rp:['3 bed townhome','4 bed townhome','Not sure yet'], fl:['3 bed townhome','End unit','Not sure yet']}[p.id] || ['Not sure yet'];
   return '<div class="kio">' + left + '<div class="r"><div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap"><h2>Check in</h2><span class="muted" style="font-size:15px">Takes about 30 seconds</span><select id="k-proj" aria-label="Project" style="margin-left:auto;height:40px;font-size:14px">' + SELLING.map(x => '<option value="' + x.id + '" ' + (x.id === p.id ? 'selected' : '') + '>' + esc(x.name) + '</option>').join('') + '</select></div>' +
     '<div class="g2"><label class="k">First name<input type="text" id="k-first" autocomplete="given-name"></label><label class="k">Last name<input type="text" id="k-last" autocomplete="family-name"></label><label class="k">Mobile<input type="tel" id="k-phone" autocomplete="tel" placeholder="(604) 555-0123"></label><label class="k">Email<input type="email" id="k-email" autocomplete="email"></label></div>' +
     '<fieldset><legend>What are you looking for? <span style="font-weight:400;color:var(--muted)">Choose any</span></legend><div style="display:flex;gap:10px;flex-wrap:wrap">' + homes.map(h => '<button type="button" class="kchip" data-a="k-chip" data-v="' + esc(h) + '" aria-pressed="false">' + esc(h) + '</button>').join('') + '</div></fieldset>' +
@@ -1384,6 +1468,7 @@ function render(){
   parseRoute();
   const active = document.activeElement, aid = active && active.id && active.id !== 'gsq' ? active.id : null, pos = aid ? active.selectionStart : null;
   const msgs = $('#msgs'), atBottom = !msgs || msgs.scrollHeight - msgs.scrollTop - msgs.clientHeight < 40;
+  syncStages();
   document.body.classList.toggle('kiosk', U.route === 'kiosk');
   $('#main').innerHTML = VIEWS[U.route]();
   renderSide(); renderTop();
@@ -1418,7 +1503,7 @@ function upsertContact(d){
   if (ex){ if (d.project && !ex.projects.includes(d.project)) ex.projects.push(d.project); addEvent(ex.id, 'merge', {body:'New lead matched this contact (' + d.source + '), merged instead of duplicated'}); return {c:ex, merged:true}; }
   const rpool = (S.auto.routing.on && (S.auto.routing.map[d.project]||[]).length) ? S.auto.routing.map[d.project] : USERS.slice(1).map(u => u.id);
   const owner = d.owner && d.owner !== 'auto' ? d.owner : rpool[(rr++) % rpool.length];
-  const c = {id:uid('c'), first:d.first||'Unknown', last:d.last||'', email:d.email||'', phone:d.phone||'', projects:[d.project||'pp'], stage:'New', owner, source:d.source||'Manual', campaign:d.campaign||'', tags:[], consent:{type:d.consent==='none' ? 'None' : (d.consent||'Express'), source:d.source||'Manual', date:now()}, unsub:d.consent==='none', createdAt:now()};
+  const c = {id:uid('c'), type:'Buyer', rating:'', dnc:false, spam:false, first:d.first||'Unknown', last:d.last||'', email:d.email||'', phone:d.phone||'', projects:[d.project||'pp'], stage:'New', owner, source:d.source||'Manual', campaign:d.campaign||'', tags:[], consent:{type:d.consent==='none' ? 'None' : (d.consent||'Express'), source:d.source||'Manual', date:now()}, unsub:d.consent==='none', createdAt:now()};
   S.contacts.push(c); addEvent(c.id, 'created', {body:'Lead created from ' + c.source});
   c.drips = (c.source === 'Meta ad' && S.drips.some(x => x.id === 'd1' && x.status === 'Active')) ? ['d1'] : [];
   if (S.auto.speed.on) S.tasks.push({id:uid('t'), cid:c.id, title:'Speed-to-lead: call within ' + S.auto.speed.minutes + ' min', due:now() + S.auto.speed.minutes*60e3, done:false, owner});
@@ -1439,7 +1524,7 @@ function parseCSV(text){
 }
 function mDups(){
   const gs = findDuplicates();
-  openModal('Possible duplicates', gs.length ? gs.map((g,i) => '<div class="card" style="margin-bottom:10px;box-shadow:none"><div class="ch"><h3>' + esc(fullName(g[0])) + '</h3><span class="r muted">' + g.length + ' records</span></div><div class="cb">' + g.map(c => '<div class="row"><div class="grow"><b>' + esc(fullName(c)) + '</b> <span class="small muted">· ' + esc(c.source) + '</span><div class="small muted">' + esc(c.email) + ' · ' + esc(c.phone) + ' · ' + eventsOf(c.id).length + ' timeline items</div></div>' + stagePill(c.stage) + '</div>').join('') + '<button class="btn sm pri" data-a="merge" data-i="' + i + '" style="margin-top:8px">Merge into one record</button></div></div>').join('') : '<div class="empty">No duplicates found</div>', '<button class="btn" data-a="close-modal">Done</button>');
+  openModal('Possible duplicates', gs.length ? gs.map((g,i) => '<div class="card" style="margin-bottom:10px;box-shadow:none"><div class="ch"><h3>' + esc(fullName(g[0])) + '</h3><span class="r muted">' + g.length + ' records</span></div><div class="cb">' + g.map(c => '<div class="row"><div class="grow"><b>' + esc(fullName(c)) + '</b> <span class="small muted">· ' + esc(c.source) + '</span><div class="small muted">' + esc(c.email) + ' · ' + esc(c.phone) + ' · ' + eventsOf(c.id).length + ' timeline items</div></div>' + contactPill(c) + '</div>').join('') + '<button class="btn sm pri" data-a="merge" data-i="' + i + '" style="margin-top:8px">Merge into one record</button></div></div>').join('') : '<div class="empty">No duplicates found</div>', '<button class="btn" data-a="close-modal">Done</button>');
 }
 
 let blastSel = null;
@@ -1447,7 +1532,7 @@ function audience(f, ch){ const list = S.contacts.filter(c => (!f.project || c.p
 function mBlast(ch, ids){
   blastSel = ids || null;
   const segment = ids ? '<div class="note" style="margin-bottom:10px">' + ids.length + ' selected contacts</div>' :
-    '<div class="f"><label>Project</label><select id="bl-proj" data-a="bl-upd"><option value="">All projects</option>' + PROJECTS.map(p => '<option value="' + p.id + '">' + esc(p.name) + '</option>').join('') + '</select></div><div class="f2"><div class="f"><label>Stage</label><select id="bl-stage" data-a="bl-upd"><option value="">All stages</option>' + STAGES.filter(s => !NOSEND.includes(s)).map(s => '<option>' + s + '</option>').join('') + '</select></div><div class="f"><label>Tag</label><select id="bl-tag" data-a="bl-upd"><option value="">Any tag</option>' + TAGS.map(t => '<option>' + t + '</option>').join('') + '</select></div></div>';
+    '<div class="f"><label>Project</label><select id="bl-proj" data-a="bl-upd"><option value="">All projects</option>' + PROJECTS.map(p => '<option value="' + p.id + '">' + esc(p.name) + '</option>').join('') + '</select></div><div class="f2"><div class="f"><label>Stage</label><select id="bl-stage" data-a="bl-upd"><option value="">All stages</option>' + STAGES.filter(s => s !== 'Lost').map(s => '<option>' + s + '</option>').join('') + '</select></div><div class="f"><label>Tag</label><select id="bl-tag" data-a="bl-upd"><option value="">Any tag</option>' + TAGS.map(t => '<option>' + t + '</option>').join('') + '</select></div></div>';
   if (ch === 'email'){
     openModal('New email campaign', '<input type="hidden" id="bl-ch" value="email"><div class="eb"><div class="canvas"><div id="bl-preview"></div></div><div class="side"><div class="f"><label>Campaign name</label><input id="bl-name" value="Weekend release"></div>' + segment + '<div class="note" id="bl-count" style="margin-bottom:12px"></div>' +
       '<div class="small muted" style="margin-bottom:6px;font-weight:600">BLOCKS</div><div class="blocks"><div><i>H</i>Header</div><div><i>' + ic('image') + '</i>Image</div><div><i>Aa</i>Headline</div><div><i>¶</i>Text</div><div><i>' + ic('rect') + '</i>Button</div><div><i>―</i>Divider</div></div>' +
@@ -1468,7 +1553,7 @@ function blPreview(){
 }
 
 function mUnit(id){
-  const u = S.units.find(x => x.id === id), pc = S.contacts.filter(c => c.projects.includes(u.project) && !NOSEND.includes(c.stage));
+  const u = S.units.find(x => x.id === id), pc = S.contacts.filter(c => c.projects.includes(u.project) && !noSend(c));
   openModal(proj(u.project).name + ' · ' + u.label, '<div class="note" style="margin-bottom:12px">' + esc(u.type) + ' · ' + u.sqft.toLocaleString() + ' sq ft · ' + esc(proj(u.project).area) + '</div><div class="f3"><div class="f"><label>List price (CAD)</label><input type="number" id="un-price" value="' + u.price + '" step="1000"></div><div class="f"><label>Status</label><select id="un-status">' + UNIT_STATUS.map(s => '<option ' + (s===u.status ? 'selected' : '') + '>' + s + '</option>').join('') + '</select></div><div class="f"><label>Colour scheme</label><select id="un-scheme"><option value="">Not chosen</option>' + SCHEMES.map(s => '<option ' + (s===u.scheme ? 'selected' : '') + '>' + s + '</option>').join('') + '</select></div></div>' +
     '<div class="f"><label>Upgrades</label>' + UPGRADES.map(x => '<div class="check"><input type="checkbox" class="un-up" value="' + x.id + '" ' + (u.upgrades.includes(x.id) ? 'checked' : '') + '> ' + esc(x.name) + ' <span class="muted small">+' + money(x.price) + '</span></div>').join('') + '</div>' +
     '<div class="f"><label>Buyer or hold</label><select id="un-buyer"><option value="">None</option>' + pc.map(c => '<option value="' + c.id + '" ' + (c.id===u.buyer ? 'selected' : '') + '>' + esc(fullName(c)) + '</option>').join('') + '</select></div>' +
@@ -1481,27 +1566,80 @@ function csvDownload(name, rows){
   toast('Downloaded ' + esc(name));
 }
 
+/* ================= contracts: DocuSign envelopes and REDMA rescission ================= */
+function envId(seed){ let h = ''; const x = String(seed) + 'paddington'; for (let i = 0; i < 32; i++){ h += ((x.charCodeAt(i % x.length) * (i + 7) + i * 13) % 16).toString(16); } return (h.slice(0,8) + '-' + h.slice(8,12) + '-' + h.slice(12,16) + '-' + h.slice(16,20) + '-' + h.slice(20,32)).toUpperCase(); }
+function kPhase(k){
+  if (k.status === 'Rescinded' || k.status === 'Voided') return {key:k.status, label:KLABEL[k.status], tone:'bad'};
+  if (k.status !== 'Fully signed') return {key:k.status, label:KLABEL[k.status] || k.status, tone:{Drafted:'', Sent:'blue', Viewed:'blue', 'Signed by buyer':'warn', Countered:'purple'}[k.status] || ''};
+  const end = (k.signedAt || k.updated) + RESC_DAYS*DAY;
+  if (end > now()) return {key:'Rescission', label:'In rescission, ' + Math.max(1, Math.ceil((end - now())/DAY)) + 'd left', tone:'warn', end};
+  if (k.closing && k.closing < now()) return {key:'Completed', label:'Completed', tone:'good', end};
+  return {key:'Firm', label:'Firm', tone:'good', end};
+}
+function ensureEnv(k){
+  if (k.env) return k.env;
+  const c = C(k.cid), signer = user(SIGNER), r = C(k.realtor), t0 = k.created, idx = CONTRACT_FLOW.indexOf(k.status === 'Countered' ? 'Viewed' : k.status);
+  const sent = t0 + 2*3600e3, viewed = sent + 5*3600e3, bsign = viewed + 9*3600e3, vsign = k.signedAt || bsign + 3*3600e3;
+  const env = {id:envId(k.id), subject:'Contract of Purchase and Sale: ' + proj(S.units.find(u => u.id === k.unit).project).name + ' ' + S.units.find(u => u.id === k.unit).label, sentAt: idx >= 1 ? sent : 0, reminders:0, log:[], recipients:[
+    {order:1, role:'Purchaser', action:'Needs to sign', name:fullName(c), email:c.email, status: idx >= 3 ? 'Signed' : idx === 2 ? 'Opened' : idx === 1 ? 'Sent' : 'Waiting', at: idx >= 3 ? bsign : idx === 2 ? viewed : idx === 1 ? sent : 0},
+    {order:2, role:'Vendor signing officer', action:'Needs to sign', name:signer.name + ', ' + signer.role, email:signer.name.split(' ')[0].toLowerCase() + '@paddingtonproperties.ca', status: idx >= 4 ? 'Signed' : 'Waiting', at: idx >= 4 ? vsign : 0},
+    {order:3, role:'Deposit trustee (lawyer)', action:'Receives a copy', name:'Vendor’s solicitor, in trust', email:'trust@vendor-law.example.com', status: idx >= 4 ? 'Copy sent' : 'Waiting', at: idx >= 4 ? vsign : 0}
+  ].concat(r ? [{order:3, role:'Purchaser’s realtor', action:'Receives a copy', name:fullName(r) + (r.brokerage ? ', ' + r.brokerage : ''), email:r.email, status: idx >= 4 ? 'Copy sent' : 'Waiting', at: idx >= 4 ? vsign : 0}] : [])};
+  const L = (t, text) => env.log.push({t, text});
+  L(t0, 'Envelope created from the deal sheet by ' + user(c.owner).name);
+  if (idx >= 1) L(sent, 'Sent to ' + fullName(c) + ' (' + c.email + ')');
+  if (idx >= 2) L(viewed, fullName(c) + ' opened the envelope and confirmed the disclosure statement was received');
+  if (idx >= 3) L(bsign, fullName(c) + ' signed all documents');
+  if (idx >= 4){ L(vsign, signer.name + ' countersigned for Paddington Properties'); L(vsign + 60e3, 'Completed. Copies sent to all parties. 7-day REDMA rescission period started'); }
+  k.env = env; return env;
+}
+function envLog(k, text){ ensureEnv(k).log.push({t:now(), text}); k.updated = now(); addEvent(k.cid, 'contract', {body:k.id + ': ' + text}); }
+function kDocs(k, u){ return ['Contract of Purchase and Sale', 'Disclosure statement receipt (REDMA)', 'Deposit schedule and trust instructions'].concat(u.upgrades.length || u.scheme ? ['Upgrades and colour scheme addendum'] : []).concat(['FINTRAC identification record']); }
+
 function contractText(k, u, c){
-  const p = proj(u.project), ups = u.upgrades.map(id => UPGRADES.find(x => x.id===id)), realtor = C(k.realtor);
-  return '<div class="doc"><h4>CONTRACT OF PURCHASE AND SALE</h4><p>This agreement is made on <mark>' + fmtDate(k.created) + '</mark> between <mark>' + esc(fullName(c)) + '</mark> (the "Purchaser") and Paddington Properties Ltd. (the "Vendor"), ' + esc(COMPANY.address) + '.</p><p>The Purchaser agrees to buy <mark>' + esc(p.name) + ', ' + esc(u.label) + '</mark> in <mark>' + esc(p.area) + '</mark>, a <mark>' + esc(u.type) + '</mark> home of approximately <mark>' + u.sqft.toLocaleString() + ' sq ft</mark>, for a base price of <mark>' + money(u.price) + '</mark>.</p><p>Colour scheme: <mark>' + esc(u.scheme || 'to be selected') + '</mark>. Upgrades: <mark>' + (ups.length ? ups.map(x => esc(x.name) + ' (' + money(x.price) + ')').join(', ') : 'none') + '</mark>. Total purchase price: <mark>' + money(unitTotal(u)) + '</mark>.</p><p>Deposits: ' + k.deposits.map(d => '<mark>' + esc(d.label) + ' of ' + money(d.amount) + ' due ' + fmtDate(d.due) + '</mark>').join('; ') + '.</p><p>Estimated completion: <mark>' + fmtDate(k.closing) + '</mark>.' + (realtor ? ' Co-operating realtor: <mark>' + esc(fullName(realtor)) + '</mark>, commission <mark>' + k.commission + '%</mark>.' : '') + '</p>' + (k.counter ? '<p><b>Vendor counter / mark-up:</b> <mark>' + esc(k.counter) + '</mark></p>' : '') + '<p class="small">Highlighted fields are filled automatically from the buyer, unit and deal sheet. Sample template.</p></div>';
+  const p = proj(u.project), ups = u.upgrades.map(id => UPGRADES.find(x => x.id===id)).filter(Boolean), realtor = C(k.realtor);
+  return '<div class="doc"><h4>CONTRACT OF PURCHASE AND SALE</h4><p>Dated <mark>' + fmtDate(k.created) + '</mark> between <mark>' + esc(fullName(c)) + '</mark> (the "Purchaser") and the vendor company for <mark>' + esc(p.name) + '</mark>, developed by Paddington Properties, ' + esc(COMPANY.address) + ' (the "Vendor").</p>' +
+    '<p><b>1. Property.</b> <mark>' + esc(p.name) + ', ' + esc(u.label) + '</mark>, ' + esc(p.area) + ', a <mark>' + esc(u.type) + '</mark> home of about <mark>' + u.sqft.toLocaleString() + ' sq ft</mark>' + (u.lot ? ' on a lot of about <mark>' + u.lot.toLocaleString() + ' sq ft</mark>' : '') + (u.garage ? ' with a <mark>' + u.garage + '-car garage</mark>' : '') + '.</p>' +
+    '<p><b>2. Price.</b> Base price <mark>' + money(u.price) + '</mark>. Colour scheme <mark>' + esc(u.scheme || 'to be selected') + '</mark>. Upgrades: <mark>' + (ups.length ? ups.map(x => esc(x.name) + ' (' + money(x.price) + ')').join(', ') : 'none') + '</mark>. Total <mark>' + money(unitTotal(u)) + '</mark>, plus GST.</p>' +
+    '<p><b>3. Deposits.</b> ' + k.deposits.map(d => '<mark>' + esc(d.label) + ' of ' + money(d.amount) + ' due ' + fmtDate(d.due) + '</mark>').join('; ') + '. All deposits are paid to the Vendor’s solicitor and held in trust as required by the Real Estate Development Marketing Act (REDMA).</p>' +
+    '<p><b>4. Disclosure statement and rescission.</b> The Purchaser acknowledges receiving the disclosure statement for ' + esc(p.name) + '. Under section 21 of REDMA the Purchaser may cancel this contract by written notice within <mark>7 days</mark> after the later of signing and receiving the disclosure statement, and every deposit will be returned in full.</p>' +
+    '<p><b>5. Completion.</b> ' + (p.presale ? 'Estimated completion <mark>' + fmtDate(k.closing) + '</mark>, subject to the outside date in the disclosure statement.' : 'The home is complete. Completion on <mark>' + fmtDate(k.closing) + '</mark>, with possession the day after.') + (realtor ? ' Co-operating realtor <mark>' + esc(fullName(realtor)) + '</mark>, commission <mark>' + k.commission + '%</mark> paid by the Vendor.' : '') + '</p>' +
+    (k.counter ? '<p><b>Correction before countersigning:</b> <mark>' + esc(k.counter) + '</mark></p>' : '') +
+    '<p class="small">Highlighted fields fill in from the buyer, the home and the deal sheet. Plain-language template for the prototype; the real wording comes from Paddington’s lawyer.</p></div>';
 }
 function mContract(id){
-  const k = S.contracts.find(x => x.id === id), u = S.units.find(x => x.id === k.unit), c = C(k.cid), idx = CONTRACT_FLOW.indexOf(k.status);
+  const k = S.contracts.find(x => x.id === id), u = S.units.find(x => x.id === k.unit), c = C(k.cid), env = ensureEnv(k), ph = kPhase(k);
+  const idx = CONTRACT_FLOW.indexOf(k.status === 'Countered' ? 'Viewed' : k.status), dead = ['Rescinded','Voided'].includes(k.status);
+  const b = (a, l, pri) => '<button class="btn' + (pri ? ' pri' : '') + '" data-a="' + a + '" data-id="' + id + '">' + l + '</button>';
   let act = '';
-  if (k.status==='Drafted') act = '<button class="btn pri" data-a="k-step" data-id="' + id + '" data-to="Sent">Send to buyer via DocuSign</button>';
-  if (k.status==='Sent') act = '<button class="btn" data-a="k-step" data-id="' + id + '" data-to="Viewed">Simulate: buyer opens it</button>';
-  if (k.status==='Viewed' || k.status==='Countered') act = '<button class="btn" data-a="k-step" data-id="' + id + '" data-to="Signed by buyer">Simulate: buyer signs</button>';
-  if (k.status==='Signed by buyer') act = '<button class="btn" data-a="k-counter" data-id="' + id + '">Counter / mark up</button><button class="btn pri" data-a="k-step" data-id="' + id + '" data-to="Fully signed">Send to vendor to sign</button>';
-  openModal('Contract ' + k.id, '<div class="steps">' + CONTRACT_FLOW.map((s,i) => '<span class="' + (i < idx ? 'done' : i === idx ? 'cur' : '') + '">' + s + '</span>').join('') + '</div>' +
-    '<div class="f2" style="margin-bottom:12px"><div><div class="small muted">Buyer</div><a data-a="open-contact" data-id="' + c.id + '"><b>' + esc(fullName(c)) + '</b></a></div><div><div class="small muted">Home</div><b>' + esc(proj(u.project).name) + ' · ' + esc(u.label) + '</b> · ' + money(unitTotal(u)) + '</div></div>' + contractText(k,u,c) +
-    '<h3 style="font-size:14px;margin:16px 0 8px">Deposits</h3><div class="card" style="box-shadow:none"><table><thead><tr><th>Deposit</th><th class="num">Amount</th><th>Due</th><th>Status</th><th></th></tr></thead><tbody>' + k.deposits.map((d,i) => '<tr><td>' + esc(d.label) + '</td><td class="num">' + money(d.amount) + '</td><td>' + fmtDate(d.due) + '</td><td>' + (d.received ? '<span class="pill good">Received ' + fmtDate(d.received) + '</span>' : d.due < now() ? '<span class="pill bad">Overdue</span>' : '<span class="pill">Pending</span>') + '</td><td>' + (d.received ? '' : '<button class="btn sm" data-a="dep-recv" data-id="' + id + '" data-i="' + i + '">Mark received</button>') + '</td></tr>').join('') + '</tbody></table></div>' +
-    (k.amendments.length ? '<h3 style="font-size:14px;margin:16px 0 8px">Amendments</h3>' + k.amendments.map(a => '<div class="row"><div class="grow"><b>' + esc(a.title) + '</b><div class="small muted">' + fmtDate(a.t) + '</div></div><span class="pill blue">' + esc(a.status) + '</span></div>').join('') : ''),
+  if (k.status === 'Drafted') act = b('k-void', 'Discard draft') + b('k-send', ic('send') + ' Send with DocuSign', 1);
+  if (k.status === 'Sent') act = b('k-void', 'Void envelope') + b('k-remind', 'Resend reminder') + b('k-open', 'Simulate: purchaser opens it', 1);
+  if (k.status === 'Viewed' || k.status === 'Countered') act = b('k-void', 'Void envelope') + b('k-remind', 'Resend reminder') + b('k-bsign', 'Simulate: purchaser signs', 1);
+  if (k.status === 'Signed by buyer') act = b('k-counter', 'Correct before countersigning') + b('k-vsign', ic('edit') + ' Countersign for Paddington', 1);
+  if (ph.key === 'Rescission') act = b('k-rescind', 'Record rescission notice') + b('k-cert', ic('download') + ' Certificate of completion');
+  if (ph.key === 'Firm' || ph.key === 'Completed') act = b('k-cert', ic('download') + ' Certificate of completion') + b('k-amend', 'Send amendment', 1);
+  const steps = ['Draft','Sent','Opened','Purchaser signed','Countersigned','Rescission (7 days)','Firm'];
+  const cur = dead ? -1 : ph.key === 'Firm' || ph.key === 'Completed' ? 6 : ph.key === 'Rescission' ? 5 : idx;
+  const rst = s => ({Signed:'good', Opened:'blue', Sent:'blue', 'Copy sent':'good', Waiting:'', Declined:'bad', Voided:'bad'}[s] || '');
+  const resc = k.status === 'Fully signed' ? (ph.key === 'Rescission'
+    ? '<div class="note warn" style="display:flex;gap:10px;align-items:center">' + ic('clock', 18) + '<div class="grow"><b>Rescission period ends ' + fmtDay(ph.end) + ', ' + fmtTime(ph.end) + '</b>. Until then, under REDMA section 21, the purchaser can cancel in writing and every deposit is returned. Don’t release the home or spend deposits before this date.</div></div>'
+    : '<div class="note" style="display:flex;gap:10px;align-items:center;background:#e8f5ee;border-color:#c9ead5;color:#1f6b45">' + ic('check', 18) + '<div class="grow">Rescission period ended ' + fmtDate(ph.end) + '. The contract is firm' + (ph.key === 'Completed' ? ' and completed on ' + fmtDate(k.closing) : ', completing ' + fmtDate(k.closing)) + '.</div></div>') : '';
+  openModal('Contract ' + k.id + ' · ' + esc(proj(u.project).name) + ' ' + esc(u.label),
+    '<div class="steps">' + steps.map((s,i) => '<span class="' + (i < cur ? 'done' : i === cur ? 'cur' : '') + '">' + s + '</span>').join('') + (dead ? '<span class="cur" style="background:var(--bad);border-color:var(--bad)">' + KLABEL[k.status] + '</span>' : '') + '</div>' + resc +
+    '<div class="f3" style="margin:12px 0"><div><div class="small muted">Purchaser</div><a data-a="open-contact" data-id="' + c.id + '"><b>' + esc(fullName(c)) + '</b></a></div><div><div class="small muted">Home</div><b>' + esc(proj(u.project).name) + ' · ' + esc(u.label) + '</b><div class="small muted">' + esc(u.type) + '</div></div><div><div class="small muted">Total</div><b>' + money(unitTotal(u)) + '</b> <span class="small muted">+ GST</span></div></div>' +
+    '<div class="card" style="box-shadow:none;margin-bottom:12px"><div class="ch"><h3>' + ic('mail') + ' DocuSign envelope</h3><span class="small muted" style="font-family:ui-monospace,Menlo,monospace">' + env.id + '</span><span class="r pill ' + ph.tone + '">' + esc(ph.label) + '</span></div>' +
+      '<div class="tw"><table><thead><tr><th>#</th><th>Recipient</th><th>Role</th><th>Status</th><th>When</th></tr></thead><tbody>' + env.recipients.map(r => '<tr><td>' + r.order + '</td><td><b>' + esc(r.name) + '</b><div class="small muted">' + esc(r.email) + '</div></td><td class="small">' + esc(r.role) + '<div class="muted">' + esc(r.action) + '</div></td><td><span class="pill ' + rst(r.status) + '">' + esc(r.status) + '</span></td><td class="small muted">' + (r.at ? fmtDate(r.at) + ' ' + fmtTime(r.at) : '') + '</td></tr>').join('') + '</tbody></table></div>' +
+      '<div class="cb"><div class="small" style="font-weight:600;margin-bottom:6px">Documents in this envelope</div><div style="display:flex;gap:6px;flex-wrap:wrap">' + kDocs(k, u).map(d => '<span class="pill">' + ic('contract', 13) + ' ' + esc(d) + '</span>').join('') + '</div>' + (env.reminders ? '<div class="small muted" style="margin-top:8px">' + env.reminders + ' reminder' + (env.reminders > 1 ? 's' : '') + ' sent</div>' : '') + '</div></div>' +
+    '<div class="comps c11" style="margin-bottom:0"><div><h3 style="font-size:14px;margin:4px 0 8px">Deposits, held in trust</h3><div class="card" style="box-shadow:none"><table><thead><tr><th>Deposit</th><th class="num">Amount</th><th>Due</th><th></th></tr></thead><tbody>' + k.deposits.map((d,i) => '<tr><td>' + esc(d.label) + '</td><td class="num">' + money(d.amount) + '</td><td>' + (d.received ? '<span class="pill good">Received ' + fmtDate(d.received) + '</span>' : d.due < now() && !dead ? '<span class="pill bad">Overdue · ' + fmtDate(d.due) + '</span>' : fmtDate(d.due)) + '</td><td>' + (d.received || dead || k.status !== 'Fully signed' ? '' : '<button class="btn sm" data-a="dep-recv" data-id="' + id + '" data-i="' + i + '">Mark received</button>') + '</td></tr>').join('') + '</tbody></table></div>' +
+      (k.amendments.length ? '<h3 style="font-size:14px;margin:16px 0 8px">Amendments</h3>' + k.amendments.map(a => '<div class="row"><div class="grow"><b>' + esc(a.title) + '</b><div class="small muted">' + fmtDate(a.t) + '</div></div><span class="pill blue">' + esc(a.status) + '</span></div>').join('') : '') + '</div>' +
+      '<div><h3 style="font-size:14px;margin:4px 0 8px">Envelope history</h3><div class="card" style="box-shadow:none;max-height:260px;overflow:auto"><div class="cb">' + env.log.slice().sort((a,b) => b.t - a.t).map(l => '<div class="row" style="align-items:flex-start"><span class="small muted" style="width:118px;flex:none">' + fmtDate(l.t) + ' ' + fmtTime(l.t) + '</span><span class="small grow">' + esc(l.text) + '</span></div>').join('') + '</div></div></div></div>' +
+    '<h3 style="font-size:14px;margin:16px 0 8px">Contract</h3>' + contractText(k,u,c),
     '<button class="btn" data-a="close-modal">Close</button>' + act, true);
 }
 function mNewContract(cid){
-  const units = S.units.filter(u => ['Available','Held'].includes(u.status)), buyers = S.contacts.filter(c => !NOSEND.includes(c.stage) && !['Realtor','Industry'].includes(c.stage)), realtors = S.contacts.filter(c => c.stage === 'Realtor');
+  const units = S.units.filter(u => ['Available','Held'].includes(u.status)), buyers = S.contacts.filter(c => !noSend(c) && !['Realtor','Industry'].includes(c.type)), realtors = S.contacts.filter(c => c.type === 'Realtor');
   openModal('Create contract · deal sheet', '<p class="small muted" style="margin-top:0">Fill in the deal sheet once. The contract is generated from your template with no retyping.</p><div class="f2"><div class="f"><label>Buyer</label><select id="nk-buyer">' + buyers.map(c => '<option value="' + c.id + '" ' + (c.id===cid ? 'selected' : '') + '>' + esc(fullName(c)) + ' · ' + esc(proj(c.projects[0]).name) + '</option>').join('') + '</select></div><div class="f"><label>Unit</label><select id="nk-unit">' + units.map(u => '<option value="' + u.id + '">' + esc(proj(u.project).name) + ' · ' + esc(u.label) + ' · ' + money(u.price) + (u.status==='Held' ? ' (held)' : '') + '</option>').join('') + '</select></div></div>' +
-    '<div class="f3"><div class="f"><label>Colour scheme</label><select id="nk-scheme">' + SCHEMES.map(s => '<option>' + s + '</option>').join('') + '</select></div><div class="f"><label>Estimated completion</label><input type="date" id="nk-close" value="' + isoDate(now()+420*DAY) + '"></div><div class="f"><label>Deposit structure</label><select id="nk-dep"><option value="5,5,5">5% / 5% / 5%</option><option value="10,5">10% / 5%</option><option value="5,10">5% / 10%</option></select></div></div>' +
+    '<div class="f3"><div class="f"><label>Colour scheme</label><select id="nk-scheme">' + SCHEMES.map(s => '<option>' + s + '</option>').join('') + '</select></div><div class="f"><label>Estimated completion</label><input type="date" id="nk-close" value="' + isoDate(now()+45*DAY) + '"></div><div class="f"><label>Deposit structure</label><select id="nk-dep"><option value="5">Move-in ready: 5%, balance on completion</option><option value="5,5">Presale: 5% + 5% at 90 days</option><option value="10">Presale: 10% after rescission</option></select></div></div>' +
     '<div class="f"><label>Upgrades</label>' + UPGRADES.map(x => '<label class="check" style="display:inline-flex;margin-right:14px"><input type="checkbox" class="nk-up" value="' + x.id + '"> ' + esc(x.name) + ' <span class="muted small">+' + money(x.price) + '</span></label>').join('') + '</div>' +
     '<div class="f2"><div class="f"><label>Co-operating realtor (optional)</label><select id="nk-realtor"><option value="">None</option>' + realtors.map(c => '<option value="' + c.id + '">' + esc(fullName(c)) + '</option>').join('') + '</select></div><div class="f"><label>Realtor commission %</label><input type="number" id="nk-comm" value="2.5" step="0.25"></div></div>',
     '<button class="btn" data-a="close-modal">Cancel</button><button class="btn pri" data-a="nk-create">Generate contract</button>', true);
@@ -1570,7 +1708,7 @@ document.addEventListener('click', ev => {
     case 'task-done': { const tk = S.tasks.find(x => x.id===id); tk.done = t.checked; if (tk.done) toast('Task completed'); refresh(); break; }
     case 'add-tag': openModal('Add tag', '<div class="f"><label>Tag</label><input id="tag-v" list="tag-list"><datalist id="tag-list">' + TAGS.map(x => '<option value="' + esc(x) + '">').join('') + '</datalist></div>', '<button class="btn" data-a="close-modal">Cancel</button><button class="btn pri" data-a="tag-save" data-id="' + id + '">Add</button>'); break;
     case 'tag-save': { const v = $('#tag-v').value.trim(), ids = id ? [id] : [...U.sel]; if (v){ ids.forEach(cid => { const c = C(cid); if (!c.tags.includes(v)) c.tags.push(v); }); if (!TAGS.includes(v)) TAGS.push(v); } closeModal(); refresh(); break; }
-    case 'nc-save': { const d = {first:$('#nc-first').value.trim(), last:$('#nc-last').value.trim(), email:$('#nc-email').value.trim(), phone:$('#nc-phone').value.trim(), project:$('#nc-proj').value, source:$('#nc-src').value, owner:$('#nc-owner').value, consent:$('#nc-consent').value}; if (!d.first && !d.email && !d.phone) return; const brok = $('#nc-brok'); const r = upsertContact(d); if (brok && !r.merged){ r.c.stage = 'Realtor'; r.c.brokerage = brok.value.trim(); } closeModal(); toast(r.merged ? 'Matched an existing contact. Merged, no duplicate created.' : 'Lead created and assigned to ' + esc(user(r.c.owner).name)); save(); location.hash = '#/contact/' + r.c.id; break; }
+    case 'nc-save': { const d = {first:$('#nc-first').value.trim(), last:$('#nc-last').value.trim(), email:$('#nc-email').value.trim(), phone:$('#nc-phone').value.trim(), project:$('#nc-proj').value, source:$('#nc-src').value, owner:$('#nc-owner').value, consent:$('#nc-consent').value}; if (!d.first && !d.email && !d.phone) return; const brok = $('#nc-brok'); const r = upsertContact(d); if (brok && !r.merged){ r.c.type = 'Realtor'; r.c.stage = ''; r.c.rating = ''; r.c.brokerage = brok.value.trim(); } closeModal(); toast(r.merged ? 'Matched an existing contact. Merged, no duplicate created.' : 'Lead created and assigned to ' + esc(user(r.c.owner).name)); save(); location.hash = '#/contact/' + r.c.id; break; }
     case 'imp-run': { const rows = parseCSV($('#imp-text').value); const hdr = (rows.shift() || []).map(h => h.trim().toLowerCase()); let added = 0, merged = 0; rows.forEach(r => { const o = {}; hdr.forEach((h,i) => o[h] = (r[i]||'').trim()); const res = upsertContact({first:o.first||o.first_name, last:o.last||o.last_name, email:o.email, phone:o.phone, project:PROJECTS.some(p => p.id===o.project) ? o.project : 'pp', source:o.source||'Import: CSV'}); res.merged ? merged++ : added++; }); closeModal(); toast(added + ' added, ' + merged + ' merged into existing contacts'); refresh(); break; }
     case 'merge': { const g = findDuplicates()[+t.dataset.i]; if (!g) return; const keep = g[0]; g.slice(1).forEach(d => { S.events.forEach(e => { if (e.cid===d.id) e.cid = keep.id; }); S.tasks.forEach(x => { if (x.cid===d.id) x.cid = keep.id; }); S.contracts.forEach(x => { if (x.cid===d.id) x.cid = keep.id; }); S.units.forEach(x => { if (x.buyer===d.id) x.buyer = keep.id; }); d.projects.forEach(p => { if (!keep.projects.includes(p)) keep.projects.push(p); }); d.tags.forEach(p => { if (!keep.tags.includes(p)) keep.tags.push(p); }); S.contacts = S.contacts.filter(c => c.id !== d.id); }); addEvent(keep.id, 'merge', {body:'Merged ' + (g.length-1) + ' duplicate record(s) from older systems. Full history kept.'}); save(); toast('Merged into one record'); mDups(); render(); break; }
     case 'sel': t.checked ? U.sel.add(id) : U.sel.delete(id); render(); break;
@@ -1583,7 +1721,7 @@ document.addEventListener('click', ev => {
     case 'assign-save': { const v = $('#as-v').value, n = U.sel.size; U.sel.forEach(cid => { C(cid).owner = v; addEvent(cid, 'assign', {body:'Assigned to ' + user(v).name}); }); closeModal(); toast(n + ' contacts assigned to ' + esc(user(v).name)); U.sel.clear(); refresh(); break; }
     case 'bulk-drip': openModal('Add ' + U.sel.size + ' contacts to a drip', '<div class="f"><label>Drip</label><select id="dr-v">' + S.drips.map(d => '<option value="' + d.id + '">' + esc(d.name) + ' (' + d.status + ')</option>').join('') + '</select></div>', '<button class="btn" data-a="close-modal">Cancel</button><button class="btn pri" data-a="drip-enroll">Add</button>'); break;
     case 'drip-enroll': { const d = S.drips.find(x => x.id === $('#dr-v').value), ok = [...U.sel].filter(cid => canSend(C(cid),'email')); d.enrolled += ok.length; ok.forEach(x => { const cc = C(x); cc.drips = cc.drips || []; if (!cc.drips.includes(d.id)) cc.drips.push(d.id); }); closeModal(); toast(ok.length + ' enrolled in "' + esc(d.name) + '"' + (U.sel.size - ok.length ? ', ' + (U.sel.size - ok.length) + ' skipped' : '')); U.sel.clear(); refresh(); break; }
-    case 'export-contacts': { const sm = scoreMap(); csvDownload('paddington-leads.csv', [['First','Last','Email','Phone','Projects','Stage','Owner','Source','Campaign','Tags','Consent','Score']].concat(S.contacts.map(c => [c.first,c.last,c.email,c.phone,c.projects.map(p => proj(p).name).join('; '),c.stage,user(c.owner).name,c.source,c.campaign,c.tags.join('; '),c.consent.type,sm[c.id]||0]))); break; }
+    case 'export-contacts': { const sm = scoreMap(); csvDownload('paddington-leads.csv', [['First','Last','Email','Phone','Projects','Stage','Rating','Type','Owner','Source','Campaign','Tags','Consent','Score']].concat(S.contacts.map(c => [c.first,c.last,c.email,c.phone,c.projects.map(p => proj(p).name).join('; '),c.stage,c.rating||'',c.type||'Buyer',user(c.owner).name,c.source,c.campaign,c.tags.join('; '),c.consent.type,sm[c.id]||0]))); break; }
     case 'toggle-live': U.live = !U.live; render(); break;
     case 'feed-type': U.feedType = t.dataset.v; render(); break;
     case 'conv': U.conv = id || null; save(); render(); break;
@@ -1626,13 +1764,21 @@ document.addEventListener('click', ev => {
       const u = S.units.find(x => x.id === $('#nk-unit').value), cid = $('#nk-buyer').value; if (!u || !cid) return;
       u.scheme = $('#nk-scheme').value; u.upgrades = $$('.nk-up').filter(x => x.checked).map(x => x.value); u.buyer = cid; u.status = 'Reserved';
       const total = unitTotal(u), pcts = $('#nk-dep').value.split(',').map(Number), created = now();
-      const k = {id:'K-' + (2001 + S.contracts.length), unit:u.id, cid, status:'Drafted', created, updated:created, closing:new Date($('#nk-close').value).getTime() || created + 420*DAY, realtor:$('#nk-realtor').value, commission:+$('#nk-comm').value || 0, counter:'', deposits:pcts.map((p,i) => ({label:['1st','2nd','3rd'][i] + ' deposit', amount:Math.round(total*p/100), due:created + [7,90,180][i]*DAY, received:0})), amendments:[]};
-      S.contracts.push(k); C(cid).stage = 'Reserved'; addEvent(cid, 'contract', {body:'Contract ' + k.id + ' drafted for ' + proj(u.project).name + ' ' + u.label});
-      closeModal(); save(); render(); mContract(k.id); toast('Contract generated from the deal sheet'); break; }
-    case 'k-step': { const k = S.contracts.find(x => x.id===id), to = t.dataset.to; k.status = to; k.updated = now(); const msg = {Sent:'Sent to buyer through DocuSign', Viewed:'Buyer opened the contract in DocuSign', 'Signed by buyer':'Buyer signed in DocuSign', 'Fully signed':'Vendor signed. Contract fully executed.'}[to]; addEvent(k.cid, 'contract', {body:k.id + ': ' + msg}); if (to==='Fully signed'){ S.units.find(x => x.id===k.unit).status = 'Sold'; C(k.cid).stage = 'Purchased'; } save(); render(); mContract(id); toast(msg); break; }
-    case 'k-counter': openModal('Counter / mark up ' + id, '<p class="small muted" style="margin-top:0">The buyer has signed. Add your changes before the vendor signs. The buyer is asked to initial the changes in DocuSign.</p><div class="f"><label>Changes</label><textarea id="kc-text">Vendor to include one additional parking stall. Second deposit due date moved to 120 days.</textarea></div>', '<button class="btn" data-a="close-modal">Cancel</button><button class="btn pri" data-a="kc-send" data-id="' + id + '">Send counter to buyer</button>'); break;
-    case 'kc-send': { const k = S.contracts.find(x => x.id===id); k.counter = $('#kc-text').value; k.status = 'Countered'; k.updated = now(); addEvent(k.cid, 'contract', {body:k.id + ': vendor counter sent to buyer for initials'}); save(); render(); mContract(id); toast('Counter sent to buyer'); break; }
-    case 'dep-recv': { const k = S.contracts.find(x => x.id===id), d = k.deposits[+t.dataset.i]; d.received = now(); addEvent(k.cid, 'contract', {body:k.id + ': ' + d.label + ' of ' + money(d.amount) + ' received'}); save(); render(); mContract(id); break; }
+      const k = {id:'K-' + (2001 + S.contracts.length), unit:u.id, cid, status:'Drafted', created, updated:created, closing:new Date($('#nk-close').value).getTime() || created + 420*DAY, realtor:$('#nk-realtor').value, commission:+$('#nk-comm').value || 0, counter:'', deposits:pcts.map((p,i) => ({label:(pcts.length > 1 ? ['1st','2nd'][i] + ' deposit, ' : 'Deposit, ') + p + '%', amount:Math.round(total*p/100), due:created + [14,90][i]*DAY, received:0})), amendments:[]};
+      S.contracts.push(k); C(cid).stage = 'Worksheet or offer'; addEvent(cid, 'contract', {body:'Contract ' + k.id + ' drafted for ' + proj(u.project).name + ' ' + u.label});
+      closeModal(); save(); render(); mContract(k.id); toast('Contract drafted from the deal sheet. Review it, then send with DocuSign.'); break; }
+    case 'k-send': { const k = S.contracts.find(x => x.id===id), env = ensureEnv(k), c = C(k.cid); k.status = 'Sent'; env.sentAt = now(); env.recipients[0].status = 'Sent'; env.recipients[0].at = now(); envLog(k, 'Sent with DocuSign to ' + fullName(c) + ' (' + c.email + ')'); save(); render(); mContract(id); toast('Envelope sent to ' + esc(fullName(c))); break; }
+    case 'k-remind': { const k = S.contracts.find(x => x.id===id), env = ensureEnv(k); env.reminders++; envLog(k, 'Reminder sent to ' + fullName(C(k.cid))); save(); mContract(id); toast('Reminder sent'); break; }
+    case 'k-open': { const k = S.contracts.find(x => x.id===id), env = ensureEnv(k); k.status = 'Viewed'; env.recipients[0].status = 'Opened'; env.recipients[0].at = now(); envLog(k, fullName(C(k.cid)) + ' opened the envelope and confirmed the disclosure statement was received'); save(); render(); mContract(id); break; }
+    case 'k-bsign': { const k = S.contracts.find(x => x.id===id), env = ensureEnv(k); k.status = 'Signed by buyer'; env.recipients[0].status = 'Signed'; env.recipients[0].at = now(); envLog(k, fullName(C(k.cid)) + ' signed all documents. Waiting on Paddington to countersign'); notify(k.cid, fullName(C(k.cid)) + ' signed ' + k.id + '. Ready to countersign'); save(); render(); mContract(id); toast('Purchaser signed. Ready for you to countersign'); break; }
+    case 'k-vsign': { const k = S.contracts.find(x => x.id===id), env = ensureEnv(k), u = S.units.find(x => x.id===k.unit); k.status = 'Fully signed'; k.signedAt = now(); env.recipients.forEach(r => { if (r.order === 2){ r.status = 'Signed'; r.at = now(); } if (r.order === 3){ r.status = 'Copy sent'; r.at = now(); } }); envLog(k, user(SIGNER).name + ' countersigned for Paddington Properties'); envLog(k, 'Completed. Copies sent to all parties. 7-day REDMA rescission period started'); u.status = 'Reserved'; C(k.cid).stage = 'Under contract'; save(); render(); mContract(id); toast('Fully executed. The 7-day rescission period has started'); break; }
+    case 'k-void': { const k = S.contracts.find(x => x.id===id), u = S.units.find(x => x.id===k.unit), wasDraft = k.status === 'Drafted'; k.status = 'Voided'; ensureEnv(k).recipients.forEach(r => { if (r.status !== 'Signed') r.status = 'Voided'; }); envLog(k, wasDraft ? 'Draft discarded' : 'Envelope voided. Signers can no longer open it'); u.status = 'Available'; u.buyer = ''; save(); render(); closeModal(); toast(wasDraft ? 'Draft discarded' : 'Envelope voided and the home is available again'); break; }
+    case 'k-rescind': { const k = S.contracts.find(x => x.id===id), u = S.units.find(x => x.id===k.unit), c = C(k.cid), paid = k.deposits.filter(d => d.received).reduce((a,d) => a + d.amount, 0); k.status = 'Rescinded'; envLog(k, 'Written rescission notice received within 7 days under REDMA s. 21. ' + (paid ? 'Deposits of ' + money(paid) + ' to be returned in full by the trustee' : 'No deposit had been paid yet')); u.status = 'Available'; u.buyer = ''; c.stage = 'Toured'; save(); render(); mContract(id); toast('Rescission recorded. ' + esc(proj(u.project).name + ' ' + u.label) + ' is available again'); break; }
+    case 'k-cert': toast('Certificate of completion for ' + id + ' downloaded (demo)'); break;
+    case 'k-amend': closeModal(); mBulkAmend(); break;
+    case 'k-counter': openModal('Correct before countersigning ' + id, '<p class="small muted" style="margin-top:0">The purchaser has signed. Any change goes back to them to initial in DocuSign before Paddington countersigns.</p><div class="f"><label>Changes</label><textarea id="kc-text">Vendor to include one additional parking stall. Second deposit due date moved to 120 days.</textarea></div>', '<button class="btn" data-a="close-modal">Cancel</button><button class="btn pri" data-a="kc-send" data-id="' + id + '">Send counter to buyer</button>'); break;
+    case 'kc-send': { const k = S.contracts.find(x => x.id===id), env = ensureEnv(k); k.counter = $('#kc-text').value; k.status = 'Countered'; env.recipients[0].status = 'Sent'; envLog(k, 'Correction sent back to ' + fullName(C(k.cid)) + ' to initial'); save(); render(); mContract(id); toast('Counter sent to buyer'); break; }
+    case 'dep-recv': { const k = S.contracts.find(x => x.id===id), d = k.deposits[+t.dataset.i]; d.received = now(); envLog(k, d.label + ' of ' + money(d.amount) + ' received in trust'); save(); render(); mContract(id); break; }
     case 'bulk-amend': mBulkAmend(); break;
     case 'ba-send': { const tg = baTargets(), title = $('#ba-title').value; tg.forEach(k => { k.amendments.push({title, t:now(), status:'Sent'}); k.updated = now(); addEvent(k.cid, 'contract', {body:k.id + ': amendment "' + title + '" sent via DocuSign'}); }); closeModal(); toast(tg.length + ' amendments sent, one DocuSign envelope per buyer'); refresh(); break; }
     case 'int-toggle': { const i = S.integrations.find(x => x.id===id); if (i.tone !== 'good'){ i.tone = 'good'; i.status = 'Connected'; } refresh(); break; }
@@ -1690,8 +1836,10 @@ document.addEventListener('click', ev => {
       if (!first || (!v('k-phone').trim() && !v('k-email').trim())){ toast('Please add your first name and a phone number or email'); break; }
       const pid = v('k-proj') || 'fl', res = upsertContact({first, last:v('k-last').trim(), phone:v('k-phone').trim(), email:v('k-email').trim(), project:pid, source:'Walk-in', consent:$('#k-consent').checked ? 'Express' : 'none'});
       const c = res.c, wants = $$('[data-a=k-chip].on').map(b => b.dataset.v), rn = $('#k-rname').style.display === '' ? v('k-rname').trim() : '';
-      wants.forEach(h => { const tg = h.startsWith('3') ? '3 Bed' : h.startsWith('4') ? '4 Bed' : h === 'Single-family' ? 'Single-family' : ''; if (tg && !c.tags.includes(tg)) c.tags.push(tg); });
+      wants.forEach(h => { if (h === 'Not sure yet' && !c.rating) c.rating = 'C';
+        const tg = h.startsWith('3 bed') ? '3 Bed' : h.startsWith('4') ? '4 Bed' : /suite|garage/.test(h) ? 'Single-family' : ''; if (tg && !c.tags.includes(tg)) c.tags.push(tg); });
       if (!c.tags.includes('Open house')) c.tags.push('Open house');
+      if (stageRank(c.stage) < stageRank('Toured')) c.stage = 'Toured';
       addEvent(c.id, 'form', {body:'Checked in at the ' + proj(pid).name + ' presentation centre' + (wants.length ? '. Looking for: ' + wants.join(', ') : '') + (rn ? '. Realtor: ' + rn : '. No realtor')});
       notify(c.id, 'Walk-in checked in: ' + fullName(c) + ' at ' + proj(pid).name);
       U.kDone = first; U.kOwner = user(c.owner).name.split(' ')[0]; U.kProj = pid; refresh(); break; }
@@ -1710,7 +1858,9 @@ document.addEventListener('change', ev => {
   if (t.id === 'range'){ U.range = +t.value; render(); }
   if (t.id === 'rProject'){ U.rProject = t.value; render(); }
   if (t.id === 'tlType'){ U.tlType = t.value; render(); }
-  if (t.dataset.a === 'set-stage'){ const c = C(t.dataset.id), old = c.stage; c.stage = t.value; addEvent(c.id, 'stage', {body:'Stage changed from ' + old + ' to ' + t.value}); if (NOSEND.includes(t.value)) toast('Marked ' + t.value + '. Removed from all blasts and drips.'); refresh(); }
+  if (t.dataset.a === 'set-rating'){ const c = C(t.dataset.id); c.rating = t.value; addEvent(c.id, 'edit', {body:'Rating set to ' + (t.value ? t.value + ' (' + RATINGS[t.value] + ')' : 'none')}); refresh(); }
+  if (t.dataset.a === 'set-lost'){ const c = C(t.dataset.id); c.lost = t.value; addEvent(c.id, 'edit', {body:'Lost reason: ' + t.value}); refresh(); }
+  if (t.dataset.a === 'set-stage'){ const c = C(t.dataset.id), old = c.stage; c.stage = t.value; addEvent(c.id, 'stage', {body:'Stage changed from ' + old + ' to ' + t.value}); if (t.value === 'Lost'){ c.drips = []; c.lost = c.lost || 'Not recorded'; toast('Marked Lost. Drips stopped. Add the reason on the record.'); } if (WON.includes(t.value) && !S.contracts.some(k => k.cid === c.id && !['Rescinded','Voided'].includes(k.status))) toast('Under contract, Firm and Closed follow the contract. Create a contract to move this lead there.'); refresh(); }
   if (t.dataset.a === 'set-owner'){ const c = C(t.dataset.id); c.owner = t.value; addEvent(c.id, 'assign', {body:'Assigned to ' + user(t.value).name}); toast(esc(user(t.value).name) + ' has been notified'); refresh(); }
   if (t.id === 'auto-textback'){ S.auto.textback.msg = t.value; audit('Updated the missed-call text-back message'); save(); }
   if (t.id === 'auto-hot'){ S.auto.hot.threshold = Math.max(5, Math.min(100, +t.value || 40)); applyAuto(); audit('Set the hot lead threshold to ' + S.auto.hot.threshold); refresh(); }
@@ -1744,7 +1894,7 @@ document.addEventListener('dragend', () => { dragId = null; $$('.kc.over').forEa
 /* ================= live simulation ================= */
 function simulate(){
   if (!U.live) return;
-  const pool = S.contacts.filter(c => !NOSEND.includes(c.stage) && !c.unsub); if (!pool.length) return;
+  const pool = S.contacts.filter(c => !noSend(c) && !c.unsub); if (!pool.length) return;
   const before = scoreMap();
   const c = Math.random() < .5 ? pick(pool.slice().sort((a,b) => (before[b.id]||0) - (before[a.id]||0)).slice(0,15)) : pick(pool);
   const live = S.campaigns.filter(m => m.live && m.channel === 'email' && now() - m.sentAt < 2*DAY);

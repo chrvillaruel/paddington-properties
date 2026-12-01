@@ -1,6 +1,29 @@
 # Paddington Properties CRM: clickable prototype
 
-A front-end prototype of the CRM in the project spec, laid out like Zoho CRM. It uses Paddington's real company details and project names (Cameron, Gordon Square, Regent Place, Fletcher). Everything else, including people, units, prices and activity, is sample data. Changes are saved in the viewer's browser only, and **Settings → Reset demo data** restores the original set.
+A front-end prototype of the CRM in the project spec, laid out like Zoho CRM.
+
+## What's real and what's sample
+
+- **Real (from paddingtonproperties.ca, the project sites and public listings):** company details; Cameron (Albion, Maple Ridge, 37 single-family homes, 6 to 7 bed with a legal suite, 2 or 3 car garage, lots about 6,000 sq ft, show home at 11018 243B Street, move-in ready); Gordon Square (Willoughby Heights, Langley, 32 homes: 21 townhomes and 11 duplexes, 3 and 4 bed, move-in ready); Regent Place (West Clayton, Surrey, 79 townhomes, 3 and 4 bed, coming soon); Fletcher (12229 228th Street, Maple Ridge, 17 townhomes, 3 bed, coming soon).
+- **Realistic but not confirmed:** prices for each home (Cameron uses the public $1.85M to $2.0M range; the others are estimates), sizes per unit, which homes are sold, and the deposit structure (5% after the 7-day rescission period for move-in ready homes).
+- **Fictional:** every person, phone number and email, so the demo is safe to share. Burke Mountain is listed on Paddington's site without details, so it isn't in the prototype yet.
+
+## Lead stages
+
+Four things used to share one Stage field (Spark style). They are now separate:
+
+| Field | Values | Meaning |
+| --- | --- | --- |
+| **Stage** (buyer journey) | New, Contacted, Engaged, Appointment set, Toured, Worksheet or offer, Under contract, Firm, Closed, Lost | Where the buyer is. Under contract, Firm and Closed follow the DocuSign contract automatically. Lost always records a reason. |
+| **Rating** (how soon) | A 0 to 30 days, B 1 to 3 months, C 3 to 12 months, D 12+ months | The old A to D grades, kept as their own field so a buyer can be "Toured, B". |
+| **Contact type** | Buyer, Realtor, Industry | Realtors and industry contacts are not in the buyer pipeline. |
+| **Do not contact / Spam** | flags | Never get blasts, texts or drips (CASL). |
+
+Old Spark, GHL and AvesDo stages map over on import: A to D become ratings, Reserved and Purchased come from the contract, Realtor and Industry become contact types, DND and Spam become flags.
+
+## Contracts: the DocuSign flow
+
+Each contract is a DocuSign envelope with a routing order (purchaser signs, then Paddington's signing officer countersigns, then copies go to the deposit trustee and the purchaser's realtor), the documents in the envelope, and a full envelope history. The flow is Draft, Sent, Opened, Purchaser signed, Countersigned, then a 7-day rescission period under REDMA section 21, then Firm and Completed. You can send, resend a reminder, void, correct before countersigning, countersign, record a rescission notice (the home goes back on sale) and mark deposits received in trust. DocuSign is simulated in the browser. Changes are saved in the viewer's browser only, and **Settings → Reset demo data** restores the original set.
 
 ## What's in it
 
