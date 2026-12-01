@@ -6,12 +6,15 @@ A front-end prototype of the CRM in the project spec, laid out like Zoho CRM. It
 
 | Area | Pages |
 | --- | --- |
-| Daily work | **Home** (KPIs, hot leads, sources, stages, tasks, sales by project, today's appointments, deposits due, new leads), **Live activity**, **Inbox** (two-way texting and calls), **Tasks & calendar** (task views plus a week calendar of showings, consults and signings) |
-| Sales | **Leads & contacts** (filter panel, saved views, bulk actions, import, duplicate merge), **Lead record** (Overview and Timeline, related list, email engagement per message, website visit journeys, appointments, drips, AI summary, edit, previous / next), **Pipeline** kanban, **Projects** (per-project funnel, sources, inventory, site plan, leads, campaigns), **Realtors** (brokerage, buyers referred, deals, commission), **Contracts** (deal sheet, DocuSign steps, counter / mark-up, bulk amendments), **Deposits** (everything due, overdue and received, reminders) |
+| Daily work | **Home** (AI morning briefing with one-click actions, KPIs with trend lines, today's appointments and tasks in one timeline, hot leads with call and text buttons, sales progress per project, deposits due, sources, latest activity), **Live activity**, **Inbox** (two-way texting and calls), **Tasks & calendar** (task views plus a week calendar of showings, consults and signings) |
+| Sales | **Leads & contacts** (filter panel, saved views, bulk actions, import, duplicate merge), **Lead record** (Overview and Timeline, related list, email engagement per message, website visit journeys, appointments, drips, AI summary, edit, previous / next), **Pipeline** kanban, **Projects** (per-project funnel, sources, inventory, site plan, leads, campaigns), **Realtors** (brokerage, buyers referred, deals, commission), **Contracts** (deal sheet, DocuSign steps, counter / mark-up, bulk amendments), **Deposits** (everything due, overdue and received, reminders), **Worksheets** (Fletcher presale worksheets, allocation board, ranking rule, suggested allocations, send results to buyers and realtors) |
 | Marketing | **Campaigns** (email builder with live preview, text campaigns), **AI drips** (AI drafts, staff approve), **Templates** (email, text and contract templates) |
 | Inventory | **Units & pricing** (list or site plan view, price history, bulk price changes, release for sale, export) |
+| Sales centre | **Check-in kiosk** (full-screen iPad check-in for walk-ins: creates or merges the lead, tags what they want, records CASL consent and notifies the assigned rep) |
 | Analytics | **Reports** (3-month performance, sources, projects, pipeline, sales, Meta campaigns, team activity) |
 | Setup | **Automations** (lead routing per project, speed-to-lead, hot lead alerts, stop drips, missed-call text-back, deposit reminders, scoring weights), **Data migration** (Spark, GoHighLevel, AvesDo test imports, field mapping, cutover checklist), **Settings** (company, users and permissions, phone and email, integrations, consent, audit log) |
+
+The design uses Inter, line icons throughout, and **Ctrl K** (or Cmd K) jumps to search from any page.
 
 Automations are live in the prototype: changing routing, the hot lead threshold or scoring weights changes how new leads are assigned and scored.
 
@@ -19,12 +22,12 @@ AI, DocuSign, Twilio, Meta and live activity are simulated in the browser. Nothi
 
 ## Brand colours
 
-The colours are placeholders until we have Paddington's logo. All of them are CSS variables at the top of `public/index.html`:
+The colours are placeholders until we have Paddington's logo. All of them are CSS variables in `public/index.html` (the design refresh block near the end of the stylesheet sets the final values):
 
 ```css
 --brand:   #1f2f3d;  /* sidebar */
 --primary: #2b5f8a;  /* buttons, links, selected states */
---accent:  #b8893a;  /* logo tile, active nav marker, email buttons */
+--accent:  #c9a15a;  /* logo tile, active nav marker, email buttons */
 ```
 
 Change those three values and the whole app recolours.
