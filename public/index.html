@@ -474,7 +474,22 @@ body.wfmode main{padding:0;max-width:none}
 .wgo:hover{background:#0f141b}
 .wgo:disabled{background:#98a2b3;border-color:#98a2b3}
 .wbody{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 400px}
-.wcv{overflow:auto;padding:40px 24px 80px;display:flex;flex-direction:column;align-items:center;background:#f6f5f3 radial-gradient(#d8d6d1 1px,transparent 1px) 0 0/18px 18px}
+.wcv{position:relative;overflow:hidden;background:#f6f5f3 radial-gradient(#d8d6d1 1px,transparent 1px) 0 0/18px 18px;cursor:grab;touch-action:none;user-select:none}
+.wcv.pan{cursor:grabbing}
+.wstage{position:absolute;left:50%;top:40px;width:max-content;display:flex;flex-direction:column;align-items:center;padding:0 24px 80px;transform-origin:50% 0}
+.wstage .wnode,.wstage button{cursor:pointer}
+.wzoom{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 2px 8px rgba(16,24,40,.08);overflow:hidden;z-index:2}
+.wzoom button{width:34px;height:34px;border:0;background:none;display:grid;place-items:center;color:var(--ink);cursor:pointer;font:600 16px Inter,sans-serif}
+.wzoom button:hover{background:var(--soft)}
+.wzoom .zl{width:auto;min-width:54px;padding:0 6px;font:600 12.5px Inter,sans-serif;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.wzoom .zs{border-left:1px solid var(--line)}
+.whint{position:absolute;right:16px;bottom:20px;font-size:12px;color:var(--muted);background:rgba(255,255,255,.85);padding:4px 8px;border-radius:6px;z-index:2}
+@media (max-width:900px){
+  .wfb{height:auto;min-height:0}
+  .wbody{grid-template-columns:1fr;grid-template-rows:52vh auto}
+  .wpanel{border-left:0;border-top:1px solid var(--line)}
+  .wtop{padding:8px 10px}.wname{min-width:0;flex:1 1 180px;font-size:16px}.whint{display:none}
+}
 .wnode{width:400px;max-width:100%;background:#fff;border:1.5px solid #e6e3de;border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:14px;cursor:pointer;box-shadow:0 1px 3px rgba(16,24,40,.06);position:relative;box-sizing:border-box}
 .wnode:hover{border-color:#cfc9c0}
 .wnode.sel{border-color:#e07a52;box-shadow:0 0 0 3px rgba(224,122,82,.14)}
@@ -502,7 +517,9 @@ body.wfmode main{padding:0;max-width:none}
 .wpb .ctl{width:100%;box-sizing:border-box;min-height:38px}
 .wpick{display:flex;flex-direction:column;gap:6px}
 .wpk{display:flex;gap:12px;align-items:center;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 11px;cursor:pointer;font:inherit;color:var(--ink)}
-.wpk span{display:flex;flex-direction:column}
+.wpk > span:not(.wbadge){display:flex;flex-direction:column;min-width:0}
+.wpk .wbadge{display:grid;place-items:center}
+.wpk .wbadge svg{display:block}
 .wpk:hover{border-color:#b9cbe0;background:#fafcff}
 .wpk.on{border-color:var(--primary);box-shadow:0 0 0 2px var(--primary-soft)}
 .wmerge{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
@@ -566,6 +583,7 @@ const fullName = c => c ? (c.first + ' ' + c.last).trim() : 'Unknown';
 
 /* ================= line icons (replace the old unicode glyphs) ================= */
 const ICONS = {
+  fit:'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5',
   home:'M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z', activity:'M3 12h4l3-8 4 16 3-8h4', inbox:'M3 13h5l2 3h4l2-3h5M5 5h14l2 8v6H3v-6z',
   calendar:'M4 6h16v15H4zM4 10h16M8 3v4M16 3v4', users:'M16 19v-1a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v1M9 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6M22 19v-1a4 4 0 0 0-3-3.9M16 4.1a3 3 0 0 1 0 5.8',
   pipeline:'M4 4h4v16H4zM10 4h4v10h-4zM16 4h4v6h-4z', building:'M4 21V5l8-2v18M12 8h8v13M2 21h20', sheet:'M9 3h6v3H9zM7 4.5H5V21h14V4.5h-2M9 11h6M9 15h4',
@@ -1924,8 +1942,52 @@ function wfCanvas(f){
     if (s.kind === 'paths') h += '<div class="wline"></div><div class="wbranches">' + s.branches.map(b => '<div class="wbranch"><span class="wbl">' + esc(b.name) + '</span><div class="small muted" style="margin:4px 0 0;text-align:center;max-width:240px">' + esc(wfCondText(b.cond)) + '</div>' + b.steps.map((x, j) => wfPlus(b.id, j) + wfNode(f, x, (n - 1) + '.' + (j + 1), sel)).join('') + wfPlus(b.id, b.steps.length) + '</div>').join('') + '</div>';
   });
   if (!hasPaths) h += wfPlus('', f.steps.length) + '<div class="wend">End automation</div>';
-  return '<div class="wcv">' + h + '</div>';
+  const v = wfView(f);
+  return '<div class="wcv" style="' + wfBg(v) + '"><div class="wstage" style="transform:' + wfTf(v) + '">' + h + '</div>' +
+    '<div class="wzoom" role="group" aria-label="Zoom"><button data-a="wf-zoom" data-v="out" aria-label="Zoom out" title="Zoom out">\u2212</button><button class="zl" data-a="wf-zoom" data-v="reset" title="Reset to 100%">' + Math.round(v.z * 100) + '%</button><button data-a="wf-zoom" data-v="in" aria-label="Zoom in" title="Zoom in">+</button><button class="zs" data-a="wf-zoom" data-v="fit" aria-label="Fit to screen" title="Fit to screen">' + ic('fit', 15, 2) + '</button></div>' +
+    '<div class="whint">Drag to pan \u00b7 Ctrl/\u2318 + scroll to zoom</div></div>';
 }
+const WFZ_MIN = 0.3, WFZ_MAX = 2;
+function wfView(f){ if (!U.wfV || U.wfV.id !== f.id) U.wfV = {id:f.id, x:0, y:0, z:1}; return U.wfV; }
+function wfTf(v){ return 'translate(calc(-50% + ' + v.x + 'px),' + v.y + 'px) scale(' + v.z + ')'; }
+function wfBg(v){ const g = 18 * v.z; return 'background-size:' + g + 'px ' + g + 'px;background-position:' + v.x + 'px ' + v.y + 'px'; }
+function wfApplyView(){
+  const v = U.wfV, cv = $('.wcv'); if (!v || !cv) return;
+  const st = cv.querySelector('.wstage'); st.style.transform = wfTf(v);
+  cv.style.backgroundSize = (18 * v.z) + 'px ' + (18 * v.z) + 'px'; cv.style.backgroundPosition = v.x + 'px ' + v.y + 'px';
+  const l = cv.querySelector('.zl'); if (l) l.textContent = Math.round(v.z * 100) + '%';
+}
+function wfZoomAt(nz, cx, cy){
+  const v = U.wfV, cv = $('.wcv'); if (!v || !cv) return;
+  nz = Math.min(WFZ_MAX, Math.max(WFZ_MIN, nz));
+  const r = cv.getBoundingClientRect(), ax = r.width / 2, ay = 40;
+  if (cx == null){ cx = r.width / 2; cy = r.height / 2; }
+  const k = nz / v.z;
+  v.x = cx - ax - k * (cx - ax - v.x); v.y = cy - ay - k * (cy - ay - v.y); v.z = nz; wfApplyView();
+}
+function wfFit(){
+  const v = U.wfV, cv = $('.wcv'); if (!v || !cv) return;
+  const st = cv.querySelector('.wstage'), r = cv.getBoundingClientRect();
+  const z = Math.min(1, Math.max(WFZ_MIN, Math.min((r.width - 32) / st.offsetWidth, (r.height - 60) / st.offsetHeight)));
+  v.x = 0; v.y = 0; v.z = Math.round(z * 100) / 100; wfApplyView();
+}
+(function(){
+  let drag = null;
+  document.addEventListener('wheel', ev => {
+    const cv = ev.target.closest && ev.target.closest('.wcv'); if (!cv || !U.wfV) return;
+    ev.preventDefault();
+    if (ev.ctrlKey || ev.metaKey){ const r = cv.getBoundingClientRect(); wfZoomAt(U.wfV.z * Math.exp(-ev.deltaY * 0.0025), ev.clientX - r.left, ev.clientY - r.top); }
+    else { U.wfV.x -= ev.shiftKey && !ev.deltaX ? ev.deltaY : ev.deltaX; U.wfV.y -= ev.shiftKey && !ev.deltaX ? 0 : ev.deltaY; wfApplyView(); }
+  }, {passive:false});
+  document.addEventListener('pointerdown', ev => {
+    const cv = ev.target.closest && ev.target.closest('.wcv'); if (!cv || !U.wfV || ev.button !== 0) return;
+    if (ev.target.closest('.wnode,button,input,select,textarea,a,.wzoom')) return;
+    drag = {x:ev.clientX, y:ev.clientY, ox:U.wfV.x, oy:U.wfV.y, cv:cv}; cv.classList.add('pan');
+  });
+  document.addEventListener('pointermove', ev => { if (!drag) return; U.wfV.x = drag.ox + ev.clientX - drag.x; U.wfV.y = drag.oy + ev.clientY - drag.y; wfApplyView(); });
+  const end = () => { if (drag){ drag.cv.classList.remove('pan'); drag = null; } };
+  document.addEventListener('pointerup', end); document.addEventListener('pointercancel', end);
+})();
 function wfFieldInput(f2, v, path){
   const a = 'data-a="wf-field" data-k="' + f2.k + '" data-p="' + path + '"', val = v == null ? (f2.def != null ? f2.def : '') : v;
   const sel = (opts, any) => '<select class="ctl" ' + a + '>' + (any ? '<option value="">' + any + '</option>' : '') + opts.map(o => '<option value="' + esc(o[0]) + '" ' + (String(val) === String(o[0]) ? 'selected' : '') + '>' + esc(o[1]) + '</option>').join('') + '</select>';
@@ -2013,6 +2075,7 @@ function wfAction(a, t){
   const f = wfCur();
   switch (a){
     case 'auto-tab': U.autoTab = t.dataset.v; render(); return true;
+    case 'wf-zoom': { const v = t.dataset.v; if (v === 'in') wfZoomAt(U.wfV.z * 1.2); else if (v === 'out') wfZoomAt(U.wfV.z / 1.2); else if (v === 'fit') wfFit(); else { U.wfV.x = 0; U.wfV.y = 0; U.wfV.z = 1; wfApplyView(); } return true; }
     case 'wf-new-blank': { ensureFlows(); const nf = {id:uid('f'), name:'Untitled workflow', on:false, status:'draft', trigger:{type:'lead_created', cfg:{}}, steps:[], runs:[], created:now(), updated:now(), version:0, owner:ME}; S.flows.unshift(nf); U.wfRunsOpen = false; U.wfAdd = null; U.wfSel = 'trigger'; U.wfTab = 'setup'; U.wfAdd = null; save(); location.hash = '#/flow/' + nf.id; return true; }
     case 'wf-from-tpl': { const tp = WTEMPLATES.find(x => x.key === t.dataset.v), nf = wfFromTemplate(tp, false); nf.name = tp.name + ' (copy)'; S.flows.unshift(nf); U.wfRunsOpen = false; U.wfAdd = null; U.wfSel = 'trigger'; U.wfTab = 'configure'; save(); location.hash = '#/flow/' + nf.id; return true; }
     case 'wf-ai-create': {
