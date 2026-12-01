@@ -21,6 +21,35 @@ Four things used to share one Stage field (Spark style). They are now separate:
 
 Old Spark, GHL and AvesDo stages map over on import: A to D become ratings, Reserved and Purchased come from the contract, Realtor and Industry become contact types, DND and Spam become flags.
 
+## Automations: a workflow builder like Zapier
+
+**Automations → Workflows** lists every workflow, with its apps, runs and an on/off switch. You can start from a template, describe what you want in plain words ("When a purchaser signs, tell Riley and post to Slack"), or build from scratch.
+
+The builder follows HoneyBook's layout: a vertical column of step cards with + between them, and a side panel with Setup, Configure and Test tabs. A workflow is:
+
+- **One trigger:** 20 CRM events, including new lead, Meta lead, walk-in check-in, stage or rating change, text received, missed call, appointment booked, envelope sent, purchaser signed, contract executed, rescission ended, deposit due and no activity.
+- **Steps:** actions (send a text or email, create a task, change stage or rating, assign an owner, tag, add to a drip, notify the team, AI draft, Slack, webhook), delays (with "wait for business hours"), filters, and if/else Paths.
+- **Draft, then publish:** a workflow publishes as a version; it can then be paused or edited, and the edits go live when you publish again.
+- **Run history:** every step result is logged, including filters that stopped the run and texts skipped for missing consent.
+
+Six workflows are included: speed-to-lead for Meta leads, walk-in follow-up, countersign today, deposit instructions after rescission, missed-call text-back, and re-engaging quiet buyers. Triggers fire from real actions in the prototype; for example, a kiosk check-in starts the walk-in workflow. Slack, webhooks and the AI step are simulated.
+
+## Integrations
+
+**Setup → Integrations** lists every outside service in two groups, Connected and Available, and filters by category. A banner flags anything waiting on an outside approval.
+
+| Category | Integrations |
+| --- | --- |
+| Lead sources | Meta Lead Ads (forms mapped to projects, campaign tags, consent), Google Ads lead forms, website forms |
+| Messaging and calls | Twilio (numbers, recording, voicemail, STOP handling, quiet hours), WhatsApp Business (number, display name, message templates, 24-hour window) |
+| Email | Gmail and Microsoft 365 inbox sync, Amazon SES sending (domain records, bounce and complaint rates) |
+| Email marketing | Mailchimp and Constant Contact (project audiences, stage and rating as tags, two-way unsubscribes, consent-only sync) |
+| Calendar and meetings | Google Calendar, Calendly, Zoom |
+| Contracts and money | DocuSign (templates, go-live review), QuickBooks |
+| Team and developers | Slack, signed webhooks, API keys for Zapier |
+
+Each integration has a page with what it does, the permissions it asks for, a setup checklist (Meta app review, sender registration, WhatsApp template approval, DocuSign go-live), app-specific settings, an activity log, and the workflows that use it. Connecting uses a simulated OAuth sign-in or API keys. "Send a test lead" on Meta creates a real lead and runs the matching workflows. Workflow steps for an app that isn't connected are flagged and fail with a clear message.
+
 ## Contracts: the DocuSign flow
 
 Each contract is a DocuSign envelope with a routing order (purchaser signs, then Paddington's signing officer countersigns, then copies go to the deposit trustee and the purchaser's realtor), the documents in the envelope, and a full envelope history. The flow is Draft, Sent, Opened, Purchaser signed, Countersigned, then a 7-day rescission period under REDMA section 21, then Firm and Completed. You can send, resend a reminder, void, correct before countersigning, countersign, record a rescission notice (the home goes back on sale) and mark deposits received in trust. DocuSign is simulated in the browser. Changes are saved in the viewer's browser only, and **Settings → Reset demo data** restores the original set.

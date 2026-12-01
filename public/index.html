@@ -454,6 +454,81 @@ body.kiosk main{padding:0;max-width:none}
 .sguide{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-bottom:12px}
 .sguide div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:12px;color:var(--muted)}
 .sguide b{display:flex;align-items:center;gap:6px;color:var(--ink);font-size:12.5px;margin-bottom:2px}
+/* ===== workflow builder (HoneyBook-style vertical canvas) ===== */
+.wbadge{display:inline-grid;place-items:center;border-radius:7px;color:#fff;flex:none}
+.wapps{display:flex;gap:4px;flex-wrap:wrap}
+.wf-ai{margin-bottom:16px;background:linear-gradient(180deg,#fbf9ff,#fff);border-color:#e4dbf7}
+.wf-ai .aic{width:30px;height:30px;border-radius:8px;background:#f1ecfb;color:#5b3aa8;display:grid;place-items:center}
+.wtpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.wtcard{text-align:left;padding:14px 16px;display:flex;flex-direction:column;gap:8px;cursor:pointer;font:inherit;color:var(--ink)}
+.wtcard:hover{border-color:#b9cbe0;box-shadow:0 4px 14px rgba(15,23,42,.08)}
+body.wfmode main{padding:0;max-width:none}
+.wfb{display:flex;flex-direction:column;height:calc(100vh - 60px);min-height:560px}
+.wtop{display:flex;align-items:center;gap:10px;padding:10px 18px;background:#fff;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.wback{width:36px;height:36px;border-radius:8px;border:0;background:none;cursor:pointer;display:grid;place-items:center;color:var(--ink)}
+.wback:hover{background:var(--soft)}
+.wname{font:600 17px Inter,sans-serif;border:1px solid transparent;border-radius:6px;padding:4px 8px;min-width:220px;max-width:420px;background:none;color:var(--ink)}
+.wname:hover,.wname:focus{border-color:var(--line);outline:none;background:#fff}
+.wact{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.wgo{background:#1d2430;border-color:#1d2430;color:#fff;font-weight:600}
+.wgo:hover{background:#0f141b}
+.wgo:disabled{background:#98a2b3;border-color:#98a2b3}
+.wbody{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 400px}
+.wcv{overflow:auto;padding:40px 24px 80px;display:flex;flex-direction:column;align-items:center;background:#f6f5f3 radial-gradient(#d8d6d1 1px,transparent 1px) 0 0/18px 18px}
+.wnode{width:400px;max-width:100%;background:#fff;border:1.5px solid #e6e3de;border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:14px;cursor:pointer;box-shadow:0 1px 3px rgba(16,24,40,.06);position:relative;box-sizing:border-box}
+.wnode:hover{border-color:#cfc9c0}
+.wnode.sel{border-color:#e07a52;box-shadow:0 0 0 3px rgba(224,122,82,.14)}
+.wtile{width:42px;height:42px;border-radius:10px;border:1px solid;display:grid;place-items:center;flex:none}
+.wtx{min-width:0;display:flex;flex-direction:column;gap:2px;flex:1}
+.wtx b{font-size:15px;font-weight:600}
+.wtx span{font-size:12.5px;color:var(--muted)}
+.wnum{position:absolute;top:-9px;left:-9px;min-width:20px;height:20px;border-radius:99px;background:#fff;border:1px solid #e6e3de;font-size:11px;font-weight:700;color:var(--muted);display:grid;place-items:center;padding:0 5px}
+.wwarn{width:20px;height:20px;border-radius:50%;background:#fff1e9;color:#c2410c;font-weight:700;font-size:12px;display:grid;place-items:center;flex:none}
+.wline{width:2px;height:16px;background:#cfcac2}
+.wplus{width:22px;height:22px;border-radius:5px;border:1px solid #c9d6ee;background:#e8eefb;color:#3b5bdb;display:grid;place-items:center;cursor:pointer;padding:0}
+.wplus:hover{background:#3b5bdb;color:#fff;border-color:#3b5bdb}
+.wend{margin-top:6px;font-size:13px;color:var(--muted);font-weight:500}
+.wbranches{display:flex;gap:28px;align-items:flex-start;padding-top:10px;border-top:2px solid #cfcac2}
+.wbranch{display:flex;flex-direction:column;align-items:center;min-width:280px}
+.wbranch .wnode{width:320px}
+.wbl{font-size:12px;font-weight:600;padding:3px 12px;border-radius:99px;background:#fff;border:1.5px solid #cfcac2;margin-top:-22px}
+.wpanel{background:#fff;border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.wph{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.wtabs{display:flex;gap:4px;padding:8px 14px;border-bottom:1px solid var(--line)}
+.wtabs button{border:0;background:none;padding:7px 12px;border-radius:7px;font:500 13px Inter,sans-serif;color:var(--muted);cursor:pointer}
+.wtabs button.on{background:var(--primary-soft);color:var(--primary);font-weight:600}
+.wpb{flex:1;overflow:auto;padding:16px 18px}
+.wpf{padding:12px 18px;border-top:1px solid var(--line)}
+.wpb .ctl{width:100%;box-sizing:border-box;min-height:38px}
+.wpick{display:flex;flex-direction:column;gap:6px}
+.wpk{display:flex;gap:12px;align-items:center;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 11px;cursor:pointer;font:inherit;color:var(--ink)}
+.wpk span{display:flex;flex-direction:column}
+.wpk:hover{border-color:#b9cbe0;background:#fafcff}
+.wpk.on{border-color:var(--primary);box-shadow:0 0 0 2px var(--primary-soft)}
+.wmerge{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.chip{border:1px solid var(--line);background:var(--soft);border-radius:99px;padding:2px 8px;font:500 11.5px ui-monospace,Menlo,monospace;cursor:pointer;color:var(--ink)}
+.wdata{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.wdata div{display:flex;gap:10px;padding:6px 10px;font-size:12.5px;border-bottom:1px solid #f0f2f5}
+.wdata div:last-child{border-bottom:0}
+.wdata span{width:96px;color:var(--muted);font-family:ui-monospace,Menlo,monospace;font-size:11.5px}
+.wrun{border:1px solid var(--line);border-radius:10px;margin-bottom:8px;overflow:hidden}
+.wrh{display:flex;gap:10px;align-items:center;width:100%;border:0;background:#fff;padding:10px 12px;cursor:pointer;font:inherit;color:var(--ink);text-align:left}
+.wrun.open .wrh{background:var(--soft)}
+.wrl{padding:6px 12px 10px}
+.wrs{display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed #eceef2;font-size:13px}
+.wrs:last-child{border-bottom:0}
+.wrs i{width:10px;height:10px;border-radius:50%;margin-top:4px;flex:none;background:#2f855a}
+.wrs.wait i{background:#3182ce}.wrs.stop i{background:#98a2b3}.wrs.skip i{background:#b7791f}.wrs.error i{background:var(--bad)}
+@media (max-width:1000px){.wbody{grid-template-columns:minmax(0,1fr)}.wpanel{border-left:0;border-top:1px solid var(--line);max-height:none}.wfb{height:auto}.wcv{max-height:70vh}}
+/* ===== integrations ===== */
+.ilogo{display:inline-grid;place-items:center;border-radius:9px;color:#fff;flex:none}
+.ilist .irow{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid #f0f2f5}
+.ilist .irow:last-child{border-bottom:0}
+.ihit{display:flex;align-items:center;gap:12px;flex:1;min-width:0;border:0;background:none;padding:0;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+.ihit:hover b{color:var(--primary)}
+.istep{width:20px;height:20px;border-radius:50%;border:2px solid #c5ccd6;display:grid;place-items:center;flex:none}
+.istep.ok{background:var(--good);border-color:var(--good);color:#fff}
+.istep.wip{border-color:#d69e2e;background:#fff8e8}
 </style>
 </head>
 <body>
@@ -507,7 +582,7 @@ const ICONS = {
   swap:'M7 7h13l-4-4M17 17H4l4 4', merge:'M6 3v6a6 6 0 0 0 6 6h6M15 12l3 3-3 3M6 21v-6', image:'M3 4h18v16H3zM3 16l5-5 5 5 3-3 5 5M15 9h.01',
   ban:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M5.6 5.6l12.8 12.8', alert:'M12 3 2 20h20zM12 10v4M12 17h.01', tag:'M3 3h8l10 10-8 8L3 11zM7.5 7.5h.01',
   flame:'M12 22a7 7 0 0 0 7-7c0-4-3-6-4-10-2 2-3 4-3 6-1-1-2-2-2-4-2 2-5 5-5 8a7 7 0 0 0 7 7z', rect:'M3 8h18v8H3z', clock:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M12 7v5l3 2',
-  user:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21a8 8 0 0 1 16 0', arrow:'M5 12h14M13 6l6 6-6 6', dot:'M12 12h.01'
+  user:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21a8 8 0 0 1 16 0', plug:'M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4', back:'M15 18l-6-6 6-6', arrow:'M5 12h14M13 6l6 6-6 6', dot:'M12 12h.01'
 };
 function ic(name, size, sw){ const z = size || 16; return '<svg class="i" width="' + z + '" height="' + z + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (sw || 1.8) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (ICONS[name] || ICONS.dot) + '"/></svg>'; }
 let sd = 11;
@@ -592,7 +667,7 @@ function makeEvent(cid, t, type, extra){
     case 'call_out': text = 'Outbound call · ' + (meta.duration || (Math.floor(between(1,9)) + 'm ' + Math.floor(between(10,59)) + 's')) + ' · ' + (meta.outcome || pick(['Interested','Left voicemail','Booked appointment','Call back later'])); break;
     case 'call_in': meta.body = meta.body || 'Hi, calling about the townhomes, please call me back.'; text = 'Missed call · auto text sent · voicemail: "' + meta.body + '"'; break;
     case 'note': meta.body = meta.body || pick(['Prefers an end unit.','Wants to bring parents to the next showing.','Pre-approved with their bank.','Comparing with another project in Willoughby.','Selling their current home in spring.']); text = meta.body; break;
-    case 'form': text = 'Submitted registration form on ' + site; break;
+    case 'form': text = meta.body || 'Submitted registration form on ' + site; break;
     case 'filtered': text = meta.body || 'Click filtered: security scanner opened every link within 2 seconds'; break;
     default: text = meta.body || type;
   }
@@ -767,7 +842,7 @@ const C = id => S.contacts.find(c => c.id === id);
 const eventsOf = cid => S.events.filter(e => e.cid === cid).sort((a,b) => b.t - a.t);
 const lastActivity = cid => { let m = 0; for (const e of S.events) if (e.cid === cid && e.t > m) m = e.t; return m; };
 function scoreMap(){ const m = {}, cut = now() - 14*DAY; for (const e of S.events){ if (e.t < cut) continue; const w = WEIGHTS[e.type]; if (!w) continue; m[e.cid] = (m[e.cid]||0) + w*(1 - (now()-e.t)/(14*DAY)*0.5); } for (const k in m) m[k] = Math.min(100, Math.round(m[k]*2.6)); return m; }
-function addEvent(cid, type, extra, t){ const e = makeEvent(cid, t || now(), type, extra); if (STAFF_TYPES.includes(type)) e.by = (extra && extra.by) || ME; S.events.push(e); return e; }
+function addEvent(cid, type, extra, t){ const e = makeEvent(cid, t || now(), type, extra); if (STAFF_TYPES.includes(type)) e.by = (extra && extra.by) || ME; S.events.push(e); wfEvent(e); return e; }
 function canSend(c, ch){ if (!c || NOSEND.includes(c.stage) || c.unsub) return false; if (ch==='sms' && !c.phone) return false; if (ch==='email' && !c.email) return false; return true; }
 function unitTotal(u){ return u.price + (u.upgrades||[]).reduce((s,id) => s + (UPGRADES.find(x => x.id===id)||{price:0}).price, 0); }
 function fill(tpl, c){ const p = c ? proj(c.projects[0]) : PROJECTS[0]; return String(tpl).replace(/\{first_name\}/g, c ? c.first : 'there').replace(/\{project\}/g, p.name); }
@@ -816,12 +891,12 @@ const NAV = [
   {g:'Sales', items:[['contacts','Leads & contacts','users'],['pipeline','Pipeline','pipeline'],['projects','Projects','building'],['worksheets','Worksheets','sheet'],['realtors','Realtors','realtor'],['contracts','Contracts','contract'],['deposits','Deposits','dollar']]},
   {g:'Marketing', items:[['campaigns','Campaigns','send'],['drips','AI drips','sparkle'],['templates','Templates','template']]},
   {g:'Inventory and insights', items:[['inventory','Units & pricing','grid'],['reports','Reports','chart'],['kiosk','Check-in kiosk','tablet']]},
-  {g:'Setup', items:[['automations','Automations','bolt'],['migration','Data migration','upload'],['settings','Settings','sliders']]}
+  {g:'Setup', items:[['automations','Automations','bolt'],['integrations','Integrations','plug'],['migration','Data migration','upload'],['settings','Settings','sliders']]}
 ];
-const TITLES = {worksheets:'Worksheets', kiosk:'Check-in kiosk', tasks:'Tasks & calendar', projects:'Projects', project:'Projects', realtors:'Realtors', deposits:'Deposits', templates:'Templates', automations:'Automations', migration:'Data migration', dashboard:'Home', activity:'Live activity', inbox:'Inbox', contacts:'Leads & contacts', contact:'Leads & contacts', pipeline:'Pipeline', contracts:'Contracts', campaigns:'Campaigns', drips:'AI drips', inventory:'Units & pricing', reports:'Reports', settings:'Settings'};
+const TITLES = {integrations:'Integrations', integration:'Integrations', flow:'Automations', worksheets:'Worksheets', kiosk:'Check-in kiosk', tasks:'Tasks & calendar', projects:'Projects', project:'Projects', realtors:'Realtors', deposits:'Deposits', templates:'Templates', automations:'Automations', migration:'Data migration', dashboard:'Home', activity:'Live activity', inbox:'Inbox', contacts:'Leads & contacts', contact:'Leads & contacts', pipeline:'Pipeline', contracts:'Contracts', campaigns:'Campaigns', drips:'AI drips', inventory:'Units & pricing', reports:'Reports', settings:'Settings'};
 function renderSide(){
   const sm = scoreMap(), hot = S.contacts.filter(c => (sm[c.id]||0) >= HOT && !NOSEND.includes(c.stage)).length, un = convList().filter(x => x.unread).length;
-  const cur = U.route === 'contact' ? 'contacts' : U.route === 'project' ? 'projects' : U.route, td = S.tasks.filter(t => !t.done && t.owner === ME && t.due <= endOfToday()).length;
+  const cur = U.route === 'contact' ? 'contacts' : U.route === 'project' ? 'projects' : U.route === 'flow' ? 'automations' : U.route === 'integration' ? 'integrations' : U.route, td = S.tasks.filter(t => !t.done && t.owner === ME && t.due <= endOfToday()).length;
   $('#sb').innerHTML = '<div class="brand"><div class="logo">P</div><div><b>Paddington</b><small>Properties CRM</small></div></div><nav>' +
     NAV.map(s => '<div class="grp">' + s.g + '</div>' + s.items.map(n => '<a href="#/' + n[0] + '" class="' + (cur===n[0] ? 'on' : '') + '"><span class="ic">' + ic(n[2], 18) + '</span>' + n[1] + (['worksheets','kiosk'].includes(n[0]) ? '<span class="badge new">New</span>' : '') + (n[0]==='activity' && hot ? '<span class="badge">' + hot + '</span>' : '') + (n[0]==='inbox' && un ? '<span class="badge blue">' + un + '</span>' : '') + (n[0]==='tasks' && td ? '<span class="badge">' + td + '</span>' : '') + '</a>').join('')).join('') +
     '</nav><div class="foot">Prototype with sample data.<br>Changes save in this browser only.</div>';
@@ -1357,13 +1432,13 @@ function mTpl(id){
 /* ================= extras: automations ================= */
 function swb(on, k){ return '<button class="sw ' + (on ? 'on' : '') + '" data-a="auto-toggle" data-k="' + k + '" aria-label="Turn on or off"></button>'; }
 function autoCard(k, title, desc, body){ const o = S.auto[k]; return '<div class="card acard' + (o && !o.on ? ' off' : '') + '"><div class="ch"><div class="grow"><h3>' + title + '</h3><div class="small muted" style="margin-top:3px">' + desc + '</div></div>' + (o ? swb(o.on, k) : '') + '</div>' + (body ? '<div class="cb">' + body + '</div>' : '') + '</div>'; }
-function vAutomations(){
+function vRules(){
   const route = '<div class="tw"><table class="mx"><thead><tr><th>Project</th>' + USERS.slice(1).map(u => '<th>' + esc(u.name) + '</th>').join('') + '</tr></thead><tbody>' + PROJECTS.map(p => '<tr><td>' + esc(p.name) + '</td>' + USERS.slice(1).map(u => '<td><input type="checkbox" data-a="route-chk" data-p="' + p.id + '" data-u="' + u.id + '" ' + ((S.auto.routing.map[p.id]||[]).includes(u.id) ? 'checked' : '') + '></td>').join('') + '</tr>').join('') + '</tbody></table></div>';
   return '<div class="ph"><span class="small muted">Rules that run on their own. Every change is recorded in Settings › Audit log.</span></div><div class="comps c11" style="align-items:start"><div>' +
     autoCard('routing', 'Lead routing', 'New leads are shared round robin between the salespeople ticked for their project.', route) +
     autoCard('speed', 'Speed-to-lead', 'Creates a call task for the owner as soon as a new lead arrives.', '<div class="inl">Call within <input type="number" id="auto-speed" min="1" value="' + S.auto.speed.minutes + '"> minutes</div>') +
     autoCard('hot', 'Hot lead alerts', 'Notifies the lead owner when a buyer\'s engagement score crosses the threshold.', '<div class="inl">Alert at score <input type="number" id="auto-hot" min="5" max="100" value="' + S.auto.hot.threshold + '"></div><div class="check" style="margin-top:8px"><input type="checkbox" data-a="auto-hot-mgr" ' + (S.auto.hot.manager ? 'checked' : '') + '> Also notify the sales manager</div>') +
-    autoCard('stop', 'Stop drips on reply or booking', 'A buyer who replies, books an appointment, or becomes DND, Reserved or Purchased leaves every drip.') +
+    autoCard('stop', 'Stop drips on reply or booking', 'A buyer who replies, books an appointment, goes under contract, or is marked do-not-contact leaves every drip.') +
     '</div><div>' +
     autoCard('textback', 'Missed-call text-back', 'When a call is missed, the caller gets this text right away and the voicemail is transcribed onto their timeline.', '<textarea id="auto-textback" class="ta">' + esc(S.auto.textback.msg) + '</textarea>') +
     autoCard('deposit', 'Deposit reminders', 'Emails and texts the buyer before each deposit is due.', '<div class="inl">Send <input type="number" id="auto-dep" min="1" value="' + S.auto.deposit.days + '"> days before the due date</div>') +
@@ -1398,7 +1473,7 @@ function vSettings(){
     '<div class="card"><div class="ch"><h3>Permissions by role</h3></div><div class="tw"><table class="mx"><thead><tr><th>Permission</th><th>Admin</th><th>Sales manager</th><th>Sales</th></tr></thead><tbody>' + PERMS.map(p => '<tr><td>' + esc(p[0]) + '</td>' + [1,2,3].map(i => '<td>' + (p[i] ? '<span style="color:var(--good)">' + ic('check') + '</span>' : '<span class="muted">·</span>') + '</td>').join('') + '</tr>').join('') + '</tbody></table></div><div class="tfoot">Sales users can edit and message only the leads they own.</div></div></div>';
   if (U.stab === 'comms'){ const tw = S.integrations.find(i => i.id === 'twilio'); body = '<div class="comps c11"><div class="card"><div class="ch"><h3>Phone numbers (Twilio)</h3><span class="pill ' + tw.tone + ' r">' + esc(tw.status) + '</span></div><div class="tw"><table><thead><tr><th>Number</th><th>Used by</th><th>Routing</th></tr></thead><tbody>' + [['+1 604 555 0100','Main sales line','Rings all sales · missed-call text-back'],['+1 604 555 0101','Jordan Kim','Direct line'],['+1 604 555 0102','Sam Patel','Direct line'],['+1 604 555 0103','Riley Chen','Direct line']].map(r => '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td><td class="small muted">' + r[2] + '</td></tr>').join('') + '</tbody></table></div><div class="tfoot">Sample numbers. Real numbers are bought in Paddington\'s own Twilio account.</div></div>' +
     '<div class="card"><div class="ch"><h3>Email sending (Amazon SES)</h3><span class="pill good r">Connected</span></div><div class="cb">' + kv('Sending domain', 'mail.paddingtonproperties.ca') + kv('From name', 'Paddington Properties') + kv('Reply-to', esc(COMPANY.email)) + kv('SPF', '<span class="pill good">Verified</span>') + kv('DKIM', '<span class="pill good">Verified</span>') + kv('DMARC', '<span class="pill warn">Pending DNS update</span>') + kv('Unsubscribe link', 'Added to every email automatically') + '</div></div></div>'; }
-  if (U.stab === 'integrations') body = '<div class="int">' + S.integrations.map(i => '<div class="card"><div class="cb"><b>' + esc(i.name) + '</b><div style="margin:6px 0"><span class="pill ' + i.tone + '">' + esc(i.status) + '</span></div><div class="small muted">' + esc(i.desc) + '</div><button class="btn sm" style="margin-top:10px" data-a="int-toggle" data-id="' + i.id + '">' + (i.tone === 'good' ? 'Manage' : 'Mark connected (demo)') + '</button></div></div>').join('') + '</div><div class="note" style="margin-top:12px">Meta app review, Twilio sender registration and DocuSign go-live review are submitted in week 1, because each approval can take weeks.</div>' +
+  if (U.stab === 'integrations') body = vIntegrations(); else if (false) body = '<div class="int">' + S.integrations.map(i => '<div class="card"><div class="cb"><b>' + esc(i.name) + '</b><div style="margin:6px 0"><span class="pill ' + i.tone + '">' + esc(i.status) + '</span></div><div class="small muted">' + esc(i.desc) + '</div><button class="btn sm" style="margin-top:10px" data-a="int-toggle" data-id="' + i.id + '">' + (i.tone === 'good' ? 'Manage' : 'Mark connected (demo)') + '</button></div></div>').join('') + '</div><div class="note" style="margin-top:12px">Meta app review, Twilio sender registration and DocuSign go-live review are submitted in week 1, because each approval can take weeks.</div>' +
     '<div class="card" style="margin-top:12px"><div class="ch"><h3>Website tracking script</h3></div><div class="cb"><p class="small muted" style="margin-top:0">Paste once on each project page. Visits are tied to a known lead when they arrive from a tracked email or text link, or fill in a form.</p><pre class="code">&lt;script async src="https://crm.paddingtonproperties.ca/t.js"\n  data-project="regent-place"&gt;&lt;/script&gt;</pre></div></div>';
   if (U.stab === 'consent'){ const cc = countBy(S.contacts, c => c.unsub ? 'Unsubscribed' : c.consent.type); body = '<div class="comps k4">' + kp('Express consent', cc.Express || 0, '', 'good') + kp('Implied consent', cc.Implied || 0, 'Expires after 2 years without activity') + kp('No consent', cc.None || 0, 'Cannot be emailed or texted') + kp('Unsubscribed', cc.Unsubscribed || 0, '', 'bad') + '</div><div class="card"><div class="cb small muted">Every contact stores consent type, source and date. Campaigns and drips skip anyone without valid consent, marked DND or Spam, or unsubscribed. Every email carries an unsubscribe link, and texting STOP opts a number out automatically. Changes to consent are logged on the contact\'s timeline.</div></div>'; }
   if (U.stab === 'audit'){ const rows = S.audit.map(a => ({t:a.t, by:a.by, text:a.text, cid:null})).concat(S.events.filter(e => e.by).map(e => ({t:e.t, by:e.by, text:e.text, cid:e.cid}))).sort((a,b) => b.t - a.t).slice(0,80); body = '<div class="card"><div class="tw"><table><thead><tr><th>When</th><th>User</th><th>Action</th><th>Record</th></tr></thead><tbody>' + rows.map(r => { const c = r.cid ? C(r.cid) : null; return '<tr><td class="small muted">' + fmtDate(r.t) + ' ' + fmtTime(r.t) + '</td><td>' + esc(user(r.by).name) + '</td><td class="ell" style="max-width:520px">' + esc(r.text) + '</td><td>' + (c ? '<a data-a="open-contact" data-id="' + c.id + '">' + esc(fullName(c)) + '</a>' : '<span class="muted">Settings</span>') + '</td></tr>'; }).join('') + '</tbody></table></div><div class="tfoot">Showing the latest 80 actions</div></div>'; }
@@ -1462,14 +1537,697 @@ function vKiosk(){
     '<button class="go" data-a="k-submit">Check in</button></div></div>';
 }
 
-const VIEWS = {worksheets:vWorksheets, kiosk:vKiosk, tasks:vTasks, projects:vProjects, project:vProject, realtors:vRealtors, deposits:vDeposits, templates:vTemplates, automations:vAutomations, migration:vMigration, dashboard:vDashboard, contacts:vContacts, contact:vContact, pipeline:vPipeline, activity:vActivity, inbox:vInbox, campaigns:vCampaigns, drips:vDrips, inventory:vInventory, contracts:vContracts, reports:vReports, settings:vSettings};
+/* ================= Workflows: a Zapier-style automation builder and engine =================
+   A workflow is a trigger plus a list of steps. Steps are actions, delays, filters, or paths
+   (if/else branches, always last). Triggers fire from CRM events (wfEvent, called by addEvent)
+   and from the scheduler (wfTick). Every run is logged step by step. */
+const WAPPS = {
+  crm:{name:'Paddington CRM', color:'#1f2f3d', ic:'home'}, meta:{name:'Meta Lead Ads', color:'#1877f2', ic:'users'},
+  kiosk:{name:'Check-in kiosk', color:'#b8893a', ic:'tablet'}, twilio:{name:'Twilio texts and calls', color:'#d6243b', ic:'message'},
+  email:{name:'Email', color:'#2b5f8a', ic:'mail'}, calendar:{name:'Calendar', color:'#1f7a4d', ic:'calendar'},
+  docusign:{name:'DocuSign', color:'#8a6a00', ic:'contract'}, schedule:{name:'Schedule', color:'#6b46c1', ic:'clock'},
+  logic:{name:'Logic', color:'#5b6576', ic:'filter'}, slack:{name:'Slack', color:'#4a154b', ic:'message'},
+  webhook:{name:'Webhooks', color:'#0f766e', ic:'globe'}, ai:{name:'AI assistant', color:'#5b3aa8', ic:'sparkle'},
+  whatsapp:{name:'WhatsApp Business', color:'#25d366', ic:'message'}, mailchimp:{name:'Mailchimp', color:'#c9a100', ic:'send'}
+};
+const F = {
+  project:{k:'project', label:'Project', type:'project'}, source:{k:'source', label:'Lead source', type:'source'},
+  toLead:{k:'to', label:'Send to', type:'select', options:['Lead','Lead owner','Realtor'], def:'Lead'},
+  body:{k:'body', label:'Message', type:'textarea', req:true, merge:true}, subject:{k:'subject', label:'Subject', type:'text', req:true, merge:true}
+};
+const WTRIG = {
+  lead_created:{app:'crm', label:'New lead created', desc:'A lead is added from any source', fields:[F.project, F.source]},
+  meta_lead:{app:'meta', label:'New Meta lead form', desc:'Someone fills in a Meta (Facebook or Instagram) lead form', fields:[F.project]},
+  kiosk_checkin:{app:'kiosk', label:'Walk-in checked in', desc:'A visitor checks in on the presentation centre iPad', fields:[F.project]},
+  form_submitted:{app:'crm', label:'Website form submitted', desc:'A registration form on a project site', fields:[F.project]},
+  stage_changed:{app:'crm', label:'Lead stage changed', desc:'A buyer moves to a stage', fields:[{k:'stage', label:'Moved to', type:'stage'}]},
+  rating_changed:{app:'crm', label:'Rating changed', desc:'A buyer gets a new A to D rating', fields:[{k:'rating', label:'New rating', type:'rating'}]},
+  tag_added:{app:'crm', label:'Tag added', desc:'A tag is added to a contact', fields:[{k:'tag', label:'Tag', type:'tag'}]},
+  hot_lead:{app:'crm', label:'Lead became hot', desc:'Engagement score crosses the hot threshold', fields:[]},
+  text_received:{app:'twilio', label:'Text received', desc:'A lead replies by text', fields:[]},
+  whatsapp_received:{app:'whatsapp', label:'WhatsApp message received', desc:'A buyer messages your WhatsApp Business number', fields:[]},
+  missed_call:{app:'twilio', label:'Missed call', desc:'An inbound call goes unanswered', fields:[]},
+  appt_booked:{app:'calendar', label:'Appointment booked', desc:'A showing, visit or call is booked', fields:[]},
+  appt_completed:{app:'calendar', label:'Appointment completed', desc:'An appointment is marked completed', fields:[]},
+  contract_sent:{app:'docusign', label:'Envelope sent', desc:'A contract goes out for signature', fields:[]},
+  purchaser_signed:{app:'docusign', label:'Purchaser signed', desc:'The purchaser signs; Paddington still has to countersign', fields:[]},
+  contract_executed:{app:'docusign', label:'Contract fully executed', desc:'Both sides signed; the 7-day rescission starts', fields:[]},
+  rescission_ended:{app:'docusign', label:'Rescission period ended', desc:'7 days passed with no rescission notice; the deal is firm', fields:[]},
+  contract_rescinded:{app:'docusign', label:'Rescission notice recorded', desc:'The purchaser cancelled within 7 days', fields:[]},
+  deposit_due:{app:'crm', label:'Deposit due soon', desc:'A deposit falls due within some days', fields:[{k:'days', label:'Days before due', type:'number', def:7}]},
+  deposit_received:{app:'crm', label:'Deposit received', desc:'A deposit is marked received in trust', fields:[]},
+  no_activity:{app:'schedule', label:'No activity for a while', desc:'Checks every morning for quiet buyers', fields:[{k:'days', label:'Days with no activity', type:'number', def:45}]}
+};
+const WACT = {
+  send_text:{app:'twilio', label:'Send text message', fields:[F.toLead, F.body]},
+  send_email:{app:'email', label:'Send email', fields:[F.toLead, F.subject, F.body]},
+  create_task:{app:'crm', icon:'check', label:'Create task', fields:[{k:'title', label:'Task', type:'text', req:true, merge:true}, {k:'due', label:'Due in', type:'number', def:1}, {k:'unit', label:'Unit', type:'select', options:['minutes','hours','days'], def:'hours'}, {k:'assign', label:'Assign to', type:'user', def:'owner'}]},
+  set_stage:{app:'crm', icon:'pipeline', label:'Change stage', fields:[{k:'stage', label:'Stage', type:'stage', req:true}]},
+  set_rating:{app:'crm', icon:'chart', label:'Set rating', fields:[{k:'rating', label:'Rating', type:'rating', req:true}]},
+  assign_owner:{app:'crm', icon:'user', label:'Assign lead owner', fields:[{k:'assign', label:'Owner', type:'user', def:'round'}]},
+  add_tag:{app:'crm', icon:'tag', label:'Add tag', fields:[{k:'tag', label:'Tag', type:'tag', req:true}]},
+  enroll_drip:{app:'crm', icon:'sparkle', label:'Add to AI drip', fields:[{k:'drip', label:'Drip', type:'drip', req:true}]},
+  notify_team:{app:'crm', icon:'bell', label:'Notify team', fields:[{k:'who', label:'Notify', type:'select', options:['Lead owner','Sales manager','Everyone'], def:'Lead owner'}, {k:'message', label:'Message', type:'text', req:true, merge:true}]},
+  ai_draft:{app:'ai', label:'Draft a reply with AI', fields:[{k:'goal', label:'What should the reply do?', type:'text', req:true}]},
+  send_whatsapp:{app:'whatsapp', label:'Send WhatsApp template', fields:[{k:'template', label:'Approved template', type:'select', options:['welcome_new_lead','showing_reminder','new_release_alert'], def:'welcome_new_lead'}]},
+  mailchimp_add:{app:'mailchimp', label:'Add to Mailchimp audience', fields:[{k:'audience', label:'Audience', type:'project'}]},
+  slack_post:{app:'slack', label:'Post to a Slack channel', fields:[{k:'channel', label:'Channel', type:'text', def:'#sales', req:true}, {k:'message', label:'Message', type:'text', req:true, merge:true}]},
+  webhook_post:{app:'webhook', label:'Send webhook (POST)', fields:[{k:'url', label:'URL', type:'text', req:true}]}
+};
+const WCOND_FIELDS = {stage:'Stage', rating:'Rating', project:'Project', source:'Lead source', score:'Engagement score', tag:'Tag', type:'Contact type', owner:'Lead owner'};
+const MERGE = ['{first_name}','{last_name}','{project}','{owner_name}','{unit}','{stage}'];
+
+function wfFill(t, c, extra){
+  const k = extra && extra.kid ? S.contracts.find(x => x.id === extra.kid) : c ? S.contracts.filter(x => x.cid === c.id).sort((a,b) => b.updated - a.updated)[0] : null;
+  const u = k ? S.units.find(x => x.id === k.unit) : null;
+  return String(t || '').replace(/\{first_name\}/g, c ? c.first : 'there').replace(/\{last_name\}/g, c ? c.last : '').replace(/\{project\}/g, c ? proj(c.projects[0]).name : 'Paddington')
+    .replace(/\{owner_name\}/g, c ? user(c.owner).name : '').replace(/\{unit\}/g, u ? proj(u.project).name + ' ' + u.label : 'your home').replace(/\{stage\}/g, c ? c.stage : '');
+}
+function wfStepDef(s){ return s.kind === 'action' ? WACT[s.type] : null; }
+function wfSteps(f, bid){ if (!bid) return f.steps; for (const s of f.steps) if (s.kind === 'paths') for (const b of s.branches) if (b.id === bid) return b.steps; return null; }
+function wfFind(f, sid){
+  for (const s of f.steps){ if (s.id === sid) return s; if (s.kind === 'paths') for (const b of s.branches){ const x = b.steps.find(y => y.id === sid); if (x) return x; } }
+  return null;
+}
+function wfFindList(f, sid){
+  if (f.steps.some(s => s.id === sid)) return f.steps;
+  for (const s of f.steps) if (s.kind === 'paths') for (const b of s.branches) if (b.steps.some(y => y.id === sid)) return b.steps;
+  return null;
+}
+function wfStepTitle(s){
+  if (s.kind === 'wait'){ const n = +s.cfg.amount || 1, u = s.cfg.unit || 'hours'; return 'Delay for ' + n + ' ' + (n === 1 ? u.replace(/s$/, '') : u); }
+  if (s.kind === 'filter') return 'Only continue if';
+  if (s.kind === 'paths') return 'Paths: ' + s.branches.length + ' branches';
+  const d = wfStepDef(s); return d ? d.label : 'Choose an action';
+}
+function wfCondText(c){
+  if (!c || c.field === 'any') return 'Everyone else';
+  const v = c.field === 'owner' ? user(c.value).name : c.field === 'project' ? proj(c.value).name : c.value;
+  return WCOND_FIELDS[c.field] + ' ' + (c.op || 'is') + ' ' + (v || '…');
+}
+function wfStepSummary(s){
+  const c = s.cfg || {};
+  if (s.kind === 'wait') return c.business ? 'Then wait for business hours, 9 AM to 7 PM' : 'Runs later, then continues';
+  if (s.kind === 'filter') return wfCondText(c);
+  if (s.kind === 'paths') return s.branches.map(b => b.name).join(' · ');
+  if (s.type === 'send_text' || s.type === 'send_email') return (c.to || 'Lead') + ': ' + (c.subject || c.body || '').slice(0, 60);
+  if (s.type === 'create_task') return (c.title || '') + ' · due in ' + (c.due || 1) + ' ' + (c.unit || 'hours');
+  if (s.type === 'set_stage') return c.stage || '';
+  if (s.type === 'set_rating') return c.rating ? c.rating + ' · ' + RATINGS[c.rating] : '';
+  if (s.type === 'enroll_drip'){ const d = S.drips.find(x => x.id === c.drip); return d ? d.name : ''; }
+  if (s.type === 'notify_team') return (c.who || 'Lead owner') + ': ' + (c.message || '');
+  if (s.type === 'slack_post') return (c.channel || '') + ': ' + (c.message || '');
+  if (s.type === 'webhook_post') return c.url || '';
+  if (s.type === 'assign_owner') return c.assign === 'round' || !c.assign ? 'Round robin for the project' : user(c.assign).name;
+  if (s.type === 'add_tag') return c.tag || '';
+  if (s.type === 'ai_draft') return c.goal || '';
+  return '';
+}
+function wfStepOk(s){
+  if (s.kind === 'wait') return +s.cfg.amount > 0;
+  if (s.kind === 'filter') return !!(s.cfg.field && (s.cfg.value || s.cfg.field === 'any'));
+  if (s.kind === 'paths') return s.branches.length > 1 && s.branches.every(b => b.steps.length && b.steps.every(wfStepOk));
+  const d = wfStepDef(s); if (!d) return false;
+  return d.fields.every(f => !f.req || String(s.cfg[f.k] || '').trim());
+}
+function wfOk(f){ return !!WTRIG[f.trigger.type] && f.steps.length > 0 && f.steps.every(wfStepOk); }
+
+/* ---------- engine ---------- */
+let WF_DEPTH = 0;
+function wfCond(cond, c){
+  if (!cond || cond.field === 'any') return true;
+  if (!c) return false;
+  const sm = scoreMap(), op = cond.op || 'is', v = cond.value;
+  let have;
+  switch (cond.field){
+    case 'stage': have = c.stage; break; case 'rating': have = c.rating; break; case 'project': have = c.projects; break;
+    case 'source': have = c.source; break; case 'tag': have = c.tags; break; case 'type': have = c.type || 'Buyer'; break;
+    case 'owner': have = c.owner; break; case 'score': have = sm[c.id] || 0; break;
+  }
+  if (op === 'at least') return +have >= +v;
+  const list = String(v || '').split(',').map(x => x.trim()).filter(Boolean);
+  const hit = Array.isArray(have) ? have.some(x => list.includes(x)) : list.includes(String(have));
+  return op === 'is not' ? !hit : hit;
+}
+function wfTrigMatch(f, ctx){
+  const c = C(ctx.cid), cfg = f.trigger.cfg || {};
+  if (cfg.project && c && !c.projects.includes(cfg.project)) return false;
+  if (cfg.source && c && c.source !== cfg.source) return false;
+  if (cfg.stage && ctx.stage !== cfg.stage) return false;
+  if (cfg.rating && ctx.rating !== cfg.rating) return false;
+  if (cfg.tag && ctx.tag !== cfg.tag) return false;
+  return true;
+}
+function wfFire(type, ctx){
+  if (!S || !S.flows || WF_DEPTH > 0) return;
+  S.flows.filter(f => f.on && f.status === 'live' && f.trigger.type === type && wfTrigMatch(f, ctx)).forEach(f => wfStart(f, ctx, false));
+}
+function wfStart(f, ctx, test){
+  const run = {id:uid('r'), t:now(), cid:ctx.cid || '', test:!!test, status:'Running', log:[{label:'1. ' + WTRIG[f.trigger.type].label, status:'ok', text:ctx.why || 'Triggered', t:now()}], kid:ctx.kid || ''};
+  f.runs.unshift(run); f.runs = f.runs.slice(0, 60);
+  wfExec(f, run, f.steps, 0, '');
+  return run;
+}
+function wfFinish(run){ if (run.status === 'Running') run.status = run.log.some(l => l.status === 'error') ? 'Error' : 'Success'; }
+function wfExec(f, run, steps, i, bid){
+  WF_DEPTH++;
+  try {
+    for (; i < steps.length; i++){
+      const s = steps[i], c = C(run.cid), n = (bid ? '' : (i + 2) + '. ');
+      if (s.kind === 'wait'){
+        const ms = (+s.cfg.amount || 1) * ({minutes:60e3, hours:3600e3, days:DAY}[s.cfg.unit] || 3600e3);
+        if (run.test){ run.log.push({label:n + wfStepTitle(s), status:'ok', text:'Skipped during a test run', t:now()}); continue; }
+        S.wfQueue.push({fid:f.id, rid:run.id, bid, idx:i + 1, due:now() + ms});
+        run.status = 'Waiting'; run.log.push({label:n + wfStepTitle(s), status:'wait', text:'Continues ' + fmtDay(now() + ms) + ', ' + fmtTime(now() + ms), t:now()});
+        return;
+      }
+      if (s.kind === 'filter'){
+        const ok = wfCond(s.cfg, c); run.log.push({label:n + 'Only continue if ' + wfCondText(s.cfg), status: ok ? 'ok' : 'stop', text: ok ? 'Passed' : 'Did not match. The run stopped here.', t:now()});
+        if (!ok){ run.status = 'Stopped by filter'; return; }
+        continue;
+      }
+      if (s.kind === 'paths'){
+        const hits = s.branches.filter((b, j) => b.cond.field !== 'any' ? wfCond(b.cond, c) : !s.branches.some(o => o !== b && o.cond.field !== 'any' && wfCond(o.cond, c)));
+        run.log.push({label:n + 'Paths', status:'ok', text: hits.length ? 'Took ' + hits.map(b => b.name).join(' and ') : 'No path matched', t:now()});
+        hits.forEach(b => wfExec(f, run, b.steps, 0, b.id));
+        wfFinish(run); return;
+      }
+      const res = wfDo(s, c, run);
+      run.log.push({label:(bid ? '↳ ' : n) + wfStepTitle(s), status:res.status, text:res.text, t:now()});
+    }
+    if (!bid) wfFinish(run);
+  } finally { WF_DEPTH--; }
+}
+const WF_INT = {twilio:'twilio', whatsapp:'whatsapp', mailchimp:'mailchimp', slack:'slack', email:'ses', webhook:'webhooks'};
+function wfAppReady(app){ const k = WF_INT[app]; return !k || typeof intOn !== 'function' || S.ints && S.ints[k] && S.ints[k].status !== 'off'; }
+function wfDo(s, c, run){
+  const cfg = s.cfg || {}, need = () => ({status:'error', text:'No contact on this run'});
+  const app = (wfStepDef(s) || {}).app; if (app && !wfAppReady(app)) return {status:'error', text:WAPPS[app].name + ' is not connected. Connect it in Integrations.'};
+  try {
+    switch (s.type){
+      case 'send_text': case 'send_email': {
+        if (!c) return need();
+        const to = cfg.to || 'Lead', ch = s.type === 'send_text' ? 'sms' : 'email';
+        if (to === 'Lead'){
+          if (!canSend(c, ch) || c.consent.type === 'None') return {status:'skip', text:'Skipped: ' + fullName(c) + ' has no consent, is do-not-contact, or has no ' + (ch === 'sms' ? 'mobile' : 'email')};
+          if (s.type === 'send_text') addEvent(c.id, 'sms_out', {body:wfFill(cfg.body, c, run), by:c.owner}); else addEvent(c.id, 'email_sent', {subject:wfFill(cfg.subject, c, run), by:c.owner});
+          return {status:'ok', text:(ch === 'sms' ? 'Texted ' + c.phone : 'Emailed ' + c.email) + ': "' + wfFill(ch === 'sms' ? cfg.body : cfg.subject, c, run).slice(0, 80) + '"'};
+        }
+        if (to === 'Realtor'){ const r = C(c.realtor); if (!r) return {status:'skip', text:'Skipped: no realtor on this lead'}; addEvent(r.id, ch === 'sms' ? 'sms_out' : 'email_sent', ch === 'sms' ? {body:wfFill(cfg.body, c, run)} : {subject:wfFill(cfg.subject, c, run)}); return {status:'ok', text:'Sent to realtor ' + fullName(r)}; }
+        notify(c.id, wfFill(cfg.subject || cfg.body, c, run)); return {status:'ok', text:'Sent to ' + user(c.owner).name};
+      }
+      case 'create_task': {
+        if (!c) return need();
+        const due = now() + (+cfg.due || 1) * ({minutes:60e3, hours:3600e3, days:DAY}[cfg.unit] || 3600e3), owner = !cfg.assign || cfg.assign === 'owner' ? c.owner : cfg.assign;
+        S.tasks.push({id:uid('t'), cid:c.id, title:wfFill(cfg.title, c, run), due, done:false, owner});
+        return {status:'ok', text:'Task for ' + user(owner).name + ', due ' + fmtDay(due) + ' ' + fmtTime(due)};
+      }
+      case 'set_stage': { if (!c) return need(); const old = c.stage; c.stage = cfg.stage; addEvent(c.id, 'stage', {body:'Stage changed from ' + old + ' to ' + cfg.stage + ' by a workflow'}); return {status:'ok', text:old + ' → ' + cfg.stage}; }
+      case 'set_rating': { if (!c) return need(); c.rating = cfg.rating; addEvent(c.id, 'edit', {body:'Rating set to ' + cfg.rating + ' by a workflow'}); return {status:'ok', text:'Rating ' + cfg.rating}; }
+      case 'assign_owner': {
+        if (!c) return need();
+        let o = cfg.assign;
+        if (!o || o === 'round'){ const pool = (S.auto.routing.map[c.projects[0]] || []).length ? S.auto.routing.map[c.projects[0]] : USERS.slice(1).map(u => u.id); o = pool[(S.flows.reduce((a,f) => a + f.runs.length, 0)) % pool.length]; }
+        c.owner = o; addEvent(c.id, 'assign', {body:'Assigned to ' + user(o).name + ' by a workflow'}); return {status:'ok', text:'Owner: ' + user(o).name};
+      }
+      case 'add_tag': { if (!c) return need(); if (!c.tags.includes(cfg.tag)) c.tags.push(cfg.tag); return {status:'ok', text:'Tagged "' + cfg.tag + '"'}; }
+      case 'enroll_drip': {
+        if (!c) return need(); const d = S.drips.find(x => x.id === cfg.drip); if (!d) return {status:'error', text:'Drip not found'};
+        if (noSend(c)) return {status:'skip', text:'Skipped: do-not-contact'};
+        c.drips = c.drips || []; if (!c.drips.includes(d.id)){ c.drips.push(d.id); d.enrolled++; } return {status:'ok', text:'Added to "' + d.name + '"'};
+      }
+      case 'notify_team': {
+        const text = wfFill(cfg.message, c, run), who = cfg.who || 'Lead owner';
+        if (c) notify(c.id, text); toast(ic('bolt') + ' ' + esc(text) + '<br><span style="opacity:.8">Workflow notified ' + esc(who === 'Lead owner' && c ? user(c.owner).name : who) + '</span>');
+        return {status:'ok', text:'Notified ' + (who === 'Lead owner' && c ? user(c.owner).name : who === 'Sales manager' ? user('u4').name : 'the whole team')};
+      }
+      case 'ai_draft': { if (!c) return need(); notify(c.id, 'AI draft ready for ' + fullName(c) + ': review before it sends'); return {status:'ok', text:'Draft written ("' + (cfg.goal || '') + '"). Waiting for staff approval in AI drips.'}; }
+      case 'send_whatsapp': { if (!c) return need(); if (noSend(c) || !c.phone) return {status:'skip', text:'Skipped: no WhatsApp opt-in or do-not-contact'}; addEvent(c.id, 'sms_out', {body:'[WhatsApp template: ' + cfg.template + ']'}); return {status:'ok', text:'Sent WhatsApp template "' + cfg.template + '" to ' + c.phone}; }
+      case 'mailchimp_add': { if (!c) return need(); if (noSend(c) || c.consent.type === 'None') return {status:'skip', text:'Skipped: no consent'}; return {status:'ok', text:'Added to "' + proj(cfg.audience || c.projects[0]).name + ' buyers" with tags ' + c.stage + (c.rating ? ', ' + c.rating : '')}; }
+      case 'slack_post': return {status:'ok', text:'Posted to ' + (cfg.channel || '#sales') + ': "' + wfFill(cfg.message, c, run) + '" (simulated)'};
+      case 'webhook_post': return {status:'ok', text:'POST ' + (cfg.url || '') + ' → 200 OK (simulated) with the lead, unit and contract as JSON'};
+    }
+    return {status:'error', text:'This step is not set up yet'};
+  } catch (e){ return {status:'error', text:'Error: ' + e.message}; }
+}
+function wfResume(q){
+  const f = S.flows.find(x => x.id === q.fid), run = f && f.runs.find(r => r.id === q.rid); if (!f || !run) return;
+  const steps = wfSteps(f, q.bid); if (!steps){ run.status = 'Error'; return; }
+  run.status = 'Running'; wfExec(f, run, steps, q.idx, q.bid);
+  if (q.bid) wfFinish(run);
+}
+function wfTick(force){
+  if (!S || !S.flows) return 0;
+  let n = 0;
+  const due = S.wfQueue.filter(q => force || q.due <= now()); S.wfQueue = S.wfQueue.filter(q => !due.includes(q));
+  due.forEach(q => { wfResume(q); n++; });
+  // scheduled triggers
+  S.contracts.forEach(k => {
+    if (k.status !== 'Fully signed' || k._wfFirm) return;
+    const ph = kPhase(k); if (ph.key === 'Firm' || ph.key === 'Completed'){ k._wfFirm = true; wfFire('rescission_ended', {cid:k.cid, kid:k.id, why:k.id + ' passed the 7-day rescission period'}); n++; }
+  });
+  const today = startOfToday();
+  if ((S.wfDaily || 0) < today){
+    S.wfDaily = today;
+    S.flows.filter(f => f.on && f.status === 'live' && f.trigger.type === 'deposit_due').forEach(f => {
+      const days = +f.trigger.cfg.days || 7;
+      S.contracts.forEach(k => k.deposits.forEach((d, i) => { if (!d.received && d.due > now() && d.due < now() + days*DAY && !(d._wf || []).includes(f.id)){ d._wf = (d._wf || []).concat(f.id); wfStart(f, {cid:k.cid, kid:k.id, why:d.label + ' of ' + money(d.amount) + ' due ' + fmtDate(d.due)}, false); n++; } }));
+    });
+    S.flows.filter(f => f.on && f.status === 'live' && f.trigger.type === 'no_activity').forEach(f => {
+      const days = +f.trigger.cfg.days || 45;
+      S.contacts.filter(c => (c.type || 'Buyer') === 'Buyer' && !noSend(c) && !['Closed','Lost'].includes(c.stage) && lastActivity(c.id) < now() - days*DAY && !(c._wf || []).includes(f.id)).slice(0, 5)
+        .forEach(c => { c._wf = (c._wf || []).concat(f.id); wfStart(f, {cid:c.id, why:'No activity for ' + days + '+ days'}, false); n++; });
+    });
+  }
+  return n;
+}
+function wfEvent(e){
+  if (!S || !S.flows || WF_DEPTH > 0) return;
+  const c = C(e.cid), b = String(e.text || '') + ' ' + String((e.meta && e.meta.body) || '');
+  const ctx = {cid:e.cid, why:e.text};
+  switch (e.type){
+    case 'created': wfFire('lead_created', ctx); if (c && c.source === 'Meta ad') wfFire('meta_lead', ctx); break;
+    case 'form': if (/Checked in/i.test(b)) wfFire('kiosk_checkin', ctx); else wfFire('form_submitted', ctx); break;
+    case 'stage': if (c) wfFire('stage_changed', Object.assign(ctx, {stage:c.stage})); break;
+    case 'edit': if (c && /^Rating set to/.test(b)) wfFire('rating_changed', Object.assign(ctx, {rating:c.rating})); break;
+    case 'sms_in': wfFire('text_received', ctx); break;
+    case 'call_in': wfFire('missed_call', ctx); break;
+    case 'appt': if (/completed/i.test(b)) wfFire('appt_completed', ctx); else if (/book/i.test(b)) wfFire('appt_booked', ctx); break;
+    case 'contract': {
+      const kid = (b.match(/K-\d+/) || [])[0]; Object.assign(ctx, {kid});
+      if (/Sent with DocuSign/.test(b)) wfFire('contract_sent', ctx);
+      else if (/signed all documents/.test(b)) wfFire('purchaser_signed', ctx);
+      else if (/countersigned/.test(b)) wfFire('contract_executed', ctx);
+      else if (/rescission notice/i.test(b)) wfFire('contract_rescinded', ctx);
+      else if (/received in trust/.test(b)) wfFire('deposit_received', ctx);
+      break; }
+  }
+}
+
+/* ---------- seed workflows and templates ---------- */
+const sid = () => uid('s');
+const act = (type, cfg) => ({id:sid(), kind:'action', type, cfg:cfg || {}});
+const WTEMPLATES = [
+  {key:'speed', name:'New Meta lead: speed to lead', blurb:'Text in under a minute, call task, escalate if nobody calls', trigger:{type:'meta_lead', cfg:{}}, steps:() => [
+    act('assign_owner', {assign:'round'}),
+    act('send_text', {to:'Lead', body:'Hi {first_name}, thanks for your interest in {project}! This is {owner_name} at Paddington Properties. Want the floor plans and current pricing?'}),
+    act('create_task', {title:'Call {first_name} {last_name} (new Meta lead)', due:15, unit:'minutes', assign:'owner'}),
+    {id:sid(), kind:'wait', cfg:{amount:15, unit:'minutes'}},
+    {id:sid(), kind:'filter', cfg:{field:'stage', op:'is', value:'New'}},
+    act('notify_team', {who:'Sales manager', message:'{first_name} {last_name} ({project}) has not been reached 15 minutes after a Meta lead form'})]},
+  {key:'walkin', name:'Walk-in follow-up', blurb:'Thank-you text, floor plans next day, then split by rating', trigger:{type:'kiosk_checkin', cfg:{}}, steps:() => [
+    act('send_text', {to:'Lead', body:'Thanks for visiting {project} today, {first_name}! Any questions, just reply here. {owner_name}'}),
+    {id:sid(), kind:'wait', cfg:{amount:1, unit:'days', business:true}},
+    act('send_email', {to:'Lead', subject:'Your {project} floor plans and pricing', body:'Hi {first_name}, great to meet you at the presentation centre. Here are the floor plans and current pricing.'}),
+    {id:sid(), kind:'paths', branches:[
+      {id:uid('b'), name:'Ready soon (A or B)', cond:{field:'rating', op:'is', value:'A, B'}, steps:[act('create_task', {title:'Book a second showing with {first_name}', due:2, unit:'days', assign:'owner'})]},
+      {id:uid('b'), name:'Everyone else', cond:{field:'any'}, steps:[act('enroll_drip', {drip:'d1'})]}]}]},
+  {key:'countersign', name:'Purchaser signed: countersign today', blurb:'Tell the signing officer and post to #sales', trigger:{type:'purchaser_signed', cfg:{}}, steps:() => [
+    act('notify_team', {who:'Sales manager', message:'{first_name} {last_name} signed {unit}. Please countersign in DocuSign today.'}),
+    act('create_task', {title:'Countersign {unit} for {first_name} {last_name}', due:4, unit:'hours', assign:'u4'}),
+    act('slack_post', {channel:'#sales', message:'Purchaser signed: {unit} ({first_name} {last_name})'})]},
+  {key:'firm', name:'Rescission over: deposit instructions', blurb:'Email deposit instructions, tell the trustee, check it lands', trigger:{type:'rescission_ended', cfg:{}}, steps:() => [
+    act('set_stage', {stage:'Firm'}),
+    act('send_email', {to:'Lead', subject:'Next step for {unit}: your deposit', body:'Hi {first_name}, your rescission period has ended. Here is how to pay your deposit into our lawyer’s trust account.'}),
+    act('webhook_post', {url:'https://trust.vendor-law.example.com/hooks/paddington'}),
+    act('create_task', {title:'Confirm {first_name}’s deposit is in trust', due:7, unit:'days', assign:'owner'})]},
+  {key:'missed', name:'Missed call text-back', blurb:'Text the caller and create a call-back task', trigger:{type:'missed_call', cfg:{}}, steps:() => [
+    act('send_text', {to:'Lead', body:'Hi {first_name}, sorry we missed your call! This is Paddington Properties. How can we help?'}),
+    act('create_task', {title:'Call back {first_name} {last_name}', due:10, unit:'minutes', assign:'owner'})]},
+  {key:'quiet', name:'Re-engage quiet buyers', blurb:'AI drafts a check-in for C and D buyers who went quiet', trigger:{type:'no_activity', cfg:{days:45}}, steps:() => [
+    {id:sid(), kind:'filter', cfg:{field:'rating', op:'is', value:'C, D'}},
+    act('ai_draft', {goal:'Friendly check-in that mentions what is new at their project'}),
+    act('add_tag', {tag:'Re-engaged'})]}
+];
+function wfFromTemplate(t, live){
+  return {id:uid('f'), name:t.name, on:!!live, status: live ? 'live' : 'draft', trigger:JSON.parse(JSON.stringify(t.trigger)), steps:t.steps(), runs:[], created:now(), updated:now(), version: live ? 1 : 0, owner:ME};
+}
+function ensureFlows(){
+  if (S.flows) return;
+  S.flows = WTEMPLATES.map((t, i) => wfFromTemplate(t, i < 5)); S.wfQueue = []; S.wfDaily = startOfToday();
+  S.contracts.forEach(k => { if (k.status === 'Fully signed' && kPhase(k).key !== 'Rescission') k._wfFirm = true; });
+  // a little history so the run log is not empty
+  const pool = S.contacts.filter(c => (c.type || 'Buyer') === 'Buyer' && !noSend(c));
+  S.flows.slice(0, 5).forEach((f, i) => {
+    for (let j = 0; j < [9, 4, 2, 1, 6][i]; j++){
+      const c = pool[(i * 17 + j * 7) % pool.length], t = now() - (j * 19 + i * 5 + 1) * 3600e3;
+      const log = [{label:'1. ' + WTRIG[f.trigger.type].label, status:'ok', text:'Triggered by ' + fullName(c), t}].concat(f.steps.filter(s => s.kind !== 'paths').map((s, n) => ({label:(n + 2) + '. ' + wfStepTitle(s), status: s.kind === 'filter' && j % 3 === 0 ? 'stop' : 'ok', text: s.kind === 'wait' ? 'Waited' : s.kind === 'filter' ? (j % 3 === 0 ? 'Did not match. The run stopped here.' : 'Passed') : 'Done', t:t + n * 60e3})));
+      const cut = log.findIndex(l => l.status === 'stop');
+      f.runs.push({id:uid('r'), t, cid:c.id, test:false, status: cut > -1 ? 'Stopped by filter' : 'Success', log: cut > -1 ? log.slice(0, cut + 1) : log});
+    }
+  });
+}
+
+/* ---------- list page ---------- */
+function wfBadge(app, size, icon){ const a = WAPPS[app] || WAPPS.logic, z = size || 26; return '<span class="wbadge" title="' + esc(a.name) + '" style="background:' + a.color + ';width:' + z + 'px;height:' + z + 'px">' + ic(icon || a.ic, Math.round(z * .58), 2) + '</span>'; }
+function wfApps(f){ const apps = [WTRIG[f.trigger.type].app]; const walk = steps => steps.forEach(s => { const a = s.kind === 'action' ? (wfStepDef(s) || {}).app : 'logic'; if (a && !apps.includes(a)) apps.push(a); if (s.kind === 'paths') s.branches.forEach(b => walk(b.steps)); }); walk(f.steps); return apps; }
+function vAutomations(){
+  ensureFlows();
+  const tab = U.autoTab || 'flows';
+  const tabs = '<div class="ph"><div class="vtabs">' + [['flows','Workflows (' + S.flows.length + ')'],['runs','Run history'],['rules','Built-in rules']].map(t => '<button data-a="auto-tab" data-v="' + t[0] + '" class="' + (tab === t[0] ? 'on' : '') + '">' + t[1] + '</button>').join('') + '</div><span style="flex:1"></span><button class="btn pri" data-a="wf-new-blank">' + ic('plus') + ' Create workflow</button></div>';
+  if (tab === 'rules') return tabs + vRules();
+  const all = S.flows.flatMap(f => f.runs.map(r => ({f, r}))).sort((a,b) => b.r.t - a.r.t);
+  const runPill = s => '<span class="pill ' + ({Success:'good', Waiting:'blue', 'Stopped by filter':'', Error:'bad', Running:'blue'}[s] || '') + '">' + esc(s) + '</span>';
+  if (tab === 'runs') return tabs + '<div class="card"><div class="tw"><table><thead><tr><th>When</th><th>Workflow</th><th>Contact</th><th>Status</th><th>Steps</th></tr></thead><tbody>' +
+    (all.slice(0, 80).map(x => { const c = C(x.r.cid); return '<tr class="click" data-a="wf-open" data-id="' + x.f.id + '" data-run="' + x.r.id + '"><td class="small muted">' + ago(x.r.t) + '</td><td><b>' + esc(x.f.name) + '</b>' + (x.r.test ? ' <span class="pill">Test</span>' : '') + '</td><td>' + (c ? esc(fullName(c)) : '<span class="muted">None</span>') + '</td><td>' + runPill(x.r.status) + '</td><td class="small muted">' + x.r.log.length + '</td></tr>'; }).join('') || '<tr><td colspan="5" class="empty">No runs yet</td></tr>') + '</tbody></table></div></div>';
+  const wk = now() - 7*DAY, w = (S.wfQueue || []).length;
+  const kpis = '<div class="comps k4">' + kp('Live workflows', S.flows.filter(f => f.on && f.status === 'live').length, S.flows.filter(f => f.status === 'draft').length + ' drafts') + kp('Runs, last 7 days', all.filter(x => x.r.t > wk).length, 'Every step is logged') + kp('Waiting on a delay', w, w ? '<a data-a="wf-skip-all">Run them now (demo)</a>' : 'Nothing queued') + kp('Errors, last 7 days', all.filter(x => x.r.t > wk && x.r.status === 'Error').length, 'Retry from the run log', all.some(x => x.r.t > wk && x.r.status === 'Error') ? 'bad' : '') + '</div>';
+  const ai = '<div class="card wf-ai"><div class="cb" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="aic">' + ic('sparkle', 17) + '</span><b style="font-size:15px">What would you like to automate?</b><input id="wf-ai" class="ctl" style="flex:1;min-width:260px;height:40px" placeholder="e.g. When a purchaser signs, tell Riley and post to #sales"><button class="btn pri" data-a="wf-ai-create">Build it</button></div></div>';
+  const list = '<div class="card"><div class="tw"><table><thead><tr><th style="width:60px">On</th><th>Workflow</th><th>Apps</th><th class="num">Runs (7 days)</th><th>Last run</th><th>Status</th><th></th></tr></thead><tbody>' + S.flows.map(f => {
+    const r7 = f.runs.filter(r => r.t > wk), last = f.runs[0];
+    return '<tr><td><button class="sw ' + (f.on ? 'on' : '') + '" data-a="wf-toggle" data-id="' + f.id + '" aria-label="Turn ' + esc(f.name) + ' on or off"' + (f.status === 'draft' ? ' disabled title="Publish first"' : '') + '></button></td><td><a data-a="wf-open" data-id="' + f.id + '"><b>' + esc(f.name) + '</b></a><div class="small muted">When: ' + esc(WTRIG[f.trigger.type].label) + ' · ' + f.steps.length + ' steps</div></td><td><div class="wapps">' + wfApps(f).map(a => wfBadge(a, 24)).join('') + '</div></td><td class="num">' + r7.length + '</td><td class="small muted">' + (last ? ago(last.t) + ' · ' + esc(last.status) : 'Never') + '</td><td><span class="pill ' + (f.status === 'live' ? (f.on ? 'good' : '') : 'warn') + '">' + (f.status === 'live' ? (f.on ? 'Live' : 'Off') : 'Draft') + '</span></td><td><button class="btn sm" data-a="wf-open" data-id="' + f.id + '">Edit</button></td></tr>';
+  }).join('') + '</tbody></table></div></div>';
+  const tpls = '<h3 style="font-size:15px;margin:20px 0 10px">Start from a template</h3><div class="wtpl">' + WTEMPLATES.map(t => '<button class="card wtcard" data-a="wf-from-tpl" data-v="' + t.key + '"><div class="wapps">' + [WTRIG[t.trigger.type].app].concat(t.steps().map(s => s.kind === 'action' ? WACT[s.type].app : 'logic')).filter((a,i,arr) => arr.indexOf(a) === i).slice(0, 4).map(a => wfBadge(a, 22)).join('') + '</div><b>' + esc(t.name) + '</b><span class="small muted">' + esc(t.blurb) + '</span></button>').join('') + '</div>';
+  return tabs + kpis + ai + list + tpls;
+}
+
+/* ---------- builder ---------- */
+function wfNode(f, s, num, sel){
+  const isT = s === 'trigger', def = isT ? WTRIG[f.trigger.type] : null, app = isT ? (def ? def.app : 'crm') : s.kind === 'action' ? ((wfStepDef(s) || {}).app || 'logic') : 'logic';
+  const ok = isT ? !!def : wfStepOk(s), id = isT ? 'trigger' : s.id, a = WAPPS[app] || WAPPS.logic;
+  const icn = isT ? a.ic : s.kind === 'wait' ? 'clock' : s.kind === 'filter' ? 'filter' : s.kind === 'paths' ? 'merge' : ((wfStepDef(s) || {}).icon || a.ic);
+  const title = isT ? (def ? def.label : 'Choose a trigger') : wfStepTitle(s);
+  const sub = isT ? (def ? (Object.keys(f.trigger.cfg || {}).filter(k => f.trigger.cfg[k]).map(k => k === 'project' ? proj(f.trigger.cfg[k]).name : k === 'days' ? f.trigger.cfg[k] + ' days' : f.trigger.cfg[k]).join(' · ') || 'Trigger') : 'Trigger') : (wfStepSummary(s) || (s.kind === 'action' ? 'Action' : s.kind === 'wait' ? 'Wait' : s.kind === 'filter' ? 'Filter' : 'Paths'));
+  return '<div class="wnode' + (sel === id ? ' sel' : '') + '" data-a="wf-sel" data-v="' + id + '" role="button" tabindex="0" aria-label="Step ' + num + ': ' + esc(title) + '">' +
+    '<span class="wtile" style="color:' + a.color + ';background:' + a.color + '14;border-color:' + a.color + '33">' + ic(icn, 20, 1.8) + '</span>' +
+    '<div class="wtx"><b>' + esc(title) + '</b><span class="ell">' + esc(sub) + '</span></div>' +
+    (ok && (isT || s.kind !== 'action' || wfAppReady(app)) ? '' : '<span class="wwarn" title="' + (ok ? esc(a.name) + ' is not connected' : 'Needs setup') + '">!</span>') + '<span class="wnum">' + num + '</span></div>';
+}
+function wfPlus(bid, at){ return '<div class="wline"></div><button class="wplus" data-a="wf-add" data-b="' + (bid || '') + '" data-at="' + at + '" aria-label="Add a step here">' + ic('plus', 12, 2.6) + '</button><div class="wline"></div>'; }
+function wfCanvas(f){
+  const sel = U.wfSel || 'trigger';
+  let h = wfNode(f, 'trigger', 1, sel), n = 2;
+  const hasPaths = f.steps.some(s => s.kind === 'paths');
+  f.steps.forEach((s, i) => {
+    h += wfPlus('', i);
+    h += wfNode(f, s, n++, sel);
+    if (s.kind === 'paths') h += '<div class="wline"></div><div class="wbranches">' + s.branches.map(b => '<div class="wbranch"><span class="wbl">' + esc(b.name) + '</span><div class="small muted" style="margin:4px 0 0;text-align:center;max-width:240px">' + esc(wfCondText(b.cond)) + '</div>' + b.steps.map((x, j) => wfPlus(b.id, j) + wfNode(f, x, (n - 1) + '.' + (j + 1), sel)).join('') + wfPlus(b.id, b.steps.length) + '</div>').join('') + '</div>';
+  });
+  if (!hasPaths) h += wfPlus('', f.steps.length) + '<div class="wend">End automation</div>';
+  return '<div class="wcv">' + h + '</div>';
+}
+function wfFieldInput(f2, v, path){
+  const a = 'data-a="wf-field" data-k="' + f2.k + '" data-p="' + path + '"', val = v == null ? (f2.def != null ? f2.def : '') : v;
+  const sel = (opts, any) => '<select class="ctl" ' + a + '>' + (any ? '<option value="">' + any + '</option>' : '') + opts.map(o => '<option value="' + esc(o[0]) + '" ' + (String(val) === String(o[0]) ? 'selected' : '') + '>' + esc(o[1]) + '</option>').join('') + '</select>';
+  switch (f2.type){
+    case 'project': return sel(PROJECTS.map(p => [p.id, p.name]), 'Any project');
+    case 'source': return sel(SOURCES.map(x => [x, x]), 'Any source');
+    case 'stage': return sel(STAGES.map(x => [x, x]), path === 'trigger' ? 'Any stage' : 'Choose a stage');
+    case 'rating': return sel(Object.keys(RATINGS).map(r => [r, r + ' · ' + RATINGS[r]]), path === 'trigger' ? 'Any rating' : 'Choose a rating');
+    case 'tag': return '<input class="ctl" list="wf-tags" ' + a + ' value="' + esc(val) + '"><datalist id="wf-tags">' + TAGS.map(t => '<option value="' + esc(t) + '">').join('') + '</datalist>';
+    case 'drip': return sel(S.drips.map(d => [d.id, d.name + (d.status === 'Active' ? '' : ' (' + d.status + ')')]), 'Choose a drip');
+    case 'user': return sel([['owner','The lead’s owner'],['round','Round robin for the project']].concat(USERS.map(u => [u.id, u.name + ', ' + u.role])));
+    case 'select': return sel(f2.options.map(o => [o, o]));
+    case 'number': return '<input type="number" min="0" class="ctl" ' + a + ' value="' + esc(val) + '" style="width:110px">';
+    case 'textarea': return '<textarea class="ta" ' + a + ' id="wf-ta-' + f2.k + '">' + esc(val) + '</textarea>';
+    default: return '<input class="ctl" ' + a + ' value="' + esc(val) + '" style="width:100%">';
+  }
+}
+function wfMergeChips(k){ return '<div class="wmerge">' + MERGE.map(m => '<button class="chip" data-a="wf-merge" data-k="' + k + '" data-v="' + m + '">' + m + '</button>').join('') + '</div>'; }
+function wfCondEditor(cond, path){
+  const fld = cond.field || 'stage', ops = fld === 'score' ? ['at least'] : fld === 'tag' || fld === 'project' ? ['is','is not'] : ['is','is not'];
+  const vals = {stage:STAGES.map(x => [x,x]), rating:Object.keys(RATINGS).map(r => [r, r]), project:PROJECTS.map(p => [p.id, p.name]), source:SOURCES.map(x => [x,x]), type:CTYPES.map(x => [x,x]), owner:USERS.map(u => [u.id, u.name]), tag:TAGS.map(x => [x,x])}[fld];
+  return '<div class="f"><label>Field</label><select class="ctl" data-a="wf-cond" data-k="field" data-p="' + path + '">' + Object.keys(WCOND_FIELDS).map(k => '<option value="' + k + '" ' + (k === fld ? 'selected' : '') + '>' + WCOND_FIELDS[k] + '</option>').join('') + '</select></div>' +
+    '<div class="f"><label>Condition</label><select class="ctl" data-a="wf-cond" data-k="op" data-p="' + path + '">' + ops.map(o => '<option ' + (o === cond.op ? 'selected' : '') + '>' + o + '</option>').join('') + '</select></div>' +
+    '<div class="f"><label>Value' + (vals ? ' <span class="muted">(several: separate with commas)</span>' : '') + '</label>' + (fld === 'score' ? '<input type="number" class="ctl" data-a="wf-cond" data-k="value" data-p="' + path + '" value="' + esc(cond.value || '40') + '">' : '<input class="ctl" list="wf-cv" data-a="wf-cond" data-k="value" data-p="' + path + '" value="' + esc(cond.value || '') + '" style="width:100%"><datalist id="wf-cv">' + (vals || []).map(v => '<option value="' + esc(v[0]) + '">' + esc(v[1]) + '</option>').join('') + '</datalist>') + '</div>';
+}
+function wfPanel(f){
+  const sel = U.wfSel || 'trigger', tab = U.wfTab || 'setup';
+  if (U.wfAdd) return '<div class="wph"><b>Add a step</b><button class="x" data-a="wf-add-cancel" aria-label="Close">×</button></div><div class="wpb">' +
+    '<div class="small muted" style="margin-bottom:8px">Logic</div><div class="wpick">' + [['wait','Delay','Wait minutes, hours or days', 'clock'],['filter','Filter','Only continue if a condition is true', 'filter']].concat(U.wfAdd.b ? [] : [['paths','Paths','Split into if / else branches (ends the workflow)', 'merge']]).map(x => '<button class="wpk" data-a="wf-new-step" data-kind="' + x[0] + '"><span class="wbadge" style="background:#5b6576;width:30px;height:30px">' + ic(x[3], 17, 2) + '</span><span><b>' + x[1] + '</b><span class="small muted">' + x[2] + '</span></span></button>').join('') + '</div>' +
+    '<div class="small muted" style="margin:14px 0 8px">Actions</div><div class="wpick">' + Object.keys(WACT).map(k => '<button class="wpk" data-a="wf-new-step" data-kind="action" data-type="' + k + '">' + wfBadge(WACT[k].app, 30, WACT[k].icon) + '<span class="grow"><b>' + esc(WACT[k].label) + '</b><span class="small muted">' + esc(WAPPS[WACT[k].app].name) + '</span></span>' + (wfAppReady(WACT[k].app) ? '' : '<span class="pill warn">Connect first</span>') + '</button>').join('') + '</div></div>';
+  const isT = sel === 'trigger', s = isT ? null : wfFind(f, sel);
+  if (!isT && !s){ U.wfSel = 'trigger'; return wfPanel(f); }
+  const def = isT ? WTRIG[f.trigger.type] : s.kind === 'action' ? wfStepDef(s) : null;
+  const tabs = '<div class="wtabs">' + [['setup','Setup'],['configure','Configure'],['test','Test']].map(t => '<button data-a="wf-tab" data-v="' + t[0] + '" class="' + (tab === t[0] ? 'on' : '') + '">' + t[1] + '</button>').join('') + '</div>';
+  let body = '';
+  if (tab === 'setup'){
+    if (isT) body = '<div class="small muted" style="margin-bottom:8px">Pick the event that starts this workflow</div><div class="wpick">' + Object.keys(WTRIG).map(k => '<button class="wpk' + (f.trigger.type === k ? ' on' : '') + '" data-a="wf-set-trigger" data-v="' + k + '">' + wfBadge(WTRIG[k].app, 30) + '<span><b>' + esc(WTRIG[k].label) + '</b><span class="small muted">' + esc(WTRIG[k].desc) + '</span></span></button>').join('') + '</div>';
+    else if (s.kind === 'action') body = '<div class="small muted" style="margin-bottom:8px">Pick the action</div><div class="wpick">' + Object.keys(WACT).map(k => '<button class="wpk' + (s.type === k ? ' on' : '') + '" data-a="wf-set-action" data-v="' + k + '">' + wfBadge(WACT[k].app, 30, WACT[k].icon) + '<span><b>' + esc(WACT[k].label) + '</b><span class="small muted">' + esc(WAPPS[WACT[k].app].name) + '</span></span></button>').join('') + '</div>';
+    else body = '<p class="small muted" style="margin-top:0">' + ({wait:'Pauses this run, then continues with the next step. Use it for follow-ups the next day, or to give staff time to act first.', filter:'Stops the run unless the condition is true. Use it to skip buyers who were already called, or who are rated C or D.', paths:'Sends the run down every branch whose condition is true. "Everyone else" catches anything that matched no other branch.'}[s.kind]) + '</p><button class="btn" data-a="wf-tab" data-v="configure">Continue to Configure</button>';
+  }
+  if (tab === 'configure'){
+    if (isT || s.kind === 'action'){
+      const cfg = isT ? f.trigger.cfg : s.cfg;
+      body = (def.fields.length ? def.fields.map(f2 => '<div class="f"><label>' + esc(f2.label) + (f2.req ? ' <span style="color:var(--bad)">*</span>' : '') + '</label>' + wfFieldInput(f2, cfg[f2.k], isT ? 'trigger' : s.id) + (f2.merge ? wfMergeChips(f2.k) : '') + '</div>').join('') : '<p class="small muted">Nothing to set up. It fires for every ' + esc(def.label.toLowerCase()) + '.</p>') +
+        (isT || wfAppReady(def.app) ? '' : '<div class="note warn" style="margin-bottom:8px">' + esc(WAPPS[def.app].name) + ' is not connected, so this step will fail. <a data-a="int-open" data-id="' + WF_INT[def.app] + '">Connect it</a></div>') + (isT ? '' : '<div class="note" style="margin-top:6px">Texts and emails skip anyone without consent, on do-not-contact or marked spam (CASL).</div>');
+    } else if (s.kind === 'wait'){
+      body = '<div class="f2"><div class="f"><label>Wait</label><input type="number" min="1" class="ctl" data-a="wf-field" data-k="amount" data-p="' + s.id + '" value="' + esc(s.cfg.amount || 1) + '"></div><div class="f"><label>Unit</label><select class="ctl" data-a="wf-field" data-k="unit" data-p="' + s.id + '">' + ['minutes','hours','days'].map(u => '<option ' + (s.cfg.unit === u ? 'selected' : '') + '>' + u + '</option>').join('') + '</select></div></div><label class="check"><input type="checkbox" data-a="wf-field" data-k="business" data-p="' + s.id + '" ' + (s.cfg.business ? 'checked' : '') + '> Then wait for business hours (9 AM to 7 PM)</label>';
+    } else if (s.kind === 'filter'){
+      body = wfCondEditor(s.cfg, s.id);
+    } else {
+      body = s.branches.map((b, j) => '<div class="card" style="box-shadow:none;margin-bottom:10px"><div class="ch"><input class="ctl" data-a="wf-bname" data-p="' + b.id + '" value="' + esc(b.name) + '" style="flex:1"><button class="btn sm danger" data-a="wf-bdel" data-p="' + b.id + '" ' + (s.branches.length < 3 ? 'disabled' : '') + '>Remove</button></div><div class="cb">' + (b.cond.field === 'any' ? '<p class="small muted" style="margin:0">Catches everyone who matched no other branch.</p>' : wfCondEditor(b.cond, 'b:' + b.id)) + '</div></div>').join('') + '<button class="btn" data-a="wf-badd">' + ic('plus') + ' Add branch</button>';
+    }
+  }
+  if (tab === 'test'){
+    const pool = S.contacts.filter(c => (c.type || 'Buyer') === 'Buyer').slice().sort((a,b) => lastActivity(b.id) - lastActivity(a.id)).slice(0, 25), cur = U.wfSample || (pool[0] || {}).id, c = C(cur);
+    const tr = U.wfTest && U.wfTest.sid === sel ? U.wfTest : null;
+    body = '<div class="f"><label>Test with this contact</label><select class="ctl" id="wf-sample" style="width:100%">' + pool.map(x => '<option value="' + x.id + '" ' + (x.id === cur ? 'selected' : '') + '>' + esc(fullName(x)) + ' · ' + esc(x.stage) + (x.rating ? ' · ' + x.rating : '') + '</option>').join('') + '</select></div>' +
+      (isT ? '<div class="small" style="font-weight:600;margin:10px 0 6px">Data out</div><div class="wdata">' + [['first_name', c && c.first], ['last_name', c && c.last], ['email', c && c.email], ['phone', c && c.phone], ['project', c && proj(c.projects[0]).name], ['stage', c && c.stage], ['rating', c && (c.rating || 'none')], ['owner', c && user(c.owner).name], ['source', c && c.source]].map(r => '<div><span>' + r[0] + '</span><b>' + esc(r[1] || '') + '</b></div>').join('') + '</div>'
+        : s.kind === 'action' ? '<button class="btn pri" data-a="wf-test-step" ' + (wfStepOk(s) ? '' : 'disabled') + '>Test step</button>' + (tr ? '<div class="note" style="margin-top:10px;' + (tr.status === 'ok' ? 'background:#e8f5ee;border-color:#c9ead5;color:#1f6b45' : '') + '"><b>' + (tr.status === 'ok' ? 'Step ran.' : 'Step did not run.') + '</b> ' + esc(tr.text) + '</div><p class="small muted">Test steps really run on the chosen contact, the way Zapier tests do.</p>' : '')
+        : s.kind === 'filter' ? '<div class="note">' + (c && wfCond(s.cfg, c) ? '<b style="color:var(--good)">Would continue.</b> ' : '<b>Would stop here.</b> ') + esc(fullName(c)) + ' · ' + esc(wfCondText(s.cfg)) + '</div>'
+        : s.kind === 'paths' ? s.branches.map(b => '<div class="row"><span class="grow">' + esc(b.name) + '</span>' + (b.cond.field === 'any' ? '<span class="pill">fallback</span>' : wfCond(b.cond, c) ? '<span class="pill good">match</span>' : '<span class="pill">no</span>') + '</div>').join('')
+        : '<p class="small muted">Delays are skipped in test runs.</p>');
+  }
+  const head = '<div class="wph">' + (isT ? wfBadge(def ? def.app : 'crm', 26) : s.kind === 'action' ? wfBadge((def || {}).app || 'logic', 26) : wfBadge('logic', 26)) + '<b class="grow">' + esc(isT ? (def ? def.label : 'Trigger') : wfStepTitle(s)) + '</b>' + (isT ? '' : '<button class="btn sm" data-a="wf-dup" title="Duplicate step">Duplicate</button><button class="btn sm danger" data-a="wf-del">Delete</button>') + '</div>';
+  const nextTab = tab === 'setup' ? 'configure' : tab === 'configure' ? 'test' : null;
+  return head + tabs + '<div class="wpb">' + body + '</div><div class="wpf">' + (nextTab ? '<button class="btn pri" style="width:100%;justify-content:center" data-a="wf-tab" data-v="' + nextTab + '">Continue</button>' : '<button class="btn pri" style="width:100%;justify-content:center" data-a="wf-next-step">Next step</button>') + '</div>';
+}
+function wfRuns(f){
+  const open = U.wfRun;
+  return '<div class="wph"><b class="grow">Runs · ' + f.runs.length + '</b>' + (S.wfQueue.some(q => q.fid === f.id) ? '<button class="btn sm" data-a="wf-skip" title="Demo only">Run delayed steps now</button>' : '') + '<button class="x" data-a="wf-runs-close" aria-label="Close">×</button></div><div class="wpb">' +
+    (f.runs.map(r => { const c = C(r.cid); return '<div class="wrun' + (open === r.id ? ' open' : '') + '"><button class="wrh" data-a="wf-run-open" data-v="' + r.id + '"><span class="pill ' + ({Success:'good', Waiting:'blue', Error:'bad'}[r.status] || '') + '">' + esc(r.status) + '</span><span class="grow ell">' + (c ? esc(fullName(c)) : 'No contact') + (r.test ? ' · test' : '') + '</span><span class="small muted">' + ago(r.t) + '</span></button>' + (open === r.id ? '<div class="wrl">' + r.log.map(l => '<div class="wrs ' + l.status + '"><i></i><div><b>' + esc(l.label) + '</b><div class="small muted">' + esc(l.text) + '</div></div></div>').join('') + '</div>' : '') + '</div>'; }).join('') || '<div class="empty">No runs yet. Use Test run, or wait for the trigger.</div>') + '</div>';
+}
+function vFlow(){
+  ensureFlows();
+  const f = S.flows.find(x => x.id === U.param); if (!f) return '<div class="empty">Workflow not found. <a href="#/automations">Back to automations</a></div>';
+  const ok = wfOk(f), dirty = f.dirty;
+  const top = '<div class="wtop"><button class="wback" data-a="go" data-v="automations" aria-label="Back to automations"><svg class="i" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><input class="wname" data-a="wf-name" value="' + esc(f.name) + '" aria-label="Workflow name">' +
+    (f.status === 'live' ? '<label class="wact"><button class="sw ' + (f.on ? 'on' : '') + '" data-a="wf-toggle" data-id="' + f.id + '" aria-label="Active"></button>' + (f.on ? 'Active' : 'Paused') + '</label>' : '<span class="pill warn">Draft</span>') + (dirty ? '<span class="small muted">Unpublished changes</span>' : '') + '<span style="flex:1"></span>' +
+    '<button class="btn" data-a="wf-runs">' + ic('clock') + ' Runs (' + f.runs.length + ')</button><button class="btn" data-a="wf-test-run" ' + (ok ? '' : 'disabled title="Finish setting up every step first"') + '>' + ic('sparkle') + ' Test run</button><button class="btn" data-a="wf-save">Save</button><button class="btn wgo" data-a="wf-publish" ' + (ok ? '' : 'disabled title="Finish setting up every step first"') + '>' + (f.status === 'live' ? (dirty ? 'Publish changes' : 'Published') : 'Activate') + '</button></div>';
+  return '<div class="wfb">' + top + '<div class="wbody">' + wfCanvas(f) + '<aside class="wpanel">' + (U.wfRunsOpen ? wfRuns(f) : wfPanel(f)) + '</aside></div></div>';
+}
+function wfCur(){ return S.flows.find(x => x.id === U.param); }
+function wfTouch(f){ f.updated = now(); if (f.status === 'live') f.dirty = true; }
+function wfAction(a, t){
+  const f = wfCur();
+  switch (a){
+    case 'auto-tab': U.autoTab = t.dataset.v; render(); return true;
+    case 'wf-new-blank': { ensureFlows(); const nf = {id:uid('f'), name:'Untitled workflow', on:false, status:'draft', trigger:{type:'lead_created', cfg:{}}, steps:[], runs:[], created:now(), updated:now(), version:0, owner:ME}; S.flows.unshift(nf); U.wfRunsOpen = false; U.wfAdd = null; U.wfSel = 'trigger'; U.wfTab = 'setup'; U.wfAdd = null; save(); location.hash = '#/flow/' + nf.id; return true; }
+    case 'wf-from-tpl': { const tp = WTEMPLATES.find(x => x.key === t.dataset.v), nf = wfFromTemplate(tp, false); nf.name = tp.name + ' (copy)'; S.flows.unshift(nf); U.wfRunsOpen = false; U.wfAdd = null; U.wfSel = 'trigger'; U.wfTab = 'configure'; save(); location.hash = '#/flow/' + nf.id; return true; }
+    case 'wf-ai-create': {
+      const q = ($('#wf-ai').value || '').toLowerCase(); if (!q.trim()){ toast('Describe what should happen, for example "When a walk-in checks in, text them and follow up tomorrow"'); return true; }
+      const pickT = /sign|countersign/.test(q) ? 'countersign' : /walk|kiosk|check.?in|visit/.test(q) ? 'walkin' : /deposit|rescission|firm/.test(q) ? 'firm' : /missed|call back/.test(q) ? 'missed' : /quiet|cold|no activity|re-?engage/.test(q) ? 'quiet' : /meta|facebook|instagram|new lead|speed/.test(q) ? 'speed' : null;
+      const tp = WTEMPLATES.find(x => x.key === pickT);
+      const nf = tp ? wfFromTemplate(tp, false) : {id:uid('f'), name:'', on:false, status:'draft', trigger:{type:'lead_created', cfg:{}}, steps:[act('notify_team', {who:'Lead owner', message:'New lead: {first_name} {last_name} for {project}'})], runs:[], created:now(), updated:now(), version:0, owner:ME};
+      nf.name = $('#wf-ai').value.trim().replace(/^./, m => m.toUpperCase()).slice(0, 70);
+      if (/slack/.test(q) && tp && !nf.steps.some(s => s.type === 'slack_post')) nf.steps.splice(nf.steps.some(s => s.kind === 'paths') ? nf.steps.length - 1 : nf.steps.length, 0, act('slack_post', {channel:'#sales', message:'{first_name} {last_name} · {project}'}));
+      S.flows.unshift(nf); U.wfRunsOpen = false; U.wfAdd = null; U.wfSel = 'trigger'; U.wfTab = 'configure'; save(); location.hash = '#/flow/' + nf.id; toast(ic('sparkle') + ' Drafted ' + (nf.steps.length + 1) + ' steps. Check each one, then publish.'); return true; }
+    case 'wf-open': U.wfSel = 'trigger'; U.wfTab = 'setup'; U.wfAdd = null; U.wfRunsOpen = !!t.dataset.run; U.wfRun = t.dataset.run || null; location.hash = '#/flow/' + t.dataset.id; return true;
+    case 'wf-toggle': { const g = S.flows.find(x => x.id === t.dataset.id); if (g.status !== 'live') return true; g.on = !g.on; audit((g.on ? 'Turned on' : 'Turned off') + ' workflow "' + g.name + '"'); refresh(); toast(esc(g.name) + (g.on ? ' is on' : ' is off')); return true; }
+    case 'wf-skip-all': { const n = wfTick(true); refresh(); toast(n + ' delayed step' + (n === 1 ? '' : 's') + ' ran'); return true; }
+  }
+  if (!f) return false;
+  switch (a){
+    case 'wf-sel': U.wfSel = t.dataset.v; U.wfAdd = null; U.wfRunsOpen = false; if (!U.wfTab) U.wfTab = 'setup'; U.wfTest = null; render(); return true;
+    case 'wf-tab': U.wfTab = t.dataset.v; render(); return true;
+    case 'wf-add': U.wfAdd = {b:t.dataset.b, at:+t.dataset.at}; U.wfRunsOpen = false; render(); return true;
+    case 'wf-add-cancel': U.wfAdd = null; render(); return true;
+    case 'wf-new-step': {
+      const k = t.dataset.kind, st = k === 'action' ? act(t.dataset.type, {}) : k === 'wait' ? {id:sid(), kind:'wait', cfg:{amount:1, unit:'days'}} : k === 'filter' ? {id:sid(), kind:'filter', cfg:{field:'stage', op:'is', value:''}} : {id:sid(), kind:'paths', branches:[{id:uid('b'), name:'Path A', cond:{field:'rating', op:'is', value:'A'}, steps:[]}, {id:uid('b'), name:'Everyone else', cond:{field:'any'}, steps:[]}]};
+      if (st.kind === 'action') (WACT[st.type].fields || []).forEach(f2 => { if (f2.def != null) st.cfg[f2.k] = f2.def; });
+      const list = wfSteps(f, U.wfAdd.b); if (k === 'paths' && f.steps.some(s => s.kind === 'paths')){ toast('A workflow can have one Paths step, at the end'); return true; }
+      list.splice(k === 'paths' ? list.length : U.wfAdd.at, 0, st); U.wfAdd = null; U.wfSel = st.id; U.wfTab = k === 'action' ? 'configure' : 'configure'; wfTouch(f); refresh(); return true; }
+    case 'wf-set-trigger': f.trigger = {type:t.dataset.v, cfg:{}}; (WTRIG[t.dataset.v].fields || []).forEach(f2 => { if (f2.def != null) f.trigger.cfg[f2.k] = f2.def; }); U.wfTab = 'configure'; wfTouch(f); refresh(); return true;
+    case 'wf-set-action': { const s = wfFind(f, U.wfSel); s.type = t.dataset.v; s.cfg = {}; WACT[s.type].fields.forEach(f2 => { if (f2.def != null) s.cfg[f2.k] = f2.def; }); U.wfTab = 'configure'; wfTouch(f); refresh(); return true; }
+    case 'wf-del': { const list = wfFindList(f, U.wfSel); if (list){ list.splice(list.findIndex(x => x.id === U.wfSel), 1); U.wfSel = 'trigger'; wfTouch(f); refresh(); } return true; }
+    case 'wf-dup': { const list = wfFindList(f, U.wfSel), i = list.findIndex(x => x.id === U.wfSel), s = list[i]; if (s.kind === 'paths'){ toast('Paths can’t be duplicated'); return true; } const cp = JSON.parse(JSON.stringify(s)); cp.id = sid(); list.splice(i + 1, 0, cp); U.wfSel = cp.id; wfTouch(f); refresh(); return true; }
+    case 'wf-merge': { const ta = $('#wf-ta-' + t.dataset.k) || $$('[data-a=wf-field][data-k=' + t.dataset.k + ']')[0]; if (ta){ const p = ta.selectionStart || ta.value.length; ta.value = ta.value.slice(0, p) + t.dataset.v + ta.value.slice(p); ta.dispatchEvent(new Event('change', {bubbles:true})); ta.focus(); } return true; }
+    case 'wf-badd': { const s = wfFind(f, U.wfSel); s.branches.splice(s.branches.length - 1, 0, {id:uid('b'), name:'Path ' + String.fromCharCode(65 + s.branches.length - 1), cond:{field:'stage', op:'is', value:''}, steps:[]}); wfTouch(f); refresh(); return true; }
+    case 'wf-bdel': { const s = wfFind(f, U.wfSel); s.branches = s.branches.filter(b => b.id !== t.dataset.p); wfTouch(f); refresh(); return true; }
+    case 'wf-next-step': { const order = ['trigger'].concat(f.steps.flatMap(s => [s.id].concat(s.kind === 'paths' ? s.branches.flatMap(b => b.steps.map(x => x.id)) : []))), i = order.indexOf(U.wfSel); if (i < order.length - 1){ U.wfSel = order[i + 1]; U.wfTab = 'configure'; } else { U.wfAdd = {b:'', at:f.steps.length}; } render(); return true; }
+    case 'wf-test-step': { const s = wfFind(f, U.wfSel), c = C(($('#wf-sample') || {}).value), run = {cid:c && c.id, log:[]}; WF_DEPTH++; const r = wfDo(s, c, run); WF_DEPTH--; U.wfTest = {sid:s.id, status:r.status, text:r.text}; refresh(); return true; }
+    case 'wf-test-run': { const c = C(U.wfSample || ($('#wf-sample') || {}).value) || S.contacts.find(x => (x.type || 'Buyer') === 'Buyer' && !noSend(x)); const r = wfStart(f, {cid:c.id, why:'Test run on ' + fullName(c)}, true); U.wfRunsOpen = true; U.wfRun = r.id; refresh(); toast('Test run finished: ' + esc(r.status)); return true; }
+    case 'wf-publish': { f.status = 'live'; f.on = true; f.version = (f.version || 0) + 1; f.dirty = false; f.updated = now(); audit('Published workflow "' + f.name + '" v' + f.version); refresh(); toast(ic('bolt') + ' ' + esc(f.name) + ' is live. It runs on every new ' + esc(WTRIG[f.trigger.type].label.toLowerCase()) + '.'); return true; }
+    case 'wf-save': f.updated = now(); save(); toast('Saved' + (f.status === 'live' && f.dirty ? '. Publish to put the changes live.' : '')); return true;
+    case 'wf-runs': U.wfRunsOpen = !U.wfRunsOpen; U.wfAdd = null; render(); return true;
+    case 'wf-runs-close': U.wfRunsOpen = false; render(); return true;
+    case 'wf-run-open': U.wfRun = U.wfRun === t.dataset.v ? null : t.dataset.v; render(); return true;
+    case 'wf-skip': { const n = wfTick(true); refresh(); toast(n + ' delayed step' + (n === 1 ? '' : 's') + ' ran'); return true; }
+  }
+  return false;
+}
+function wfChange(t){
+  const f = wfCur(); if (!f) return false;
+  if (t.id === 'wf-sample'){ U.wfSample = t.value; U.wfTest = null; render(); return true; }
+  if (t.dataset.a === 'wf-name'){ f.name = t.value.trim() || 'Untitled workflow'; wfTouch(f); save(); return true; }
+  if (t.dataset.a === 'wf-field'){
+    const cfg = t.dataset.p === 'trigger' ? f.trigger.cfg : wfFind(f, t.dataset.p).cfg, v = t.type === 'checkbox' ? t.checked : t.value;
+    cfg[t.dataset.k] = v; wfTouch(f); refresh(); return true;
+  }
+  if (t.dataset.a === 'wf-cond'){
+    const p = t.dataset.p, s = p.indexOf('b:') === 0 ? null : wfFind(f, p), b = s ? null : wfFind(f, U.wfSel).branches.find(x => x.id === p.slice(2)), cond = s ? s.cfg : b.cond;
+    cond[t.dataset.k] = t.value; if (t.dataset.k === 'field'){ cond.value = t.value === 'score' ? '40' : ''; cond.op = t.value === 'score' ? 'at least' : 'is'; } wfTouch(f); refresh(); return true;
+  }
+  if (t.dataset.a === 'wf-bname'){ const s = wfFind(f, U.wfSel), b = s.branches.find(x => x.id === t.dataset.p); b.name = t.value; wfTouch(f); refresh(); return true; }
+  return false;
+}
+
+/* ================= Integrations hub =================
+   Catalog of every outside service, its connection state, how you connect it, and what it is used for.
+   Connection is simulated in the prototype; each entry lists what the real setup needs. */
+const INT_CATS = ['Lead sources','Messaging and calls','Email','Email marketing','Calendar and meetings','Contracts and money','Team','Developers'];
+const INTS = [
+  {id:'meta', name:'Meta Lead Ads', cat:'Lead sources', color:'#1877f2', ic:'users', auth:'oauth', by:'Facebook and Instagram', desc:'New leads from Facebook and Instagram lead forms land in the CRM in seconds, tagged with the campaign, ad set and ad.',
+   scopes:['Read leads from your Pages’ lead forms','Read ad, ad set and campaign names','Receive new leads by webhook'], approvals:[['Business verification','Done'],['App review: leads_retrieval','In review'],['Page access for 4 project pages','Done']]},
+  {id:'google_ads', name:'Google Ads lead forms', cat:'Lead sources', color:'#4285f4', ic:'globe', auth:'key', by:'Google', desc:'Leads from Google Ads lead form extensions, sent by webhook with the campaign and keyword.', fields:[['Webhook key','Generated by Paddington CRM','text']]},
+  {id:'forms', name:'Website forms', cat:'Lead sources', color:'#2b5f8a', ic:'template', auth:'none', by:'4 project sites', desc:'Registration forms on cameron, gordonsquare, regentplace and fletcherhomes sites post straight into the CRM with consent captured.'},
+  {id:'twilio', name:'Twilio texts and calls', cat:'Messaging and calls', color:'#d6243b', ic:'phone', auth:'key', by:'Twilio', desc:'Two-way texting, text blasts, browser calling, call recording, voicemail transcription and missed-call text-back.',
+   fields:[['Account SID','AC…','text'],['Auth token','••••••••','password']], approvals:[['Numbers purchased (4)','Done'],['Sender registration for texting','Submitted'],['Emergency address on file','Done']]},
+  {id:'whatsapp', name:'WhatsApp Business', cat:'Messaging and calls', color:'#25d366', ic:'message', auth:'oauth', by:'Meta Cloud API', desc:'Chat with buyers on WhatsApp from the Inbox. Many international and investor buyers prefer it. Messages outside a 24-hour reply window must use an approved template.',
+   scopes:['Send and receive WhatsApp messages','Manage message templates','Manage the business phone number'], approvals:[['Meta business verification','Done'],['WhatsApp number +1 604 555 0199','Not started'],['Display name "Paddington Properties"','Not started'],['Message templates','Not started']]},
+  {id:'gmail', name:'Gmail and Google Workspace', cat:'Email', color:'#ea4335', ic:'mail', auth:'oauth', by:'Google', desc:'Each rep connects their inbox. Emails to and from leads show on the timeline, and replies from the CRM send from their own address.', scopes:['Read and send email for matched contacts only','Read basic profile']},
+  {id:'outlook', name:'Microsoft 365 Outlook', cat:'Email', color:'#0f6cbd', ic:'mail', auth:'oauth', by:'Microsoft', desc:'Same as Gmail, for anyone on Microsoft 365.', scopes:['Read and send email for matched contacts only','Read basic profile']},
+  {id:'ses', name:'Email sending (Amazon SES)', cat:'Email', color:'#ff9900', ic:'send', auth:'key', by:'Amazon Web Services', desc:'Sends campaigns, drips and workflow emails from mail.paddingtonproperties.ca, with bounces and unsubscribes handled automatically.', fields:[['Access key ID','AKIA…','text'],['Secret access key','••••••••','password'],['Region','ca-central-1','text']]},
+  {id:'mailchimp', name:'Mailchimp', cat:'Email marketing', color:'#c9a100', ic:'send', auth:'oauth', by:'Intuit Mailchimp', desc:'Keep using Mailchimp for newsletters. Each project syncs to an audience, with stage and rating as tags; unsubscribes sync both ways.', scopes:['Read and write audiences','Read campaign reports']},
+  {id:'ccontact', name:'Constant Contact', cat:'Email marketing', color:'#1856ed', ic:'send', auth:'oauth', by:'Constant Contact', desc:'The same audience sync, for teams on Constant Contact.', scopes:['Read and write contacts and lists']},
+  {id:'gcal', name:'Google Calendar', cat:'Calendar and meetings', color:'#1f7a4d', ic:'calendar', auth:'oauth', by:'Google', desc:'Appointments booked in the CRM land on each rep’s calendar, and busy times block double-booking.', scopes:['Read free/busy','Create and edit events the CRM books']},
+  {id:'calendly', name:'Calendly', cat:'Calendar and meetings', color:'#006bff', ic:'clock', auth:'oauth', by:'Calendly', desc:'Showings booked through Calendly links create the appointment and move the lead to Appointment set.', scopes:['Read scheduled events','Receive booking webhooks']},
+  {id:'zoom', name:'Zoom', cat:'Calendar and meetings', color:'#2d8cff', ic:'eye', auth:'oauth', by:'Zoom', desc:'Adds a Zoom link to virtual consults automatically.', scopes:['Create meetings']},
+  {id:'docusign', name:'DocuSign', cat:'Contracts and money', color:'#8a6a00', ic:'contract', auth:'oauth', by:'DocuSign', desc:'Contracts and amendments go out as envelopes. Every status change, from sent to completed, updates the contract and fires workflows.', scopes:['Send envelopes','Read envelope status','Receive DocuSign Connect webhooks'], approvals:[['Developer sandbox','Done'],['Go-live review (20 test envelopes)','In progress'],['Templates mapped (2)','Done']]},
+  {id:'quickbooks', name:'QuickBooks Online', cat:'Contracts and money', color:'#2ca01c', ic:'dollar', auth:'oauth', by:'Intuit', desc:'Sends realtor commission bills and deposit receipts to accounting.', scopes:['Create bills and journal entries','Read vendors']},
+  {id:'slack', name:'Slack', cat:'Team', color:'#4a154b', ic:'message', auth:'oauth', by:'Slack', desc:'Hot leads, signed contracts and workflow alerts posted to your sales channels.', scopes:['Post messages to chosen channels']},
+  {id:'webhooks', name:'Webhooks', cat:'Developers', color:'#0f766e', ic:'globe', auth:'none', by:'Paddington CRM', desc:'Send CRM events to any URL as JSON, signed so the receiver can trust them. Used by the trustee lawyer’s system.'},
+  {id:'zapier', name:'Zapier and API keys', cat:'Developers', color:'#ff4f00', ic:'bolt', auth:'key', by:'Zapier', desc:'For anything else: an API key lets Zapier (or your own code) read and create leads, and react to CRM events.', fields:[['Key name','Zapier','text']]}
+];
+const INT_START = {meta:'pending', forms:'connected', twilio:'attention', ses:'connected', gmail:'connected', gcal:'connected', docusign:'attention', webhooks:'connected'};
+const INT_STATUS = {connected:['Connected','good'], pending:['Waiting on approval','warn'], attention:['Needs attention','warn'], off:['Not connected','']};
+function intDef(id){ return INTS.find(x => x.id === id); }
+function ensureInts(){
+  if (S.ints) return;
+  S.ints = {};
+  INTS.forEach(d => { const st = INT_START[d.id] || 'off'; S.ints[d.id] = {status:st, at: st === 'off' ? 0 : now() - (30 + Math.round(Math.random()*90))*DAY, account: st === 'off' ? '' : ({meta:'Paddington Properties (Business Manager)', forms:'4 sites', twilio:'Paddington Properties · AC9f…21', ses:'mail.paddingtonproperties.ca', gmail:'3 of 4 reps connected', gcal:'4 of 4 reps connected', docusign:'Sandbox · Paddington Properties', webhooks:'1 endpoint'}[d.id] || ''), log:[], cfg:{}}; });
+  const L = (id, ago2, text, ok) => S.ints[id].log.push({t:now() - ago2, text, ok:ok !== false});
+  L('meta', 2*3600e3, 'Lead received from form "Fletcher: register interest" (ad: 3 bed, 30 to 45)'); L('meta', 9*3600e3, 'Lead received from form "Cameron estate homes"'); L('meta', 3*DAY, 'App review submitted for leads_retrieval');
+  L('twilio', 40*60e3, 'Inbound text from +1 604 555 3329 routed to Alex Morgan'); L('twilio', 3*3600e3, 'Missed call from +1 604 555 4151, text-back sent'); L('twilio', DAY, 'Sender registration still pending: blasts limited to 200 a day', false);
+  L('ses', 3600e3, 'Campaign "Open house this Saturday" delivered to 405 of 412'); L('ses', 2*DAY, 'DKIM and SPF verified for mail.paddingtonproperties.ca');
+  L('docusign', 5*3600e3, 'Envelope for K-1041 completed by purchaser'); L('docusign', 2*DAY, 'Go-live review: 14 of 20 test envelopes sent', false);
+  L('webhooks', 16*3600e3, 'POST trust.vendor-law.example.com → 200 OK (deposit instructions, K-1032)');
+  L('gcal', 2*3600e3, 'Showing for Olivia Fraser added to Jordan Kim’s calendar');
+  S.ints.meta.cfg.forms = [['Fletcher: register interest','Fletcher Homes','fl',14],['Cameron estate homes','Paddington Properties','cam',9],['Regent Place VIP list','Regent Place','rp',11],['Gordon Square final homes','Paddington Properties','gs',4]];
+  S.ints.whatsapp.cfg.templates = [['welcome_new_lead','Utility','Approved'],['showing_reminder','Utility','Approved'],['new_release_alert','Marketing','Pending review']];
+  S.ints.mailchimp.cfg.audiences = PROJECTS.filter(p => p.id !== 'pp').map(p => [p.id, p.name + ' buyers', true]);
+  S.ints.webhooks.cfg.endpoints = [['https://trust.vendor-law.example.com/hooks/paddington','Contract executed, Deposit received','Active']];
+  S.ints.zapier.cfg.keys = [];
+}
+const intOn = id => { ensureInts(); return S.ints[id] && S.ints[id].status === 'connected'; };
+function intLogo(d, z){ z = z || 36; return '<span class="ilogo" style="width:' + z + 'px;height:' + z + 'px;background:' + d.color + '">' + ic(d.ic, Math.round(z * .52), 2) + '</span>'; }
+function intPill(id){ const s = INT_STATUS[S.ints[id].status]; return '<span class="pill ' + s[1] + '">' + (S.ints[id].status === 'connected' ? '<i class="sdot" style="background:var(--good);margin:0"></i>' : '') + s[0] + '</span>'; }
+function vIntegrations(){
+  ensureInts();
+  const q = (U.intQ || '').toLowerCase(), cat = U.intCat || '';
+  const match = d => (!cat || d.cat === cat) && (!q || (d.name + ' ' + d.desc + ' ' + d.cat).toLowerCase().includes(q));
+  const conn = INTS.filter(d => S.ints[d.id].status !== 'off' && match(d)), avail = INTS.filter(d => S.ints[d.id].status === 'off' && match(d));
+  const row = d => '<div class="irow"><button class="ihit" data-a="int-open" data-id="' + d.id + '">' + intLogo(d) + '<span class="grow"><span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b>' + esc(d.name) + '</b><span class="pill">' + esc(d.cat) + '</span></span><span class="small muted" style="display:block">' + esc(S.ints[d.id].status !== 'off' && S.ints[d.id].account ? S.ints[d.id].account : d.desc) + '</span></span></button>' + intPill(d.id) + (S.ints[d.id].status === 'off' ? '<button class="btn pri sm" data-a="int-connect" data-id="' + d.id + '">Connect</button>' : '<button class="btn sm" data-a="int-open" data-id="' + d.id + '">Manage</button>') + '</div>';
+  const need = INTS.filter(d => ['pending','attention'].includes(S.ints[d.id].status));
+  return '<div class="ph"><div><div style="font-size:13px;color:var(--muted)">Connect the services Paddington already uses. Each one shows what it does in the CRM and what still needs approval.</div></div></div>' +
+    (need.length ? '<div class="note warn" style="margin-bottom:12px">' + ic('alert') + ' <b>' + need.length + ' need your attention:</b> ' + need.map(d => '<a data-a="int-open" data-id="' + d.id + '">' + esc(d.name) + '</a>').join(', ') + '. Outside approvals (Meta app review, texting sender registration, DocuSign go-live) can take weeks, so they start in week 1.</div>' : '') +
+    '<div class="tb"><input class="ctl" id="int-q" placeholder="Search integrations" value="' + esc(U.intQ || '') + '" style="width:260px"><div class="vtabs">' + [''].concat(INT_CATS).map(c => '<button data-a="int-cat" data-v="' + esc(c) + '" class="' + (cat === c ? 'on' : '') + '">' + (c || 'All') + '</button>').join('') + '</div></div>' +
+    '<div class="card" style="margin-bottom:16px"><div class="ch"><h3>Connected</h3><span class="pill">' + conn.length + '</span></div><div class="ilist">' + (conn.map(row).join('') || '<div class="empty">Nothing here</div>') + '</div></div>' +
+    '<div class="card"><div class="ch"><h3>Available</h3><span class="pill">' + avail.length + '</span></div><div class="ilist">' + (avail.map(row).join('') || '<div class="empty">Nothing here</div>') + '</div></div>';
+}
+function intUsedBy(id){
+  if (!S.flows) return [];
+  const appMap = {twilio:['twilio'], meta:['meta'], docusign:['docusign'], ses:['email'], gmail:['email'], slack:['slack'], webhooks:['webhook'], whatsapp:['whatsapp'], mailchimp:['mailchimp'], forms:['crm'], gcal:['calendar']}[id] || [];
+  return S.flows.filter(f => wfApps(f).some(a => appMap.includes(a)));
+}
+function vIntegration(){
+  ensureInts();
+  const d = intDef(U.param); if (!d) return '<div class="empty">Not found. <a href="#/integrations">Back</a></div>';
+  const st = S.ints[d.id], tab = U.intTab || 'overview', on = st.status !== 'off';
+  const head = '<div class="rh"><button class="back" data-a="go" data-v="integrations" aria-label="Back">' + ic('back', 18, 2.2) + '</button>' + intLogo(d, 44) + '<div><h2>' + esc(d.name) + '</h2><div class="small muted">' + esc(d.by) + ' · ' + esc(d.cat) + (st.account ? ' · ' + esc(st.account) : '') + '</div></div>' + intPill(d.id) + '<span style="flex:1"></span>' +
+    (on ? '<button class="btn" data-a="int-test" data-id="' + d.id + '">Send a test</button><button class="btn danger" data-a="int-disconnect" data-id="' + d.id + '">Disconnect</button>' : '<button class="btn pri" data-a="int-connect" data-id="' + d.id + '">Connect ' + esc(d.name) + '</button>') + '</div>';
+  const tabs = '<div class="ph"><div class="vtabs">' + [['overview','Overview'],['settings','Settings'],['activity','Activity (' + st.log.length + ')']].map(t => '<button data-a="int-tab" data-v="' + t[0] + '" class="' + (tab === t[0] ? 'on' : '') + '">' + t[1] + '</button>').join('') + '</div></div>';
+  let body = '';
+  if (tab === 'overview'){
+    const used = intUsedBy(d.id);
+    body = '<div class="comps c21"><div class="card"><div class="ch"><h3>What it does</h3></div><div class="cb"><p style="margin-top:0">' + esc(d.desc) + '</p>' +
+      (d.scopes ? '<div class="small" style="font-weight:600;margin:12px 0 6px">Permissions Paddington CRM asks for</div>' + d.scopes.map(x => '<div class="row" style="padding:6px 0">' + ic('check', 15, 2.4) + '<span class="small">' + esc(x) + '</span></div>').join('') : '') +
+      '<div class="small" style="font-weight:600;margin:14px 0 6px">Used by workflows</div>' + (used.length ? used.map(f => '<div class="row" style="padding:6px 0"><a data-a="wf-open" data-id="' + f.id + '">' + esc(f.name) + '</a><span class="pill ' + (f.on ? 'good' : '') + '" style="margin-left:auto">' + (f.on ? 'Live' : f.status === 'draft' ? 'Draft' : 'Off') + '</span></div>').join('') : '<div class="small muted">None yet. <a href="#/automations">Create a workflow</a></div>') + '</div></div>' +
+      '<div class="card"><div class="ch"><h3>Setup checklist</h3></div><div class="cb">' + (d.approvals || [['Connect the account', on ? 'Done' : 'Not started']]).map(a2 => { const v = a2[0] === 'Connect the account' ? (on ? 'Done' : 'Not started') : (st.cfg.approvals && st.cfg.approvals[a2[0]]) || a2[1]; return '<div class="row"><span class="istep ' + (v === 'Done' ? 'ok' : v === 'Not started' ? '' : 'wip') + '">' + (v === 'Done' ? ic('check', 13, 2.8) : '') + '</span><span class="grow small">' + esc(a2[0]) + '</span><span class="small ' + (v === 'Done' ? 'muted' : '') + '">' + esc(v) + '</span></div>'; }).join('') +
+      (d.id === 'twilio' ? '<div class="note" style="margin-top:10px">Until sender registration is approved, carriers may filter bulk texts. One-to-one texts work now.</div>' : d.id === 'whatsapp' ? '<div class="note" style="margin-top:10px">Buyers must opt in to WhatsApp. Outside the 24-hour window after their last message, only approved templates can be sent.</div>' : d.id === 'meta' ? '<div class="note" style="margin-top:10px">Leads already arrive through the test app. App review unlocks every Page in the Business Manager.</div>' : '') + '</div></div></div>';
+  }
+  if (tab === 'settings'){
+    if (!on) body = '<div class="card"><div class="cb empty">Connect ' + esc(d.name) + ' to change its settings.</div></div>';
+    else body = intSettings(d, st);
+  }
+  if (tab === 'activity') body = '<div class="card"><div class="cb">' + (st.log.slice().sort((a,b) => b.t - a.t).map(l => '<div class="row"><span class="sdot" style="background:' + (l.ok ? 'var(--good)' : 'var(--warn)') + '"></span><span class="grow small">' + esc(l.text) + '</span><span class="small muted">' + ago(l.t) + '</span></div>').join('') || '<div class="empty">No activity yet</div>') + '</div></div>';
+  return head + tabs + body;
+}
+function intToggleRow(id, k, label, def){ const v = S.ints[id].cfg[k] == null ? def : S.ints[id].cfg[k]; return '<div class="row"><span class="grow">' + esc(label) + '</span><button class="sw ' + (v ? 'on' : '') + '" data-a="int-opt" data-id="' + id + '" data-k="' + k + '" aria-label="' + esc(label) + '"></button></div>'; }
+function intSettings(d, st){
+  const id = d.id, c = st.cfg, card = (t, b, r) => '<div class="card" style="margin-bottom:12px"><div class="ch"><h3>' + t + '</h3>' + (r ? '<span class="r">' + r + '</span>' : '') + '</div>' + b + '</div>';
+  const projSel = (k, v) => '<select class="ctl" data-a="int-map" data-id="' + id + '" data-k="' + k + '">' + PROJECTS.map(p => '<option value="' + p.id + '" ' + (p.id === v ? 'selected' : '') + '>' + esc(p.name) + '</option>').join('') + '</select>';
+  switch (id){
+    case 'meta': return card('Lead forms → projects', '<div class="tw"><table><thead><tr><th>Lead form</th><th>Page</th><th>Project</th><th class="num">Leads, 30 days</th></tr></thead><tbody>' + c.forms.map((f, i) => '<tr><td><b>' + esc(f[0]) + '</b></td><td class="small">' + esc(f[1]) + '</td><td>' + projSel(i, f[2]) + '</td><td class="num">' + f[3] + '</td></tr>').join('') + '</tbody></table></div>', '<button class="btn sm" data-a="int-test" data-id="meta">Send a test lead</button>') +
+      card('Options', '<div class="cb">' + intToggleRow(id, 'tagAd', 'Tag leads with the campaign, ad set and ad', true) + intToggleRow(id, 'dedupe', 'Merge into an existing contact when the email or phone matches', true) + intToggleRow(id, 'consent', 'Record the form’s consent checkbox as express consent (CASL)', true) + '</div>');
+    case 'twilio': return card('Phone numbers', '<div class="tw"><table><thead><tr><th>Number</th><th>Used by</th><th>Routing</th></tr></thead><tbody>' + [['+1 604 555 0100','Main sales line','Rings all sales, then missed-call text-back'],['+1 604 555 0101','Jordan Kim','Direct'],['+1 604 555 0102','Sam Patel','Direct'],['+1 604 555 0103','Riley Chen','Direct']].map(r => '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td><td class="small muted">' + r[2] + '</td></tr>').join('') + '</tbody></table></div>', '<button class="btn sm" data-a="int-test" data-id="twilio">Send a test text</button>') +
+      card('Calls and texts', '<div class="cb">' + intToggleRow(id, 'rec', 'Record calls (callers hear a notice first)', true) + intToggleRow(id, 'vm', 'Transcribe voicemail onto the timeline', true) + intToggleRow(id, 'stop', 'Opt out anyone who texts STOP, and confirm it', true) + intToggleRow(id, 'quiet', 'Hold automated texts between 9 PM and 8 AM', true) + '</div>');
+    case 'whatsapp': return card('Message templates', '<div class="tw"><table><thead><tr><th>Template</th><th>Category</th><th>Status</th></tr></thead><tbody>' + c.templates.map(t => '<tr><td><code>' + esc(t[0]) + '</code></td><td>' + esc(t[1]) + '</td><td><span class="pill ' + (t[2] === 'Approved' ? 'good' : t[2] === 'Rejected' ? 'bad' : 'warn') + '">' + esc(t[2]) + '</span></td></tr>').join('') + '</tbody></table></div>', '<button class="btn sm" data-a="int-wa-tpl">New template</button>') +
+      card('Number', '<div class="cb">' + kv('Business number', '+1 604 555 0199') + kv('Display name', 'Paddington Properties <span class="pill warn">In review</span>') + kv('Opt-in', 'Kiosk, website forms and a "message us on WhatsApp" link') + intToggleRow(id, 'inbox', 'Show WhatsApp chats in the shared Inbox', true) + '</div>');
+    case 'ses': return card('Sending domain: mail.paddingtonproperties.ca', '<div class="tw"><table><thead><tr><th>Record</th><th>Type</th><th>Status</th></tr></thead><tbody>' + [['SPF','TXT','Verified'],['DKIM (3 records)','CNAME','Verified'],['DMARC','TXT','Verified'],['Custom MAIL FROM','MX','Verified']].map(r => '<tr><td><b>' + r[0] + '</b></td><td>' + r[1] + '</td><td><span class="pill good">' + r[2] + '</span></td></tr>').join('') + '</tbody></table></div>') +
+      '<div class="comps k4">' + kp('Sent, 30 days', '1,351') + kp('Bounce rate', '0.6%', 'Keep under 2%', 'good') + kp('Complaint rate', '0.02%', 'Keep under 0.1%', 'good') + kp('Daily limit', '50,000') + '</div>';
+    case 'mailchimp': return card('Project → audience sync', '<div class="tw"><table><thead><tr><th>Project</th><th>Mailchimp audience</th><th>Sync</th></tr></thead><tbody>' + c.audiences.map((a2, i) => '<tr><td><b>' + esc(proj(a2[0]).name) + '</b></td><td>' + esc(a2[1]) + '</td><td><button class="sw ' + (a2[2] ? 'on' : '') + '" data-a="int-aud" data-i="' + i + '" aria-label="Sync ' + esc(a2[1]) + '"></button></td></tr>').join('') + '</tbody></table></div>', '<button class="btn sm pri" data-a="int-sync" data-id="mailchimp">Sync now</button>') +
+      card('What syncs', '<div class="cb">' + intToggleRow(id, 'tags', 'Stage and rating become Mailchimp tags', true) + intToggleRow(id, 'unsub', 'Unsubscribes sync both ways', true) + intToggleRow(id, 'consentOnly', 'Only sync contacts with valid consent (CASL)', true) + intToggleRow(id, 'stats', 'Bring opens and clicks back onto the timeline', true) + '</div>');
+    case 'webhooks': return card('Endpoints', '<div class="tw"><table><thead><tr><th>URL</th><th>Events</th><th>Status</th></tr></thead><tbody>' + c.endpoints.map(e2 => '<tr><td class="small"><code>' + esc(e2[0]) + '</code></td><td class="small">' + esc(e2[1]) + '</td><td><span class="pill good">' + esc(e2[2]) + '</span></td></tr>').join('') + '</tbody></table></div><div class="tfoot">Each request is signed with a secret so the receiver can verify it came from Paddington CRM.</div>', '<button class="btn sm" data-a="int-hook-add">Add endpoint</button>');
+    case 'zapier': return card('API keys', '<div class="cb">' + (c.keys.length ? c.keys.map(k => '<div class="row"><b class="grow">' + esc(k[0]) + '</b><code>' + esc(k[1]) + '</code><span class="small muted">' + ago(k[2]) + '</span></div>').join('') : '<div class="small muted">No keys yet.</div>') + '</div>', '<button class="btn sm pri" data-a="int-key">Create key</button>');
+    case 'docusign': return card('Templates', '<div class="cb">' + kv('Townhomes and duplexes', 'Contract of Purchase and Sale, townhome <span class="pill good">Mapped</span>') + kv('Single-family', 'Contract of Purchase and Sale, single-family <span class="pill good">Mapped</span>') + kv('Signing officer', esc(user(SIGNER).name)) + kv('Environment', 'Sandbox, moving to production after go-live review') + '</div>');
+  }
+  return card('Settings', '<div class="cb">' + intToggleRow(id, 'enabled', 'Use ' + d.name + ' for the whole team', true) + intToggleRow(id, 'log', 'Log activity on contact timelines', true) + '</div>');
+}
+function mIntConnect(id){
+  const d = intDef(id);
+  if (d.auth === 'oauth') return openModal('Connect ' + d.name, '<div style="display:flex;gap:12px;align-items:center;margin-bottom:12px">' + intLogo(d, 44) + ic('arrow', 18) + '<span class="logo" style="width:44px;height:44px;font-size:20px">P</span></div><p style="margin-top:0">You’ll sign in to <b>' + esc(d.by) + '</b> in a new window and approve these permissions for Paddington CRM:</p>' + (d.scopes || []).map(x => '<div class="row" style="padding:6px 0">' + ic('check', 15, 2.4) + '<span class="small">' + esc(x) + '</span></div>').join('') + '<div class="note" style="margin-top:10px">Prototype: no real sign-in happens. In production this is a standard OAuth sign-in, and the token is stored encrypted.</div>',
+    '<button class="btn" data-a="close-modal">Cancel</button><button class="btn pri" data-a="int-do-connect" data-id="' + id + '">Continue to ' + esc(d.by) + '</button>');
+  if (d.auth === 'key') return openModal('Connect ' + d.name, (d.fields || []).map(f => '<div class="f"><label>' + esc(f[0]) + '</label><input type="' + (f[2] || 'text') + '" placeholder="' + esc(f[1]) + '"></div>').join('') + '<div class="note">Keys are stored encrypted and only admins can see this page.</div>',
+    '<button class="btn" data-a="close-modal">Cancel</button><button class="btn pri" data-a="int-do-connect" data-id="' + id + '">Test and connect</button>');
+  S.ints[id].status = 'connected'; S.ints[id].at = now(); refresh(); toast(esc(d.name) + ' turned on');
+}
+function intAction(a, t){
+  const id = t.dataset.id;
+  switch (a){
+    case 'int-open': U.intTab = 'overview'; location.hash = '#/integration/' + id; return true;
+    case 'int-cat': U.intCat = t.dataset.v; render(); return true;
+    case 'int-tab': U.intTab = t.dataset.v; render(); return true;
+    case 'int-connect': mIntConnect(id); return true;
+    case 'int-do-connect': { const d = intDef(id), st = S.ints[id]; closeModal(); toast('Connecting to ' + esc(d.by) + '…'); setTimeout(() => {
+        st.status = (d.approvals || []).some(a2 => a2[1] !== 'Done') ? 'pending' : 'connected'; st.at = now(); st.account = st.account || ({whatsapp:'+1 604 555 0199 (pending number approval)', mailchimp:'paddingtonproperties · 4 audiences', slack:'Paddington Properties · #sales', calendly:'alex-paddington', outlook:'1 of 4 reps connected', zapier:'API access on', quickbooks:'Paddington Properties Ltd.', zoom:'Paddington Properties', ccontact:'Paddington Properties', google_ads:'2 lead forms'}[id] || 'Connected');
+        st.log.push({t:now(), text:'Connected by ' + user(ME).name, ok:true}); audit('Connected ' + d.name); U.intTab = 'overview';
+        if (location.hash !== '#/integration/' + id) location.hash = '#/integration/' + id; else refresh();
+        toast(ic('check') + ' ' + esc(d.name) + (st.status === 'pending' ? ' connected. Some approvals are still pending: see the checklist.' : ' connected')); }, 700); return true; }
+    case 'int-disconnect': { const d = intDef(id); if (now() - (U._disc || 0) > 4000 || U._discId !== id){ U._disc = now(); U._discId = id; toast('Click Disconnect again to confirm. Workflows using ' + esc(d.name) + ' will skip those steps.'); return true; } S.ints[id].status = 'off'; S.ints[id].account = ''; S.ints[id].log.push({t:now(), text:'Disconnected by ' + user(ME).name, ok:false}); audit('Disconnected ' + d.name); refresh(); toast(esc(d.name) + ' disconnected'); return true; }
+    case 'int-opt': { const c = S.ints[id].cfg, k = t.dataset.k; c[k] = !(c[k] == null ? true : c[k]); refresh(); return true; }
+    case 'int-aud': { const a2 = S.ints.mailchimp.cfg.audiences[+t.dataset.i]; a2[2] = !a2[2]; refresh(); return true; }
+    case 'int-sync': { const n = S.contacts.filter(c => (c.type || 'Buyer') === 'Buyer' && !noSend(c) && c.consent.type !== 'None').length; S.ints.mailchimp.log.push({t:now(), text:'Synced ' + n + ' contacts with consent; ' + (S.contacts.length - n) + ' skipped (no consent, do-not-contact or not a buyer)', ok:true}); refresh(); toast('Synced ' + n + ' contacts to Mailchimp'); return true; }
+    case 'int-wa-tpl': S.ints.whatsapp.cfg.templates.push(['deposit_reminder','Utility','Pending review']); S.ints.whatsapp.log.push({t:now(), text:'Template deposit_reminder submitted to Meta for review', ok:true}); refresh(); toast('Template submitted to Meta for review (usually under 24 hours)'); return true;
+    case 'int-hook-add': S.ints.webhooks.cfg.endpoints.push(['https://hooks.zapier.com/hooks/catch/000000/paddington','Lead created, Stage changed','Active']); refresh(); toast('Endpoint added'); return true;
+    case 'int-key': { const k = 'pp_live_' + Math.random().toString(36).slice(2, 6) + '…' + Math.random().toString(36).slice(2, 6); S.ints.zapier.cfg.keys.push(['Zapier', k, now()]); if (S.ints.zapier.status === 'off'){ S.ints.zapier.status = 'connected'; S.ints.zapier.account = 'API access on'; } refresh(); toast('Key created. Copy it now; it won’t be shown in full again.'); return true; }
+    case 'int-test': {
+      if (id === 'meta'){ const r = upsertContact({first:'Test', last:'Lead ' + Math.floor(Math.random()*900 + 100), email:'test.lead' + Date.now() % 10000 + '@example.com', phone:'+1 (604) 555-' + String(Date.now() % 9000 + 1000), project:'fl', source:'Meta ad', consent:'Express', campaign:'Fletcher: register interest'}); S.ints.meta.log.push({t:now(), text:'Test lead received: ' + fullName(r.c), ok:true}); refresh(); toast('Test lead created: <a data-a="open-contact" data-id="' + r.c.id + '">' + esc(fullName(r.c)) + '</a>. Workflows for new Meta leads ran.'); return true; }
+      S.ints[id].log.push({t:now(), text:'Test ' + (id === 'twilio' ? 'text sent to ' + user(ME).name + '’s phone' : 'event sent') + ': delivered', ok:true}); refresh(); toast('Test sent and delivered'); return true; }
+  }
+  return false;
+}
+
+const VIEWS = {integrations:vIntegrations, integration:vIntegration, flow:vFlow, worksheets:vWorksheets, kiosk:vKiosk, tasks:vTasks, projects:vProjects, project:vProject, realtors:vRealtors, deposits:vDeposits, templates:vTemplates, automations:vAutomations, migration:vMigration, dashboard:vDashboard, contacts:vContacts, contact:vContact, pipeline:vPipeline, activity:vActivity, inbox:vInbox, campaigns:vCampaigns, drips:vDrips, inventory:vInventory, contracts:vContracts, reports:vReports, settings:vSettings};
 function parseRoute(){ const parts = (location.hash.replace(/^#\/?/, '') || 'dashboard').split('/'); U.route = VIEWS[parts[0]] ? parts[0] : 'dashboard'; U.param = parts[1] || null; }
 function render(){
   parseRoute();
   const active = document.activeElement, aid = active && active.id && active.id !== 'gsq' ? active.id : null, pos = aid ? active.selectionStart : null;
   const msgs = $('#msgs'), atBottom = !msgs || msgs.scrollHeight - msgs.scrollTop - msgs.clientHeight < 40;
-  syncStages();
+  syncStages(); ensureFlows(); ensureInts();
   document.body.classList.toggle('kiosk', U.route === 'kiosk');
+  document.body.classList.toggle('wfmode', U.route === 'flow');
   $('#main').innerHTML = VIEWS[U.route]();
   renderSide(); renderTop();
   if (aid && $('#' + aid)){ const el = $('#' + aid); el.focus(); try { if (pos != null) el.setSelectionRange(pos,pos); } catch(e){} }
@@ -1673,6 +2431,8 @@ document.addEventListener('click', ev => {
   const a = t.dataset.a, id = t.dataset.id;
   if (t.tagName === 'SELECT' || (t.tagName === 'INPUT' && t.type !== 'checkbox')) return;
   const inMenu = !!t.closest('.menu');
+  if (a.indexOf('wf-') === 0 || a === 'auto-tab'){ if (wfAction(a, t)) return; }
+  if (a.indexOf('int-') === 0 && a !== 'int-toggle'){ if (intAction(a, t)) return; }
   switch(a){
     case 'close-modal': closeModal(); break;
     case 'burger': document.body.classList.toggle('nav'); break;
@@ -1707,7 +2467,7 @@ document.addEventListener('click', ev => {
     case 'task-save': { const ti = $('#task-title').value.trim(); if (!ti) return; S.tasks.push({id:uid('t'), cid:id, title:ti, due:new Date($('#task-due').value + 'T12:00').getTime(), done:false, owner:$('#task-owner').value}); addEvent(id, 'task', {body:'Task added: ' + ti}); closeModal(); toast('Task added'); refresh(); break; }
     case 'task-done': { const tk = S.tasks.find(x => x.id===id); tk.done = t.checked; if (tk.done) toast('Task completed'); refresh(); break; }
     case 'add-tag': openModal('Add tag', '<div class="f"><label>Tag</label><input id="tag-v" list="tag-list"><datalist id="tag-list">' + TAGS.map(x => '<option value="' + esc(x) + '">').join('') + '</datalist></div>', '<button class="btn" data-a="close-modal">Cancel</button><button class="btn pri" data-a="tag-save" data-id="' + id + '">Add</button>'); break;
-    case 'tag-save': { const v = $('#tag-v').value.trim(), ids = id ? [id] : [...U.sel]; if (v){ ids.forEach(cid => { const c = C(cid); if (!c.tags.includes(v)) c.tags.push(v); }); if (!TAGS.includes(v)) TAGS.push(v); } closeModal(); refresh(); break; }
+    case 'tag-save': { const v = $('#tag-v').value.trim(), ids = id ? [id] : [...U.sel]; if (v){ ids.forEach(cid => { const c = C(cid); if (!c.tags.includes(v)){ c.tags.push(v); wfFire('tag_added', {cid, tag:v, why:'Tag "' + v + '" added'}); } }); if (!TAGS.includes(v)) TAGS.push(v); } closeModal(); refresh(); break; }
     case 'nc-save': { const d = {first:$('#nc-first').value.trim(), last:$('#nc-last').value.trim(), email:$('#nc-email').value.trim(), phone:$('#nc-phone').value.trim(), project:$('#nc-proj').value, source:$('#nc-src').value, owner:$('#nc-owner').value, consent:$('#nc-consent').value}; if (!d.first && !d.email && !d.phone) return; const brok = $('#nc-brok'); const r = upsertContact(d); if (brok && !r.merged){ r.c.type = 'Realtor'; r.c.stage = ''; r.c.rating = ''; r.c.brokerage = brok.value.trim(); } closeModal(); toast(r.merged ? 'Matched an existing contact. Merged, no duplicate created.' : 'Lead created and assigned to ' + esc(user(r.c.owner).name)); save(); location.hash = '#/contact/' + r.c.id; break; }
     case 'imp-run': { const rows = parseCSV($('#imp-text').value); const hdr = (rows.shift() || []).map(h => h.trim().toLowerCase()); let added = 0, merged = 0; rows.forEach(r => { const o = {}; hdr.forEach((h,i) => o[h] = (r[i]||'').trim()); const res = upsertContact({first:o.first||o.first_name, last:o.last||o.last_name, email:o.email, phone:o.phone, project:PROJECTS.some(p => p.id===o.project) ? o.project : 'pp', source:o.source||'Import: CSV'}); res.merged ? merged++ : added++; }); closeModal(); toast(added + ' added, ' + merged + ' merged into existing contacts'); refresh(); break; }
     case 'merge': { const g = findDuplicates()[+t.dataset.i]; if (!g) return; const keep = g[0]; g.slice(1).forEach(d => { S.events.forEach(e => { if (e.cid===d.id) e.cid = keep.id; }); S.tasks.forEach(x => { if (x.cid===d.id) x.cid = keep.id; }); S.contracts.forEach(x => { if (x.cid===d.id) x.cid = keep.id; }); S.units.forEach(x => { if (x.buyer===d.id) x.buyer = keep.id; }); d.projects.forEach(p => { if (!keep.projects.includes(p)) keep.projects.push(p); }); d.tags.forEach(p => { if (!keep.tags.includes(p)) keep.tags.push(p); }); S.contacts = S.contacts.filter(c => c.id !== d.id); }); addEvent(keep.id, 'merge', {body:'Merged ' + (g.length-1) + ' duplicate record(s) from older systems. Full history kept.'}); save(); toast('Merged into one record'); mDups(); render(); break; }
@@ -1852,6 +2612,7 @@ function readDripForm(d){ const tr = $('#drip-trigger'); if (tr) d.trigger = tr.
 
 document.addEventListener('change', ev => {
   const t = ev.target;
+  if (wfChange(t)) return;
   if (t.id === 'sort'){ U.sort = t.value; render(); }
   if (t.id === 'k-proj'){ U.kProj = t.value; render(); }
   if (t.id === 'pipeProject'){ U.pipeProject = t.value; render(); }
@@ -1875,6 +2636,7 @@ document.addEventListener('change', ev => {
 document.addEventListener('input', ev => {
   const t = ev.target;
   if (t.id === 'q'){ U.q = t.value; U.page = 0; render(); }
+  if (t.id === 'int-q'){ U.intQ = t.value; render(); const el = $('#int-q'); if (el){ el.focus(); el.setSelectionRange(el.value.length, el.value.length); } }
   if (t.id === 'gsq'){ U.gq = t.value; U.menu = t.value.trim() ? 'search' : null; renderTop(); }
   if (t.dataset.a === 'bl-prev') blPreview();
   if (t.dataset.a === 'fsearch'){ const q = t.value.toLowerCase(); t.closest('.fp').querySelectorAll('.fitem').forEach(l => l.style.display = l.textContent.toLowerCase().includes(q) ? '' : 'none'); }
@@ -1893,6 +2655,7 @@ document.addEventListener('dragend', () => { dragId = null; $$('.kc.over').forEa
 
 /* ================= live simulation ================= */
 function simulate(){
+  if (S && S.flows && wfTick() && ['automations','flow'].includes(U.route)) render();
   if (!U.live) return;
   const pool = S.contacts.filter(c => !noSend(c) && !c.unsub); if (!pool.length) return;
   const before = scoreMap();
@@ -1902,7 +2665,7 @@ function simulate(){
   const extra = {};
   if (live.length && (type==='email_open' || type==='email_click')){ const m = pick(live); extra.subject = fill(m.subject || m.name, c); if (type==='email_open') m.opens++; else m.clicks++; }
   const e = addEvent(c.id, type, extra), after = scoreMap();
-  if (S.auto.hot.on && (before[c.id]||0) < HOT && (after[c.id]||0) >= HOT){ notify(c.id, 'Hot lead: ' + fullName(c) + ' · ' + e.text); toast('' + ic('flame') + ' Hot lead: <a data-a="open-contact" data-id="' + c.id + '">' + esc(fullName(c)) + '</a> · ' + esc(e.text) + '<br><span style="opacity:.85">' + esc(user(c.owner).name) + ' was notified</span>', 'hot'); }
+  if (S.auto.hot.on && (before[c.id]||0) < HOT && (after[c.id]||0) >= HOT){ notify(c.id, 'Hot lead: ' + fullName(c) + ' · ' + e.text); wfFire('hot_lead', {cid:c.id, why:'Score crossed ' + HOT}); toast('' + ic('flame') + ' Hot lead: <a data-a="open-contact" data-id="' + c.id + '">' + esc(fullName(c)) + '</a> · ' + esc(e.text) + '<br><span style="opacity:.85">' + esc(user(c.owner).name) + ' was notified</span>', 'hot'); }
   else if (type === 'call_in'){ const tb = S.auto.textback.on; if (tb) addEvent(c.id, 'sms_out', {body:fill(S.auto.textback.msg, c)}); notify(c.id, 'Missed call from ' + fullName(c) + (tb ? '. Auto text sent.' : '')); toast('' + ic('phone') + ' Missed call from ' + esc(fullName(c)) + (tb ? '. Auto text sent and voicemail transcribed.' : '. Voicemail transcribed.')); }
   else if (type === 'sms_in') notify(c.id, 'New text from ' + fullName(c));
   save();
